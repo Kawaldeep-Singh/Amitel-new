@@ -7,6 +7,9 @@
   --color-amitel-ink: #070d18;
   --color-amitel-bg: #f6f8fb;
   --color-amitel-line: #e2e8f0;
+  --color-v2-ink: #0b0f17;
+  --color-v2-paper: #f4f2ee;
+  --color-v2-line: rgb(11 15 23 / 0.12);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -18,21 +21,24 @@
   --color-muted: #68758a;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-section[id] { scroll-margin-top: 5rem; }
-body {
-  margin: 0;
-  background: #fff;
-  color: var(--color-text);
-  font-family: var(--font-sans), Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+/* Base resets live in the base layer so Tailwind utilities (text colours, font sizes, outlines) can override them. */
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  section[id] { scroll-margin-top: 5rem; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-text);
+    font-family: var(--font-sans), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgb(229 25 36 / 18%); color: #070d18; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid #e51924; outline-offset: 3px; }
 }
-::selection { background: rgb(229 25 36 / 18%); color: #070d18; }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid #e51924; outline-offset: 3px; }
 
 .container-x { width: 90%; max-width: 90rem; margin-inline: auto; }
 .bg-blueprint {
@@ -271,4 +277,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes footer-wordmark-rise {
   from { opacity: 0; transform: translateY(40%); }
   to { opacity: 1; transform: none; }
+}
+
+/* ---------- Home V2: editorial light ---------- */
+.v2 { font-family: var(--font-v2-sans), var(--font-sans), sans-serif; --font-display: var(--font-v2-sans); }
+.v2-display { font-family: var(--font-v2-sans), sans-serif; font-feature-settings: "ss01", "cv11"; }
+.v2-serif { font-family: var(--font-v2-serif), Georgia, serif; }
+.v2 ::selection { background: #0b0f17; color: #fff; }
+.v2 .v2-line { padding-bottom: .06em; }
+.v2-ticker-track { animation: marquee 48s linear infinite; }
+.v2-ticker:hover .v2-ticker-track { animation-play-state: paused; }
+.v2-stack-image { opacity: 0; transform: scale(1.08); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.v2-stack-image.is-active { opacity: 1; transform: scale(1); }
+.v2-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+.v2-accordion.is-open { grid-template-rows: 1fr; }
+.v2-range { height: 4px; appearance: none; border-radius: 999px; background: linear-gradient(to right, #e51924 0 var(--range-progress), rgb(11 15 23 / .12) var(--range-progress) 100%); }
+.v2-range::-webkit-slider-thumb { width: 22px; height: 22px; appearance: none; border-radius: 50%; background: #0b0f17; border: 4px solid #fff; box-shadow: 0 2px 8px rgb(11 15 23 / .35); }
+.v2-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #0b0f17; border: 4px solid #fff; box-shadow: 0 2px 8px rgb(11 15 23 / .35); }
+.v2 :focus-visible { outline: 2px solid #e51924; outline-offset: 3px; }
+
+/* Hero intro: hidden until GSAP reveals it; failsafe if JS never runs. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-hero [data-v2-kicker], .v2-hero [data-v2-line], .v2-hero [data-v2-fade], .v2-hero [data-v2-spec], .v2-hero [data-v2-frame] { visibility: hidden; animation: hero-reveal-failsafe 0s 4s forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-ticker-track { animation: none; flex-wrap: wrap; width: 100%; }
+  .v2-ticker-track > ul:last-child { display: none; }
+  .v2-ticker-track > ul:first-child { flex-wrap: wrap; row-gap: .5rem; padding-inline: 5%; }
+  .v2-stack-image, .v2-accordion { transition: none; }
 }

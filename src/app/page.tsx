@@ -8,6 +8,7 @@ import { SpeedDuel } from "@/components/home/SpeedDuel";
 import { WhyBento } from "@/components/home/WhyBento";
 import { PlanFinder } from "@/components/home/PlanFinder";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
+import { VariantSwitch } from "@/components/layout/VariantSwitch";
 
 export default function HomePage() {
   return <>
@@ -23,5 +24,6 @@ export default function HomePage() {
       <FeasibilityForm />
     </main>
     <Footer />
+    <VariantSwitch current="v1" />
   </>;
 }
