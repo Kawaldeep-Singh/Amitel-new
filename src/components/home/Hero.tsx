@@ -167,7 +167,7 @@ export function Hero() {
           </h1>
           <div aria-hidden="true" className="hero-word-measure pointer-events-none absolute -left-[9999px] top-0 whitespace-nowrap">{heroRotatingWords.map((word, index) => <span key={word} ref={(node) => { measureNodes.current[index] = node; }} className="hero-title-type inline-block whitespace-nowrap font-display text-4xl font-bold leading-[1.1] tracking-tight lg:text-5xl">{word}</span>)}</div>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 lg:text-lg">Symmetric dedicated bandwidth, SLA-backed uptime and 24/7 support for businesses across Delhi NCR.</p>
-          <div className="mt-7 flex flex-wrap gap-3"><Button href="#feasibility">Get a Free Quote</Button><Button href="tel:+917678209090" variant="secondary"><Phone size={16} aria-hidden="true" />Call +91 76782 09090</Button></div>
+          <div className="mt-7 flex flex-wrap gap-3"><Button href="#feasibility">Get a Free Quote</Button><Button href="tel:+917678209090" variant="secondary"><Phone size={16} aria-hidden="true" />Call +91  76782 09090</Button></div>
         </div>
         <div className="hero-city-mask relative z-10 mt-8 overflow-hidden border-t border-slate-200/80 pt-4">
           <div className="hero-city-track w-max text-xs font-medium text-slate-500">

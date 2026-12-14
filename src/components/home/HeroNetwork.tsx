@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { Container } from "@/components/ui/Container";
 import { contact, RESPONSE_TIME, UPTIME_SLA } from "@/data/home";
+import { clientHero } from "@/data/client";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollWithLenis } from "@/lib/smoothScroll";
 
@@ -171,15 +172,13 @@ export function HeroNetwork() {
       <div data-hero-copy className="relative z-10 lg:col-span-7">
          
 
-        <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[3.6rem] xl:text-[4.25rem]">
-          <span className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block">Dedicated internet</span></span>
-          <span className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block text-white/90">for businesses that</span></span>
-          <span className="block overflow-hidden pb-[0.1em]"><span data-hero-line className="block bg-gradient-to-r from-[#ff6b71] via-[#ff3b44] to-amitel-red bg-clip-text text-transparent">can&apos;t go offline.</span></span>
+        <h1 aria-label={clientHero.h1} className="mt-6 font-display text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-[3.4rem] lg:text-[3.3rem] xl:text-[3.9rem]">
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block">{clientHero.h1Lines.before}</span></span>
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block bg-gradient-to-r from-[#ff6b71] via-[#ff3b44] to-amitel-red bg-clip-text text-transparent">{clientHero.h1Lines.accent}</span></span>
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.1em]"><span data-hero-line className="block text-white/90">{clientHero.h1Lines.after}</span></span>
         </h1>
 
-        <p data-hero-fade className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-          Symmetric dedicated bandwidth up to 10 Gbps, a {UPTIME_SLA} uptime SLA and engineers on call around the clock, for offices across Delhi NCR.
-        </p>
+        <h2 data-hero-fade className="mt-6 max-w-xl text-base font-normal leading-relaxed text-white/65 sm:text-lg">{clientHero.h2}</h2>
 
         <form data-hero-fade noValidate onSubmit={submitPincode} className="mt-9 max-w-xl">
           <div className={`hero-pin flex flex-col gap-2 rounded-2xl border bg-white/[.05] p-2 backdrop-blur transition-colors sm:flex-row sm:items-center ${pincodeError ? "border-red-400/70" : "border-white/12 focus-within:border-white/30"}`}>

@@ -6,12 +6,13 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { v2Solutions } from "@/data/v2";
+import { clientOffer } from "@/data/client";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { SectionLabel, SplitReveal } from "@/components/v2/primitives";
 
 const total = String(v2Solutions.items.length).padStart(2, "0");
 
-export function V2Solutions() {
+export function V2Solutions({ index: sectionIndex = "02", clientOnly = false }: { index?: string; clientOnly?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
@@ -34,10 +35,10 @@ export function V2Solutions() {
     <div className="container-x">
       <div className="grid gap-6 border-b border-v2-line pb-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <SectionLabel index="02">{v2Solutions.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,5vw,4.6rem)] font-medium leading-[.98] tracking-[-.045em]">{v2Solutions.title}</SplitReveal>
+          <SectionLabel index={sectionIndex}>{clientOnly ? null : v2Solutions.label}</SectionLabel>
+          <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,5vw,4.6rem)] font-medium leading-[.98] tracking-[-.045em]">{clientOffer.title}</SplitReveal>
         </div>
-        <p className="max-w-md text-lg leading-relaxed text-v2-ink/60 lg:col-span-4 lg:col-start-9">{v2Solutions.text}</p>
+        <p className="max-w-md text-lg leading-relaxed text-v2-ink/60 lg:col-span-4 lg:col-start-9">{clientOffer.text}</p>
       </div>
 
       <div className="grid lg:grid-cols-12 lg:gap-12">
@@ -47,14 +48,14 @@ export function V2Solutions() {
               <Image src={item.image} alt={item.alt} fill sizes="90vw" className="object-cover" />
             </div>
             <p className="font-mono text-xs tracking-[.18em] text-v2-ink/45"><span className={`transition-colors duration-500 ${active === index ? "lg:text-amitel-red" : ""}`}>{item.number}</span> / {total}</p>
-            <h3 className={`v2-display mt-4 text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-[1] tracking-[-.04em] transition-colors duration-500 ${active === index ? "" : "lg:text-v2-ink/25"}`}>{item.title}</h3>
+            <h3 className={`v2-display mt-4 text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-[1] tracking-[-.04em] transition-colors duration-500 ${active === index ? "" : "lg:text-v2-ink/25"}`}>{clientOnly ? <Link href={item.href} className="group/title inline-flex items-start gap-3 hover:text-amitel-red">{item.title}<ArrowUpRight aria-hidden="true" className="mt-[.15em] size-[.6em] shrink-0 transition-transform group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5" /></Link> : item.title}</h3>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-v2-ink/65 sm:text-lg">{item.description}</p>
-            <ul className="mt-6 grid gap-2.5">
+            {!clientOnly && <><ul className="mt-6 grid gap-2.5">
               {item.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm font-medium text-v2-ink/80"><span className="flex size-5 items-center justify-center rounded-full bg-amitel-red/10 text-amitel-red"><Check size={12} strokeWidth={3} aria-hidden="true" /></span>{point}</li>)}
             </ul>
             <Link href={item.href} className="group mt-8 inline-flex w-fit items-center gap-2 border-b border-v2-ink pb-1 text-sm font-semibold transition-colors hover:border-amitel-red hover:text-amitel-red">
               Explore {item.title}<ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            </Link></>}
           </li>)}
         </ol>
 

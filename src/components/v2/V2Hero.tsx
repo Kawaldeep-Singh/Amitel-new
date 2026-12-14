@@ -6,11 +6,13 @@ import { ArrowDownRight, ArrowRight, Phone } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { contact } from "@/data/home";
 import { v2Hero } from "@/data/v2";
+import { clientCommitment, clientConnect, clientHero } from "@/data/client";
 import { gsap } from "@/lib/gsap";
 import { scrollWithLenis } from "@/lib/smoothScroll";
 import { motionOkQuery } from "@/components/v2/primitives";
 
-export function V2Hero() {
+/** clientOnly: split hero with only the client-supplied copy and a photo on the right (used on /v3). */
+export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
@@ -28,7 +30,16 @@ export function V2Hero() {
         .fromTo(q("[data-v2-frame]"), { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1.6 }, 0.5);
 
       /* Signature move: the framed photo opens to full bleed as you scroll. */
+      const media = q("[data-v2-media]")[0];
+      if (media) {
+        /* Split hero (/v3): photo wipes up, the inset photo and chip follow, then a gentle parallax. */
+        gsap.fromTo(media, { clipPath: "inset(100% 0% 0% 0% round 16px)" }, { clipPath: "inset(0% 0% 0% 0% round 16px)", duration: 1.5, ease: "expo.inOut", delay: 0.35 });
+        gsap.fromTo(q("[data-v2-media] img"), { scale: 1.25 }, { scale: 1, duration: 2, ease: "expo.out", delay: 0.45 });
+        gsap.fromTo(q("[data-v2-float]"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12, ease: "expo.out", delay: 1.1 });
+        gsap.to(q("[data-v2-float]"), { yPercent: -30, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.6 } });
+      }
       const frame = q("[data-v2-clip]")[0];
+      if (!frame) return;
       const image = q("[data-v2-clip] img")[0];
       gsap.fromTo(frame, { clipPath: "inset(0% 5% 0% 5% round 14px)" }, {
         clipPath: "inset(0% 0% 0% 0% round 0px)",
@@ -43,6 +54,46 @@ export function V2Hero() {
 
   const goToContact = () => scrollWithLenis("#v2-contact", { offset: -80 });
 
+  if (clientOnly) return <section ref={root} id="hero" className="v2-hero relative overflow-hidden bg-v2-paper pb-16 pt-10 text-v2-ink sm:pt-14 lg:pb-24">
+    <div className="container-x">
+      <div aria-hidden="true" className="border-b border-v2-line" />
+      <div className="mt-10 grid items-center gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <h1 aria-label={clientHero.h1} className="v2-display text-[clamp(2.1rem,4.7vw,5rem)] font-medium leading-[.96] tracking-[-.05em]">
+            <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.before}</span></span>
+            <span aria-hidden="true" className="block overflow-hidden pb-[.08em]"><span data-v2-line className="block"><em className="v2-serif pr-[.06em] font-normal italic tracking-[-.02em] text-amitel-red">{clientHero.h1Lines.accent}</em></span></span>
+            <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.after}</span></span>
+          </h1>
+          <h2 data-v2-fade className="mt-8 max-w-xl text-lg font-normal leading-relaxed text-v2-ink/70 sm:text-xl">{clientHero.h2}</h2>
+          <div data-v2-fade className="mt-9 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={goToContact} className="v2-btn group inline-flex h-14 items-center gap-3 rounded-full bg-v2-ink pl-6 pr-2 text-sm font-semibold text-white transition-colors hover:bg-amitel-red">
+              {clientConnect.title}
+              <span className="flex size-10 items-center justify-center rounded-full bg-white text-v2-ink transition-transform duration-300 group-hover:rotate-[-45deg]"><ArrowRight size={16} aria-hidden="true" /></span>
+            </button>
+            <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-v2-ink/15 px-6 text-sm font-semibold transition-colors hover:border-v2-ink"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
+          </div>
+        </div>
+
+        <div data-v2-frame className="relative lg:col-span-5">
+          <span aria-hidden="true" className="absolute -right-24 -top-24 -z-0 size-[28rem] rounded-full bg-amitel-red/10 blur-3xl" />
+          <div data-v2-media className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-v2-ink/5 shadow-[0_40px_80px_-30px_rgba(11,15,23,.45)] sm:aspect-[16/10] lg:aspect-[4/3]">
+            <Image src={v2Hero.image} alt={v2Hero.imageAlt} fill priority sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-v2-ink/40 via-transparent to-transparent" />
+          </div>
+          <div data-v2-float className="absolute -bottom-8 -left-4 hidden w-[42%] overflow-hidden rounded-xl border-4 border-v2-paper shadow-2xl sm:block lg:-left-12">
+            <div className="relative aspect-[4/3]">
+              <Image src="/images/journey/fiber-real.jpg" alt="Fiber optic cables connected to a network switch" fill sizes="20vw" className="object-cover" />
+            </div>
+          </div>
+          <div data-v2-float className="absolute -top-5 right-4 flex items-center gap-3 rounded-full border border-white/60 bg-white/85 py-2 pl-2 pr-5 shadow-xl backdrop-blur sm:right-6 lg:-right-4">
+            <span className="flex size-10 items-center justify-center rounded-full bg-amitel-red font-mono text-[11px] font-semibold text-white">{clientCommitment.stats[0].value}</span>
+            <span className="text-sm font-semibold">{clientCommitment.stats[0].label}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
+
   return <section ref={root} id="hero" className="v2-hero relative bg-v2-paper pb-10 pt-10 text-v2-ink sm:pt-14 lg:pb-16">
     <div className="container-x">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-v2-line pb-5 font-mono text-[11px] uppercase tracking-[.18em] text-v2-ink/55">
@@ -52,14 +103,15 @@ export function V2Hero() {
         <p data-v2-kicker className="hidden items-center gap-2 sm:inline-flex"><span className="size-1.5 rounded-full bg-amitel-red" />24/7 support desk</p>
       </div>
 
-      <h1 className="v2-display mt-10 text-[clamp(2.9rem,9.2vw,9.5rem)] font-medium leading-[.9] tracking-[-.055em] sm:mt-14">
-        <span className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{v2Hero.titleA}</span></span>
-        <span className="block overflow-hidden pb-[.08em]"><span data-v2-line className="block"><em className="v2-serif pr-[.06em] font-normal italic tracking-[-.02em] text-amitel-red">{v2Hero.titleAccent}</em> {v2Hero.titleB}</span></span>
+      <h1 aria-label={clientHero.h1} className="v2-display mt-10 text-[clamp(2.1rem,6.8vw,7.4rem)] font-medium leading-[.94] tracking-[-.05em] sm:mt-14">
+        <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.before}</span></span>
+        <span aria-hidden="true" className="block overflow-hidden pb-[.08em]"><span data-v2-line className="block"><em className="v2-serif pr-[.06em] font-normal italic tracking-[-.02em] text-amitel-red">{clientHero.h1Lines.accent}</em></span></span>
+        <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.after}</span></span>
       </h1>
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
-          <p data-v2-fade className="max-w-xl text-lg leading-relaxed text-v2-ink/70 sm:text-xl">{v2Hero.text}</p>
+          <h2 data-v2-fade className="max-w-xl text-lg font-normal leading-relaxed text-v2-ink/70 sm:text-xl">{clientHero.h2}</h2>
           <div data-v2-fade className="mt-8 flex flex-wrap items-center gap-3">
             <button type="button" onClick={goToContact} className="v2-btn group inline-flex h-14 items-center gap-3 rounded-full bg-v2-ink pl-6 pr-2 text-sm font-semibold text-white transition-colors hover:bg-amitel-red">
               {v2Hero.primary}
@@ -83,7 +135,7 @@ export function V2Hero() {
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-v2-ink/55 via-transparent to-transparent" />
         <div data-v2-caption className="container-x absolute inset-x-0 bottom-8 flex flex-wrap items-end justify-between gap-4 text-white sm:bottom-12">
           <p className="v2-display max-w-md text-2xl font-medium leading-tight tracking-tight sm:text-3xl">A dedicated fiber path from your desk to the internet.</p>
-          <button type="button" onClick={() => scrollWithLenis("#v2-manifesto", { offset: -80 })} className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.18em] text-white/80 transition-colors hover:text-white">Scroll to explore<ArrowDownRight size={14} aria-hidden="true" /></button>
+          <button type="button" onClick={() => scrollWithLenis("#commitment", { offset: -80 })} className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.18em] text-white/80 transition-colors hover:text-white">Scroll to explore<ArrowDownRight size={14} aria-hidden="true" /></button>
         </div>
       </div>
     </div>

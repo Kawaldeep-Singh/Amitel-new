@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroNetwork } from "@/components/home/HeroNetwork";
-import { TrustMarquee } from "@/components/home/TrustMarquee";
+import { ClientLogos, Commitment, Faq, Industries } from "@/components/home/ClientSections";
 import { Solutions } from "@/components/home/Solutions";
 import { DataJourney } from "@/components/home/DataJourney";
 import { SpeedDuel } from "@/components/home/SpeedDuel";
@@ -15,12 +15,15 @@ export default function HomePage() {
     <Header />
     <main id="main">
       <HeroNetwork />
-      <TrustMarquee />
+      <Commitment />
       <Solutions />
       <DataJourney />
-      <SpeedDuel />
+      <Industries />
+      <ClientLogos />
       <WhyBento />
+      <SpeedDuel />
       <PlanFinder />
+      <Faq />
       <FeasibilityForm />
     </main>
     <Footer />

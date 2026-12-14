@@ -91,9 +91,9 @@ export function Header() {
     </div></div>
     <header ref={root} className="sticky top-0 z-50">
     <div className={`border-b border-slate-200/80 bg-white/95 backdrop-blur transition-[box-shadow] ${scrolled ? "shadow-sm" : ""}`}>
-      <div className={`container-x flex items-center justify-between gap-5 transition-[height] duration-200 ${scrolled ? "h-16" : "h-[72px]"}`}>
-        <div className="flex min-w-0 items-center gap-8"><Link href={routes.home} onClick={closeNavigation} aria-label="Amitel home" className="shrink-0"><ImageOrPlaceholder src="/images/logo/amitel-wordmark.webp" alt="Amitel logo" className="h-9 w-28" imageClassName="object-contain" sizes="112px" fallbackText="AMITEL"/></Link>
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+      <div className={`container-x grid grid-cols-[1fr_auto] items-center gap-5 transition-[height] duration-200 lg:grid-cols-[1fr_auto_1fr] ${scrolled ? "h-16" : "h-[72px]"}`}>
+        <Link href={routes.home} onClick={closeNavigation} aria-label="Amitel home" className="justify-self-start"><ImageOrPlaceholder src="/images/logo/amitel-wordmark.webp" alt="Amitel logo" className="h-11 w-36" imageClassName="object-contain object-left" sizes="144px" fallbackText="AMITEL"/></Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 justify-self-center lg:flex">
             <Link href={routes.home} onClick={closeNavigation} aria-current={active(routes.home) ? "page" : undefined} className={`nav-underline ${active(routes.home) ? "active" : ""}`}>Home</Link>
             <Link href={routes.about} onClick={closeNavigation} aria-current={active(routes.about) ? "page" : undefined} className={`nav-underline ${active(routes.about) ? "active" : ""}`}>About Us</Link>
             <div onMouseEnter={openMega} onMouseLeave={closeMegaSoon} onKeyDown={onMegaKeyDown}>
@@ -109,14 +109,15 @@ export function Header() {
             <Link href={routes.blog} onClick={closeNavigation} aria-current={active(routes.blog) ? "page" : undefined} className={`nav-underline ${active(routes.blog) ? "active" : ""}`}>Blog</Link>
             <Link href={routes.contact} onClick={closeNavigation} aria-current={active(routes.contact) ? "page" : undefined} className={`nav-underline ${active(routes.contact) ? "active" : ""}`}>Contact</Link>
           </nav>
-        </div>
-        <div className="hidden items-center gap-4 xl:flex"><Button href={routes.contact} onClick={closeNavigation} className="min-h-10 px-4 py-2 text-sm">Get a Quote</Button></div>
+        <div className="flex items-center justify-end gap-4">
+        <div className="hidden xl:flex"><Button href={routes.contact} onClick={closeNavigation} className="min-h-10 px-4 py-2 text-sm">Get a Quote</Button></div>
         <button ref={mobileMenuButton} type="button" onClick={() => setDrawerOpen(true)} aria-label="Open menu" aria-expanded={drawerOpen} aria-controls="mobile-drawer" className="rounded-xl border border-slate-200 p-2.5 text-amitel-navy lg:hidden"><Menu/></button>
+        </div>
       </div>
     </div>
     {drawerOpen && <div className="fixed inset-0 z-[60] bg-slate-950/40 lg:hidden" onClick={() => setDrawerOpen(false)}>
       <aside id="mobile-drawer" data-drawer role="dialog" aria-modal="true" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()} className="ml-auto flex h-full w-[88%] max-w-sm flex-col bg-white p-5 shadow-2xl">
-        <div className="flex items-center justify-between"><Link href={routes.home} aria-label="Amitel home"><ImageOrPlaceholder src="/images/logo/amitel-wordmark.webp" alt="Amitel logo" className="h-9 w-28" imageClassName="object-contain" sizes="112px" fallbackText="AMITEL"/></Link><button type="button" aria-label="Close menu" onClick={() => setDrawerOpen(false)} className="rounded-xl border border-slate-200 p-2"><X/></button></div>
+        <div className="flex items-center justify-between"><Link href={routes.home} aria-label="Amitel home"><ImageOrPlaceholder src="/images/logo/amitel-wordmark.webp" alt="Amitel logo" className="h-11 w-36" imageClassName="object-contain object-left" sizes="144px" fallbackText="AMITEL"/></Link><button type="button" aria-label="Close menu" onClick={() => setDrawerOpen(false)} className="rounded-xl border border-slate-200 p-2"><X/></button></div>
         <nav className="mt-8 flex-1 overflow-y-auto" aria-label="Mobile navigation"><Link onClick={() => setDrawerOpen(false)} href={routes.home} className="block border-b py-4 text-lg font-semibold">Home</Link><Link onClick={() => setDrawerOpen(false)} href={routes.about} className="block border-b py-4 text-lg font-semibold">About Us</Link>
           <button type="button" aria-expanded={mobileSolutionsOpen} onClick={() => setMobileSolutionsOpen((value) => !value)} className="flex w-full items-center justify-between border-b py-4 text-lg font-semibold">Solutions<ChevronDown size={18}/></button>
           {mobileSolutionsOpen && <div className="grid gap-1 border-b py-2 pl-3">{solutions.map((item) => <Link key={item.href} onClick={() => setDrawerOpen(false)} href={item.href} className="rounded-lg px-3 py-3 text-sm text-slate-600 hover:bg-slate-50">{item.label}</Link>)}</div>}

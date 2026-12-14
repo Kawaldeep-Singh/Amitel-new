@@ -28,7 +28,7 @@ const sharedLine = smoothPath(v2Compare.shared);
 const dedicatedLine = smoothPath(v2Compare.dedicated);
 const sharedArea = `${sharedLine} L${W} ${H} L0 ${H} Z`;
 
-export function V2Compare() {
+export function V2Compare({ index = "03" }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -53,7 +53,7 @@ export function V2Compare() {
     <div className="container-x">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">
-          <SectionLabel index="03" light>{v2Compare.label}</SectionLabel>
+          <SectionLabel index={index} light>{v2Compare.label}</SectionLabel>
           <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)] font-medium leading-[1] tracking-[-.045em]">{v2Compare.title}</SplitReveal>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">{v2Compare.text}</p>
         </div>

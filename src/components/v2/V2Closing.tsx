@@ -8,7 +8,8 @@ import { z } from "zod";
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone, Plus } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { contact, feasibilityCopy, plansCopy } from "@/data/home";
-import { v2Contact, v2Coverage, v2Faq } from "@/data/v2";
+import { v2Contact, v2Coverage } from "@/data/v2";
+import { clientConnect, clientFaq } from "@/data/client";
 import { gsap } from "@/lib/gsap";
 import { scrollWithLenis } from "@/lib/smoothScroll";
 import { submitLead } from "@/lib/submitLead";
@@ -16,7 +17,7 @@ import { SectionLabel, SplitReveal, motionOkQuery } from "@/components/v2/primit
 
 /* ---------------- Coverage ---------------- */
 
-export function V2Coverage() {
+export function V2Coverage({ index = "08" }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
   const [pincode, setPincode] = useState("");
   const [error, setError] = useState("");
@@ -46,7 +47,7 @@ export function V2Coverage() {
     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-v2-ink via-v2-ink/80 to-v2-ink/30" />
     <div className="container-x grid gap-14 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-6">
-        <SectionLabel index="08" light>{v2Coverage.label}</SectionLabel>
+        <SectionLabel index={index} light>{v2Coverage.label}</SectionLabel>
         <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,5vw,4.6rem)] font-medium leading-[.98] tracking-[-.045em]">{v2Coverage.title}</SplitReveal>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">{v2Coverage.text}</p>
         <form onSubmit={check} noValidate className="mt-10 max-w-md">
@@ -70,26 +71,26 @@ export function V2Coverage() {
 
 /* ---------------- FAQ ---------------- */
 
-export function V2Faq() {
+export function V2Faq({ index = "09", clientOnly = false }: { index?: string; clientOnly?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
   return <section id="faq" className="bg-v2-paper py-24 text-v2-ink sm:py-32">
     <div className="container-x grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <div className="lg:sticky lg:top-28">
-          <SectionLabel index="09">{v2Faq.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 text-[clamp(2.1rem,4vw,3.6rem)] font-medium leading-[1] tracking-[-.045em]">{v2Faq.title}</SplitReveal>
-          <p className="mt-6 text-base text-v2-ink/60">Still unsure? <a href={contact.phoneHref} className="font-semibold text-v2-ink underline decoration-amitel-red decoration-2 underline-offset-4">Call {contact.phoneDisplay}</a></p>
+          <SectionLabel index={index}>{clientFaq.label}</SectionLabel>
+          <SplitReveal className="v2-display mt-6 text-[clamp(2.1rem,4vw,3.6rem)] font-medium leading-[1] tracking-[-.045em]">{clientFaq.title}</SplitReveal>
+          {!clientOnly && <p className="mt-6 text-base text-v2-ink/60">Still unsure? <a href={contact.phoneHref} className="font-semibold text-v2-ink underline decoration-amitel-red decoration-2 underline-offset-4">Call {contact.phoneDisplay}</a></p>}
         </div>
       </div>
       <ul className="border-t border-v2-line lg:col-span-7 lg:col-start-6">
-        {v2Faq.items.map((item, index) => {
-          const isOpen = open === index;
-          const buttonId = `${baseId}-q-${index}`;
-          const panelId = `${baseId}-a-${index}`;
+        {clientFaq.items.map((item, itemIndex) => {
+          const isOpen = open === itemIndex;
+          const buttonId = `${baseId}-q-${itemIndex}`;
+          const panelId = `${baseId}-a-${itemIndex}`;
           return <li key={item.q} className="border-b border-v2-line">
             <h3>
-              <button id={buttonId} type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : index)} className="group flex w-full items-center justify-between gap-6 py-6 text-left">
+              <button id={buttonId} type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : itemIndex)} className="group flex w-full items-center justify-between gap-6 py-6 text-left">
                 <span className="v2-display text-xl font-medium tracking-tight sm:text-2xl">{item.q}</span>
                 <span className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${isOpen ? "rotate-45 border-amitel-red bg-amitel-red text-white" : "border-v2-ink/20 group-hover:border-v2-ink"}`}><Plus size={18} aria-hidden="true" /></span>
               </button>
@@ -119,7 +120,7 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 
-export function V2Contact() {
+export function V2Contact({ index = "10", clientOnly = false }: { index?: string; clientOnly?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { pincode: "", website: "", product: feasibilityCopy.products[0] } });
 
@@ -150,10 +151,10 @@ export function V2Contact() {
   return <section id="v2-contact" className="bg-white py-24 text-v2-ink sm:py-32">
     <div className="container-x grid gap-14 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <SectionLabel index="10">{v2Contact.label}</SectionLabel>
-        <SplitReveal className="v2-display mt-6 text-[clamp(2.6rem,6vw,5.6rem)] font-medium leading-[.92] tracking-[-.05em]">{v2Contact.title}</SplitReveal>
-        <p className="mt-6 max-w-sm text-lg leading-relaxed text-v2-ink/60">{v2Contact.text}</p>
-        <ul className="mt-10 grid gap-3">{v2Contact.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm font-medium"><CheckCircle2 size={18} aria-hidden="true" className="text-amitel-red" />{point}</li>)}</ul>
+        <SectionLabel index={index}>{clientOnly ? null : v2Contact.label}</SectionLabel>
+        <SplitReveal className="v2-display mt-6 text-[clamp(2.6rem,6vw,5.6rem)] font-medium leading-[.92] tracking-[-.05em]">{clientConnect.title}</SplitReveal>
+        <p className="mt-6 max-w-sm text-lg leading-relaxed text-v2-ink/60">{clientConnect.text}</p>
+        {!clientOnly && <ul className="mt-10 grid gap-3">{v2Contact.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm font-medium"><CheckCircle2 size={18} aria-hidden="true" className="text-amitel-red" />{point}</li>)}</ul>}
         <div className="mt-10 grid gap-2 border-t border-v2-line pt-8 text-sm">
           <a href={contact.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:text-amitel-red"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
           <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-3 text-v2-ink/70 hover:text-amitel-red"><Mail size={16} aria-hidden="true" />{contact.email}</a>

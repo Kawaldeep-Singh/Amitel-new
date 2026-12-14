@@ -79,6 +79,7 @@ export function Solutions() {
       <SectionHeader
         eyebrow={solutionCopy.sectionEyebrow}
         title={solutionCopy.sectionTitle}
+        description={solutionCopy.sectionDescription}
         action={<span className="font-mono text-sm font-semibold text-slate-400"><span ref={counter} className="text-amitel-ink">01</span> / {total}</span>}
       />
       <div className="solution-window -mx-4 mt-8 overflow-x-auto pb-5 sm:-mx-6 sm:mt-10 lg:mx-0 lg:overflow-visible lg:pb-0">

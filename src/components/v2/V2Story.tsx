@@ -21,7 +21,7 @@ export function V2Ticker() {
 }
 
 /** Manifesto paragraph that inks in word by word as it scrolls past. */
-export function V2Manifesto() {
+export function V2Manifesto({ index = "01" }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -39,7 +39,7 @@ export function V2Manifesto() {
 
   return <section ref={root} id="v2-manifesto" className="bg-v2-paper py-24 text-v2-ink sm:py-32 lg:py-40">
     <div className="container-x grid gap-8 lg:grid-cols-12">
-      <SectionLabel index="01" className="lg:col-span-3 lg:pt-3">{v2Manifesto.label}</SectionLabel>
+      <SectionLabel index={index} className="lg:col-span-3 lg:pt-3">{v2Manifesto.label}</SectionLabel>
       <p data-manifesto className="v2-display text-[clamp(1.75rem,3.6vw,3.4rem)] font-medium leading-[1.12] tracking-[-.03em] lg:col-span-9">
         {v2Manifesto.text.split(" ").map((word, index) => <span key={`${word}-${index}`} data-word className="inline">{word} </span>)}
       </p>

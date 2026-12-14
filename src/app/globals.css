@@ -286,7 +286,8 @@
 .v2 ::selection { background: #0b0f17; color: #fff; }
 .v2 .v2-line { padding-bottom: .06em; }
 .v2-ticker-track { animation: marquee 48s linear infinite; }
-.v2-ticker:hover .v2-ticker-track { animation-play-state: paused; }
+.v2-ticker:hover .v2-ticker-track, .v2-logos:hover .v2-ticker-track { animation-play-state: paused; }
+.v2-logos-reverse { animation-direction: reverse; animation-duration: 56s; }
 .v2-stack-image { opacity: 0; transform: scale(1.08); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform 1.4s cubic-bezier(.2,.7,.2,1); }
 .v2-stack-image.is-active { opacity: 1; transform: scale(1); }
 .v2-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }

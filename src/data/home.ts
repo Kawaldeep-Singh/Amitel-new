@@ -1,7 +1,8 @@
 import { routes } from "@/lib/routes";
+import { clientConnect, clientOffer } from "@/data/client";
 
-// CONFIRM, old site showed 99.5% and 99.95%.
-export const UPTIME_SLA = "99.5%";
+// Confirmed by the client brief: 99.95% guaranteed uptime.
+export const UPTIME_SLA = "99.95%";
 export const RESPONSE_TIME = "15 minutes";
 export const DELIVERY = "3 days";
 export const companyName = "Amitel India Private Limited";
@@ -19,7 +20,8 @@ export const commonCopy = {
 };
 
 export const contact = {
-  phoneDisplay: "+91 76782 09090",
+  /* En space after +91: a normal space (or two, which HTML collapses) all but disappears next to the narrow "1". */
+  phoneDisplay: "+91\u200276782 09090",
   phoneHref: "tel:+917678209090",
   email: "Info@amitel.in",
   address: "C25, 1st Floor, C Block, Sector 8, Noida, Uttar Pradesh 201301",
@@ -75,7 +77,8 @@ export const trustCopy = {
 
 export const solutionCopy = {
   sectionEyebrow: "Our Solutions",
-  sectionTitle: "Everything your business needs to stay connected",
+  sectionTitle: clientOffer.title,
+  sectionDescription: clientOffer.text,
   eyebrow: "Amitel connectivity",
   explore: "Explore",
 };
@@ -154,25 +157,11 @@ export const compareCopy = {
 };
 
 export const whyCopy = {
-  eyebrow: "Why Amitel",
-  title: "Why businesses choose Amitel",
-  support: "Dedicated relationship officer and 24/7 support team",
   supportImage: "/images/why/support.jpg",
   supportAlt: "Colleagues working together around a table",
-  uptime: "service up-time SLA",
-  delivery: "Fast delivery of service",
-  deliveryPeriod: DELIVERY,
-  symmetric: "Dedicated bandwidth and symmetric speeds",
-  latency: "On-net ultra-low latency, jitter and packet loss",
   engineersImage: "/images/why/engineers.jpg",
   engineersAlt: "Technician working carefully with electronic equipment",
-  contract: "Flexible contract period",
-  staticIp: "FREE optional static IP",
-  report: "FREE bandwidth utilisation report",
   cta: "Talk to our team",
-  included: "Included options",
-  staticIpLabel: "Static IP",
-  reportLabel: "Utilisation report",
 };
 
 export const plansCopy = {
@@ -205,8 +194,8 @@ export function getRecommendedPlanForEmployees(employees: number) {
 
 export const feasibilityCopy = {
   eyebrow: "Check your location",
-  title: "Let’s connect your business",
-  description: "Share a few details and our team will follow up to discuss availability and the right connection for your business.",
+  title: clientConnect.title,
+  description: clientConnect.text,
   submit: "Request a callback",
   sending: "Sending request…",
   success: "Thanks — your request has been received. Our team will be in touch.",

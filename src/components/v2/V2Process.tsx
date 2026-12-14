@@ -4,11 +4,12 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { v2Process, v2Why } from "@/data/v2";
+import { clientWhy } from "@/data/client";
 import { gsap } from "@/lib/gsap";
 import { SectionLabel, SplitReveal, motionOkQuery } from "@/components/v2/primitives";
 
 /** Four-step timeline: a rail fills as you scroll and each step lights up in turn. */
-export function V2Process() {
+export function V2Process({ index = "04" }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -28,7 +29,7 @@ export function V2Process() {
 
   return <section ref={root} className="bg-v2-paper py-24 text-v2-ink sm:py-32">
     <div className="container-x">
-      <SectionLabel index="04">{v2Process.label}</SectionLabel>
+      <SectionLabel index={index}>{v2Process.label}</SectionLabel>
       <SplitReveal className="v2-display mt-6 max-w-4xl text-[clamp(2.2rem,5vw,4.6rem)] font-medium leading-[.98] tracking-[-.045em]">{v2Process.title}</SplitReveal>
 
       <ol data-steps className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-4 lg:gap-8">
@@ -48,8 +49,8 @@ export function V2Process() {
   </section>;
 }
 
-/** Why Amitel: sticky parallax photo beside a numbered list of reasons. */
-export function V2Why() {
+/** Why Amitel: sticky parallax photo beside the client's numbered list of reasons. */
+export function V2Why({ index = "05" }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -68,21 +69,18 @@ export function V2Why() {
     <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <SectionLabel index="05">{v2Why.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 text-[clamp(2.1rem,4vw,3.8rem)] font-medium leading-[1] tracking-[-.045em]">{v2Why.title}</SplitReveal>
+          <SectionLabel index={index}>{clientWhy.title}</SectionLabel>
+          <SplitReveal className="v2-display mt-6 text-[clamp(2.1rem,4vw,3.8rem)] font-medium leading-[1] tracking-[-.045em]">{clientWhy.text}</SplitReveal>
           <div data-why-image className="relative mt-10 aspect-[16/11] overflow-hidden rounded-md lg:aspect-auto lg:h-[min(46vh,30rem)]">
             <Image src={v2Why.image} alt={v2Why.imageAlt} fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />
           </div>
         </div>
       </div>
       <ol className="lg:col-span-7 lg:pt-4">
-        {v2Why.reasons.map((reason, index) => <li key={reason.title} data-reason className="group relative grid grid-cols-[3.5rem_1fr] gap-4 py-8 sm:grid-cols-[5rem_1fr] sm:py-10">
+        {clientWhy.points.map((point, pointIndex) => <li key={point} data-reason className="group relative grid grid-cols-[3.5rem_1fr] items-baseline gap-4 py-7 sm:grid-cols-[5rem_1fr] sm:py-9">
           <span aria-hidden="true" data-reason-rule className="absolute inset-x-0 top-0 h-px bg-v2-ink/15" />
-          <span className="font-mono text-sm text-v2-ink/40 transition-colors group-hover:text-amitel-red">{String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <h3 className="v2-display text-2xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-2 sm:text-[2rem]">{reason.title}</h3>
-            <p className="mt-2 max-w-md text-base leading-relaxed text-v2-ink/60">{reason.text}</p>
-          </div>
+          <span className="font-mono text-sm text-v2-ink/40 transition-colors group-hover:text-amitel-red">{String(pointIndex + 1).padStart(2, "0")}</span>
+          <h3 className="v2-display text-2xl font-medium tracking-tight transition-[transform,color] duration-500 group-hover:translate-x-2 group-hover:text-amitel-red sm:text-[2.1rem]">{point}</h3>
         </li>)}
       </ol>
     </div>
