@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import { ArrowDown, ArrowRight, ArrowUp, MapPin, Phone } from "lucide-react";
+import { useRef } from "react";
+import { ArrowDown, ArrowRight, ArrowUp, Phone } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { Container } from "@/components/ui/Container";
-import { contact, RESPONSE_TIME, UPTIME_SLA } from "@/data/home";
-import { clientHero } from "@/data/client";
+import { contact } from "@/data/home";
+import { clientConnect, clientHero, clientWhy } from "@/data/client";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollWithLenis } from "@/lib/smoothScroll";
 
@@ -39,7 +39,7 @@ function curve(a: Point, b: Point, bend: number) {
 const LINKS = CITIES.map((city, index) => curve(CORE, city, index % 2 === 0 ? 0.18 : -0.18));
 const RING = CITIES.map((city, index) => curve(city, CITIES[(index + 1) % CITIES.length], -0.12));
 
-/* ---------- Stats ---------- */
+/* ---------- Floating cards: client "Why Amitel?" points, word for word ---------- */
 
 function parseStat(value: string) {
   const match = /^(\d+(?:\.\d+)?)(.*)$/.exec(value);
@@ -48,19 +48,16 @@ function parseStat(value: string) {
   return { to: Number(match[1]), decimals, suffix: match[2] };
 }
 
-const responseShort = RESPONSE_TIME.replace(/\bminutes?\b/, "min");
-const STATS = [
-  { value: "10 Gbps", label: "Symmetric speeds" },
-  { value: "24/7", label: "Engineer support" },
-  { value: responseShort, label: "Feasibility reply" },
-];
-
-const uptimePercent = Number.parseFloat(UPTIME_SLA);
+/* "99.95% Guaranteed Uptime" → big "99.95%" + "Guaranteed Uptime" */
+const uptimePoint = clientWhy.points[1];
+const uptimeValue = uptimePoint.split(" ")[0];
+const uptimeLabel = uptimePoint.slice(uptimeValue.length + 1);
+const uptimePercent = Number.parseFloat(uptimeValue);
+const speedsPoint = clientWhy.points[4];
+const symmetricPoint = clientWhy.points[5];
 
 export function HeroNetwork() {
   const root = useRef<HTMLElement>(null);
-  const [pincode, setPincode] = useState("");
-  const [pincodeError, setPincodeError] = useState("");
 
   useGSAP(() => {
     const section = root.current;
@@ -151,16 +148,7 @@ export function HeroNetwork() {
     return () => mm.revert();
   }, { scope: root });
 
-  const submitPincode = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!/^\d{6}$/.test(pincode)) {
-      setPincodeError("Enter a valid 6-digit pincode.");
-      return;
-    }
-    setPincodeError("");
-    window.dispatchEvent(new CustomEvent("amitel:prefill", { detail: { pincode } }));
-    scrollWithLenis("#feasibility", { offset: -96 });
-  };
+  const goToContact = () => scrollWithLenis("#feasibility", { offset: -96 });
 
   return <section id="hero" ref={root} className="hero-net relative isolate overflow-hidden text-white">
     <div aria-hidden="true" className="hero-net-grid pointer-events-none absolute inset-0 -z-10" />
@@ -170,9 +158,7 @@ export function HeroNetwork() {
     <Container className="grid items-center gap-12 py-14 sm:py-20 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-12 lg:content-center lg:items-start lg:gap-12 lg:py-16">
       {/* Copy */}
       <div data-hero-copy className="relative z-10 lg:col-span-7">
-         
-
-        <h1 aria-label={clientHero.h1} className="mt-6 font-display text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-[3.4rem] lg:text-[3.3rem] xl:text-[3.9rem]">
+        <h1 aria-label={clientHero.h1} className="font-display text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-[3.4rem] lg:text-[3.3rem] xl:text-[3.9rem]">
           <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block">{clientHero.h1Lines.before}</span></span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block bg-gradient-to-r from-[#ff6b71] via-[#ff3b44] to-amitel-red bg-clip-text text-transparent">{clientHero.h1Lines.accent}</span></span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.1em]"><span data-hero-line className="block text-white/90">{clientHero.h1Lines.after}</span></span>
@@ -180,61 +166,23 @@ export function HeroNetwork() {
 
         <h2 data-hero-fade className="mt-6 max-w-xl text-base font-normal leading-relaxed text-white/65 sm:text-lg">{clientHero.h2}</h2>
 
-        <form data-hero-fade noValidate onSubmit={submitPincode} className="mt-9 max-w-xl">
-          <div className={`hero-pin flex flex-col gap-2 rounded-2xl border bg-white/[.05] p-2 backdrop-blur transition-colors sm:flex-row sm:items-center ${pincodeError ? "border-red-400/70" : "border-white/12 focus-within:border-white/30"}`}>
-            <label htmlFor="hero-pincode" className="flex min-w-0 flex-1 items-center gap-3 px-3">
-              <MapPin size={18} aria-hidden="true" className="shrink-0 text-white/50" />
-              <span className="sr-only">Office pincode</span>
-              <input
-                id="hero-pincode"
-                type="text"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                pattern="[0-9]{6}"
-                maxLength={6}
-                value={pincode}
-                onChange={(event) => { setPincode(event.target.value.replace(/\D/g, "")); if (pincodeError) setPincodeError(""); }}
-                aria-invalid={pincodeError ? "true" : "false"}
-                aria-describedby={pincodeError ? "hero-pincode-error" : "hero-pincode-hint"}
-                placeholder="Enter your office pincode"
-                className="h-12 w-full min-w-0 bg-transparent text-base text-white outline-none placeholder:text-white/40 focus-visible:outline-none"
-              />
-            </label>
-            <button type="submit" className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-amitel-red px-5 text-sm font-semibold text-white shadow-[0_10px_40px_-8px_rgba(229,25,36,.7)] transition hover:bg-[#f0202b] focus-visible:outline-white">
-              Check feasibility<ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
-          </div>
-          {pincodeError
-            ? <p id="hero-pincode-error" role="alert" className="mt-2.5 px-1 text-sm text-red-300">{pincodeError}</p>
-            : <p id="hero-pincode-hint" className="mt-2.5 px-1 text-sm text-white/45">Free check. We reply within {RESPONSE_TIME}.</p>}
-        </form>
-
-        <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <a href={contact.phoneHref} className="group inline-flex items-center gap-2.5 font-medium text-white/85 transition hover:text-white">
-            <span className="flex size-9 items-center justify-center rounded-full border border-white/15 transition group-hover:border-white/40 group-hover:bg-white/5"><Phone size={15} aria-hidden="true" /></span>
-            {contact.phoneDisplay}
+        <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
+          <button type="button" onClick={goToContact} className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white shadow-[0_10px_40px_-8px_rgba(229,25,36,.7)] transition hover:bg-[#f0202b] focus-visible:outline-white">
+            {clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+          <a href={contact.phoneHref} className="group inline-flex h-14 items-center gap-2.5 rounded-full border border-white/15 px-6 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:bg-white/5 hover:text-white">
+            <Phone size={16} aria-hidden="true" />{contact.phoneDisplay}
           </a>
-          <a href="#feasibility" className="group inline-flex items-center gap-1.5 font-medium text-white/60 underline-offset-4 transition hover:text-white hover:underline">Get a free quote<ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" /></a>
         </div>
-
-        <dl data-hero-fade className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/10 pt-6">
-          {STATS.map((stat, index) => <div key={stat.label} className={`flex flex-col ${index > 0 ? "border-l border-white/10 pl-4 sm:pl-6" : "pr-4"}`}>
-            <dt className="text-xs text-white/50 sm:text-sm">{stat.label}</dt>
-            <dd className="order-first mb-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-count={parseStat(stat.value) ? stat.value : undefined}>{stat.value}</dd>
-          </div>)}
-        </dl>
       </div>
 
       {/* Network visual */}
       <div data-hero-panel className="relative sm:mx-auto sm:w-[88%] lg:col-span-5 lg:mt-6 lg:w-full">
         <div data-hero-panel-inner className="hero-panel relative aspect-[600/520] w-full overflow-hidden rounded-[2rem] border border-white/10">
           <div aria-hidden="true" className="hero-panel-dots absolute inset-0" />
-          <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between text-[11px] font-medium uppercase tracking-[.18em] text-white/45 sm:inset-x-7 sm:top-6">
-            <span>Delhi NCR fiber footprint</span>
-          </div>
 
           <div data-depth="12" className="absolute inset-0">
-            <svg viewBox="0 0 600 520" className="absolute inset-0 h-full w-full" role="img" aria-label="Map of Amitel's fiber network linking its Noida core to Delhi, Ghaziabad, Greater Noida, Faridabad and Gurugram">
+            <svg viewBox="0 0 600 520" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustration of a network linking Noida with Delhi, Ghaziabad, Greater Noida, Faridabad and Gurugram">
               <defs>
                 <radialGradient id="hero-core-glow">
                   <stop offset="0" stopColor="#e51924" stopOpacity=".38" />
@@ -271,7 +219,6 @@ export function HeroNetwork() {
                 <circle cx={CORE.x} cy={CORE.y} r="2.6" fill="#fff" />
               </g>
               <text className="hero-label" x={CORE.x + 24} y={CORE.y + 5} fill="#fff" fontSize="14" fontWeight="600">Noida</text>
-              <text className="hero-label" x={CORE.x + 24} y={CORE.y + 22} fill="#fff" fillOpacity=".45" fontSize="10.5" letterSpacing="1.4">AMITEL CORE</text>
             </svg>
           </div>
         </div>
@@ -280,23 +227,23 @@ export function HeroNetwork() {
         <div className="mt-4 grid grid-cols-2 gap-3 sm:contents">
         <div data-depth="-22" className="sm:absolute sm:-bottom-10 sm:-left-8 sm:z-20 sm:w-60 lg:-bottom-32 lg:-left-6 lg:w-52 xl:-bottom-10 xl:-left-8 xl:w-60">
           <div data-hero-card className="hero-glass h-full rounded-2xl p-4 sm:p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-white/50">1 Gbps plan · symmetric</p>
-            <div className="mt-3.5 grid gap-3">
-              {[{ label: "Download", Icon: ArrowDown }, { label: "Upload", Icon: ArrowUp }].map(({ label, Icon }) => <div key={label}>
-                <div className="flex items-center justify-between text-xs text-white/70"><span className="inline-flex items-center gap-1.5"><Icon size={12} aria-hidden="true" />{label}</span><span className="font-mono text-white">1 Gbps</span></div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10"><div data-hero-bar className="h-full w-full rounded-full bg-gradient-to-r from-amitel-red to-[#ff6b71]" /></div>
+            <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-white/50">{symmetricPoint}</p>
+            <div className="mt-3.5 grid gap-3" aria-hidden="true">
+              {[ArrowDown, ArrowUp].map((Icon, index) => <div key={index} className="flex items-center gap-2.5 text-white/70">
+                <Icon size={12} className="shrink-0" />
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"><div data-hero-bar className="h-full w-full rounded-full bg-gradient-to-r from-amitel-red to-[#ff6b71]" /></div>
               </div>)}
             </div>
+            <p className="mt-3.5 font-display text-base font-semibold text-white">{speedsPoint}</p>
           </div>
         </div>
 
         <div data-depth="-32" className="order-first sm:absolute sm:-right-8 sm:-top-10 sm:z-20 sm:w-56 lg:-right-4 lg:-top-20 lg:w-48 xl:-right-8 xl:-top-10 xl:w-56">
           <div data-hero-card className="hero-glass h-full rounded-2xl p-4 sm:p-5">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-count={UPTIME_SLA}>{UPTIME_SLA}</p>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300"><span className="size-1.5 rounded-full bg-emerald-400" />SLA</span>
-            </div>
-            <p className="mt-1 text-xs text-white/55">SLA-backed, monitored 24/7</p>
+            <p className="flex flex-col">
+              <span className="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-count={uptimeValue}>{uptimeValue}</span>
+              <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-white/60"><span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-400" />{uptimeLabel}</span>
+            </p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div data-hero-bar className="h-full rounded-full bg-emerald-400" style={{ width: `${uptimePercent}%` }} /></div>
           </div>
         </div>

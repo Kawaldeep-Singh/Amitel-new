@@ -55,16 +55,16 @@ export function FeasibilityForm({ variant2 = false }: { variant2?: boolean } = {
   });
   const fieldClass = "mt-2 min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-amitel-ink outline-none transition placeholder:text-slate-400 focus:border-amitel-red focus:ring-2 focus:ring-amitel-red/15";
 
-  return <section id="feasibility" className="bg-white py-16 sm:py-20 lg:py-24">
+  return <section id="feasibility" className={`${variant2 ? "bg-white" : "bg-amitel-bg"} py-16 sm:py-20 lg:py-24`}>
     <Container>
       <div className="grid grid-cols-12 items-start gap-6 lg:gap-8">
-        <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-32"><SectionHeader eyebrow={variant2 ? "Get connected" : feasibilityCopy.eyebrow} title={variant2 ? "Get your business online with dedicated internet" : feasibilityCopy.title} description={feasibilityCopy.description} />
+        <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-32"><SectionHeader eyebrow={variant2 ? "Get connected" : undefined} title={variant2 ? "Get your business online with dedicated internet" : feasibilityCopy.title} description={feasibilityCopy.description} />
           {variant2 ? <>
             <div className="mt-7 grid gap-2">{["Free feasibility check", `Quote within ${RESPONSE_TIME}`, "No data cap"].map((benefit) => <p key={benefit} className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur-sm">{benefit}</p>)}</div>
             <div className="mt-5 flex flex-wrap gap-3"><Button href={contact.phoneHref} variant="secondary">Call us</Button><Button href={contact.whatsapp} variant="ghost">WhatsApp</Button></div>
           </> : <div className="mt-8 rounded-2xl bg-amitel-ink p-6 text-white"><p className="text-xs font-bold uppercase tracking-[.17em] text-red-300">{feasibilityCopy.companyName}</p><p className="mt-3 text-sm leading-6 text-slate-300">{contact.address}</p><a href={contact.phoneHref} className="mt-4 inline-block text-sm font-semibold text-white">{contact.phoneDisplay}</a></div>}
         </div>
-        <form onSubmit={submit} className="col-span-12 grid gap-4 rounded-2xl border border-slate-200/80 bg-amitel-bg p-5 shadow-sm sm:grid-cols-2 sm:p-8 lg:col-span-7" noValidate>
+        <form onSubmit={submit} className={`col-span-12 grid gap-4 rounded-2xl border border-slate-200/80 ${variant2 ? "bg-amitel-bg" : "bg-white"} p-5 shadow-sm sm:grid-cols-2 sm:p-8 lg:col-span-7`} noValidate>
           <div className="absolute -left-[10000px] top-auto size-px overflow-hidden"><label htmlFor="website">Website</label><input id="website" tabIndex={-1} autoComplete="off" {...register("website")}/></div>
           {([
             ["name", feasibilityCopy.labels.name, "text"], ["phone", feasibilityCopy.labels.phone, "tel"], ["email", feasibilityCopy.labels.email, "email"], ["company", feasibilityCopy.labels.company, "text"], ["city", feasibilityCopy.labels.city, "text"], ["pincode", feasibilityCopy.labels.pincode, "text"],

@@ -6,10 +6,10 @@ import { useEffect, useRef, useState, type KeyboardEventHandler } from "react";
 import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ImageOrPlaceholder } from "@/components/ui/ImageOrPlaceholder";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contact, navigation, socials } from "@/data/home";
 import { routes } from "@/lib/routes";
 
-const socialGlyphs = ["f", "X", "◎", "in"];
 type SolutionItem = NonNullable<(typeof navigation)[number]["items"]>[number];
 const solutions = navigation.reduce<SolutionItem[]>((items, item) => {
   if (item.items) items.push(...item.items);
@@ -86,8 +86,15 @@ export function Header() {
 
   return <>
     <div className="hidden h-10 bg-amitel-ink text-xs text-white/80 md:block"><div className="container-x flex h-full items-center justify-between">
-      <div className="flex items-center gap-5"><a className="inline-flex items-center gap-2" href={contact.phoneHref}><Phone size={13}/><span>24/7 Support: {contact.phoneDisplay}</span></a><a className="inline-flex items-center gap-2" href={`mailto:${contact.email}`}><Mail size={13}/>{contact.email}</a></div>
-      <div className="flex items-center gap-4"><span className="inline-flex items-center gap-1"><MapPin size={13}/>Noida, Delhi NCR</span>{socials.map((social, index) => <a key={social.name} aria-label={`Amitel on ${social.name}`} href={social.href} target="_blank" rel="noreferrer" className="min-w-4 text-center font-semibold hover:text-white"><span aria-hidden="true">{socialGlyphs[index]}</span></a>)}</div>
+      <div className="flex items-center gap-6">
+        <a className="topbar-link group" href={contact.phoneHref}><span className="topbar-icon"><Phone size={13} className="topbar-ring" aria-hidden="true"/></span><span>24/7 Support: {contact.phoneDisplay}</span></a>
+        <a className="topbar-link group" href={`mailto:${contact.email}`}><span className="topbar-icon"><Mail size={13} className="topbar-hop" aria-hidden="true"/></span>{contact.email}</a>
+      </div>
+      <div className="flex items-center gap-5">
+        <span className="topbar-link group cursor-default"><span className="topbar-icon"><MapPin size={13} className="topbar-drop" aria-hidden="true"/></span>Noida, Delhi NCR</span>
+        <span aria-hidden="true" className="h-4 w-px bg-white/15" />
+        <div className="flex items-center gap-1.5">{socials.map((social) => <a key={social.name} aria-label={`Amitel on ${social.name}`} href={social.href} target="_blank" rel="noreferrer" className="topbar-social"><SocialIcon name={social.name} className="size-3.5" /></a>)}</div>
+      </div>
     </div></div>
     <header ref={root} className="sticky top-0 z-50">
     <div className={`border-b border-slate-200/80 bg-white/95 backdrop-blur transition-[box-shadow] ${scrolled ? "shadow-sm" : ""}`}>

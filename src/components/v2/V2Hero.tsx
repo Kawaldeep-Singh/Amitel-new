@@ -54,17 +54,19 @@ export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
 
   const goToContact = () => scrollWithLenis("#v2-contact", { offset: -80 });
 
-  if (clientOnly) return <section ref={root} id="hero" className="v2-hero relative overflow-hidden bg-v2-paper pb-16 pt-10 text-v2-ink sm:pt-14 lg:pb-24">
+  if (clientOnly) return <section ref={root} id="hero" className="v2-hero relative isolate overflow-hidden bg-v2-paper pb-20 pt-15 text-v2-ink lg:pb-28">
+    {/* Decoration only: a dot grid that fades out toward the text, and a soft red glow behind the photo. */}
+    <div aria-hidden="true" className="v2-hero-dots pointer-events-none absolute inset-y-0 right-0 -z-10 w-full lg:w-[62%]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-40 -z-10 size-[32rem] rounded-full bg-amitel-red/[.06] blur-3xl" />
     <div className="container-x">
-      <div aria-hidden="true" className="border-b border-v2-line" />
-      <div className="mt-10 grid items-center gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-10">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <h1 aria-label={clientHero.h1} className="v2-display text-[clamp(2.1rem,4.7vw,5rem)] font-medium leading-[.96] tracking-[-.05em]">
+          <h1 aria-label={clientHero.h1} className="v2-display v2-t-hero">
             <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.before}</span></span>
             <span aria-hidden="true" className="block overflow-hidden pb-[.08em]"><span data-v2-line className="block"><em className="v2-serif pr-[.06em] font-normal italic tracking-[-.02em] text-amitel-red">{clientHero.h1Lines.accent}</em></span></span>
             <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.after}</span></span>
           </h1>
-          <h2 data-v2-fade className="mt-8 max-w-xl text-lg font-normal leading-relaxed text-v2-ink/70 sm:text-xl">{clientHero.h2}</h2>
+          <h2 data-v2-fade className="mt-8 max-w-xl v2-t-lead font-normal text-v2-ink/70">{clientHero.h2}</h2>
           <div data-v2-fade className="mt-9 flex flex-wrap items-center gap-3">
             <button type="button" onClick={goToContact} className="v2-btn group inline-flex h-14 items-center gap-3 rounded-full bg-v2-ink pl-6 pr-2 text-sm font-semibold text-white transition-colors hover:bg-amitel-red">
               {clientConnect.title}
@@ -76,6 +78,11 @@ export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
 
         <div data-v2-frame className="relative lg:col-span-5">
           <span aria-hidden="true" className="absolute -right-24 -top-24 -z-0 size-[28rem] rounded-full bg-amitel-red/10 blur-3xl" />
+          <svg aria-hidden="true" viewBox="0 0 200 200" className="v2-hero-ring pointer-events-none absolute -bottom-16 -right-16 hidden size-48 text-amitel-red/40 sm:block lg:-right-20">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 6" />
+            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeOpacity=".5" strokeWidth="1" />
+            <circle cx="100" cy="4" r="4" fill="#e51924" />
+          </svg>
           <div data-v2-media className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-v2-ink/5 shadow-[0_40px_80px_-30px_rgba(11,15,23,.45)] sm:aspect-[16/10] lg:aspect-[4/3]">
             <Image src={v2Hero.image} alt={v2Hero.imageAlt} fill priority sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-v2-ink/40 via-transparent to-transparent" />
@@ -92,18 +99,22 @@ export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
         </div>
       </div>
     </div>
+
+    <button type="button" aria-label="Scroll down" onClick={() => scrollWithLenis("#commitment", { offset: -80 })} className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-v2-ink/40 transition-colors hover:text-amitel-red lg:block">
+      <span aria-hidden="true" className="flex h-10 w-6 justify-center rounded-full border-2 border-current pt-2"><span className="v2-scroll-dot block size-1.5 rounded-full bg-current" /></span>
+    </button>
   </section>;
 
-  return <section ref={root} id="hero" className="v2-hero relative bg-v2-paper pb-10 pt-10 text-v2-ink sm:pt-14 lg:pb-16">
+  return <section ref={root} id="hero" className="v2-hero relative bg-v2-paper pb-10 pt-15 text-v2-ink lg:pb-16">
     <div className="container-x">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-v2-line pb-5 font-mono text-[11px] uppercase tracking-[.18em] text-v2-ink/55">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-v2-line pb-5 v2-t-label text-v2-ink/55">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {v2Hero.kicker.map((item, index) => <span key={item} data-v2-kicker className="inline-flex items-center gap-3">{index > 0 && <span aria-hidden="true" className="text-amitel-red">/</span>}{item}</span>)}
         </p>
         <p data-v2-kicker className="hidden items-center gap-2 sm:inline-flex"><span className="size-1.5 rounded-full bg-amitel-red" />24/7 support desk</p>
       </div>
 
-      <h1 aria-label={clientHero.h1} className="v2-display mt-10 text-[clamp(2.1rem,6.8vw,7.4rem)] font-medium leading-[.94] tracking-[-.05em] sm:mt-14">
+      <h1 aria-label={clientHero.h1} className="v2-display mt-10 v2-t-hero sm:mt-14">
         <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.before}</span></span>
         <span aria-hidden="true" className="block overflow-hidden pb-[.08em]"><span data-v2-line className="block"><em className="v2-serif pr-[.06em] font-normal italic tracking-[-.02em] text-amitel-red">{clientHero.h1Lines.accent}</em></span></span>
         <span aria-hidden="true" className="block overflow-hidden pb-[.06em]"><span data-v2-line className="block">{clientHero.h1Lines.after}</span></span>
@@ -111,7 +122,7 @@ export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
-          <h2 data-v2-fade className="max-w-xl text-lg font-normal leading-relaxed text-v2-ink/70 sm:text-xl">{clientHero.h2}</h2>
+          <h2 data-v2-fade className="max-w-xl v2-t-lead font-normal text-v2-ink/70">{clientHero.h2}</h2>
           <div data-v2-fade className="mt-8 flex flex-wrap items-center gap-3">
             <button type="button" onClick={goToContact} className="v2-btn group inline-flex h-14 items-center gap-3 rounded-full bg-v2-ink pl-6 pr-2 text-sm font-semibold text-white transition-colors hover:bg-amitel-red">
               {v2Hero.primary}
@@ -122,8 +133,8 @@ export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
         </div>
         <dl className="grid grid-cols-2 border-t border-v2-line lg:col-span-5 lg:col-start-8">
           {v2Hero.specs.map((spec, index) => <div key={spec.label} data-v2-spec className={`border-b border-v2-line py-4 ${index % 2 === 0 ? "pr-4" : "border-l pl-4 sm:pl-6"}`}>
-            <dt className="font-mono text-[10px] uppercase tracking-[.16em] text-v2-ink/50">{spec.label}</dt>
-            <dd className="v2-display mt-1.5 text-xl font-medium tracking-tight sm:text-2xl">{spec.value}</dd>
+            <dt className="v2-t-label text-v2-ink/50">{spec.label}</dt>
+            <dd className="v2-display mt-1.5 v2-t-h4">{spec.value}</dd>
           </div>)}
         </dl>
       </div>
@@ -134,8 +145,8 @@ export function V2Hero({ clientOnly = false }: { clientOnly?: boolean }) {
         <Image src={v2Hero.image} alt={v2Hero.imageAlt} fill priority sizes="100vw" className="object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-v2-ink/55 via-transparent to-transparent" />
         <div data-v2-caption className="container-x absolute inset-x-0 bottom-8 flex flex-wrap items-end justify-between gap-4 text-white sm:bottom-12">
-          <p className="v2-display max-w-md text-2xl font-medium leading-tight tracking-tight sm:text-3xl">A dedicated fiber path from your desk to the internet.</p>
-          <button type="button" onClick={() => scrollWithLenis("#commitment", { offset: -80 })} className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.18em] text-white/80 transition-colors hover:text-white">Scroll to explore<ArrowDownRight size={14} aria-hidden="true" /></button>
+          <p className="v2-display v2-t-h3 max-w-md">A dedicated fiber path from your desk to the internet.</p>
+          <button type="button" onClick={() => scrollWithLenis("#commitment", { offset: -80 })} className="inline-flex items-center gap-2 v2-t-label text-white/80 transition-colors hover:text-white">Scroll to explore<ArrowDownRight size={14} aria-hidden="true" /></button>
         </div>
       </div>
     </div>

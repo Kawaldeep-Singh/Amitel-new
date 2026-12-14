@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { ArrowDownUp, ArrowUpRight, ChartNoAxesColumnIncreasing, Gauge, Globe, Network, Rocket, ShieldCheck, ServerCog } from "lucide-react";
 import { useGSAP } from "@gsap/react";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ImageOrPlaceholder } from "@/components/ui/ImageOrPlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
@@ -37,7 +36,7 @@ export function WhyBento() {
   const card = "spotlight-card h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
   const title = "font-display text-lg font-semibold leading-snug text-amitel-ink sm:text-xl";
 
-  return <section id="why-us" ref={root} className="bg-white py-16 sm:py-20 lg:py-24">
+  return <section id="why-us" ref={root} className="bg-amitel-bg py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader eyebrow={clientWhy.title} title={clientWhy.text} />
       <div className="mt-10 grid auto-rows-[minmax(190px,auto)] items-stretch gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-12">
@@ -76,7 +75,7 @@ export function WhyBento() {
         </Reveal>
         <Reveal delay={.12} className="lg:col-span-4">
           <article onPointerMove={spotlight} className="spotlight-card flex h-full flex-col justify-between rounded-2xl bg-amitel-red p-6 text-white shadow-[0_14px_40px_rgba(229,25,36,.18)]">
-            <ArrowUpRight className="size-6" aria-hidden="true"/><div><h3 className="font-display text-lg font-semibold sm:text-xl">{contract}</h3><Button href="#feasibility" variant="secondary" className="mt-5 min-h-10 px-4 py-2 text-xs">{whyCopy.cta}<ArrowUpRight size={14} aria-hidden="true"/></Button></div>
+            <ArrowUpRight className="size-6" aria-hidden="true"/><h3 className="font-display text-2xl font-semibold leading-snug sm:text-3xl">{contract}</h3>
           </article>
         </Reveal>
         <Reveal delay={.16} className="lg:col-span-4">

@@ -16,7 +16,9 @@ const marks = [
 
 export const placeholderLogoCount = marks.length;
 
-export function PlaceholderLogo({ index, className }: { index: number; className?: string }) {
+/** markOnly: just the symbol, no "Logo 01" wordmark (for small round badges). */
+export function PlaceholderLogo({ index, className, markOnly = false }: { index: number; className?: string; markOnly?: boolean }) {
+  if (markOnly) return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cn("size-6 shrink-0", className)}>{marks[index % marks.length]}</svg>;
   return <span className={cn("inline-flex items-center gap-2.5", className)}>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-7 shrink-0">{marks[index % marks.length]}</svg>
     <span className="text-sm font-bold uppercase tracking-[.14em]">Logo {String((index % marks.length) + 1).padStart(2, "0")}</span>

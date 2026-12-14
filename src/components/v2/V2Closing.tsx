@@ -40,7 +40,7 @@ export function V2Coverage({ index = "08" }: { index?: string }) {
     scrollWithLenis("#v2-contact", { offset: -80 });
   };
 
-  return <section ref={root} className="relative isolate overflow-hidden bg-v2-ink py-24 text-white sm:py-32">
+  return <section ref={root} className="relative isolate overflow-hidden bg-v2-ink v2-section text-white">
     <div data-cov-bg className="absolute -inset-y-[12%] inset-x-0 -z-10">
       <Image src={v2Coverage.image} alt="" fill sizes="100vw" className="object-cover opacity-45" />
     </div>
@@ -48,10 +48,10 @@ export function V2Coverage({ index = "08" }: { index?: string }) {
     <div className="container-x grid gap-14 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-6">
         <SectionLabel index={index} light>{v2Coverage.label}</SectionLabel>
-        <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,5vw,4.6rem)] font-medium leading-[.98] tracking-[-.045em]">{v2Coverage.title}</SplitReveal>
-        <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">{v2Coverage.text}</p>
+        <SplitReveal className="v2-display mt-6 v2-t-h2">{v2Coverage.title}</SplitReveal>
+        <p className="mt-6 max-w-md v2-t-lead text-white/65">{v2Coverage.text}</p>
         <form onSubmit={check} noValidate className="mt-10 max-w-md">
-          <label htmlFor="v2-cov-pin" className="font-mono text-[11px] uppercase tracking-[.16em] text-white/55">Your office pincode</label>
+          <label htmlFor="v2-cov-pin" className="v2-t-label text-white/55">Your office pincode</label>
           <div className={`mt-3 flex items-center border-b-2 transition-colors ${error ? "border-red-400" : "border-white/30 focus-within:border-white"}`}>
             <MapPin size={18} aria-hidden="true" className="shrink-0 text-white/50" />
             <input id="v2-cov-pin" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pincode} onChange={(event) => { setPincode(event.target.value.replace(/\D/g, "")); if (error) setError(""); }} aria-invalid={error ? "true" : "false"} aria-describedby={error ? "v2-cov-err" : undefined} placeholder="201301" className="h-14 w-full bg-transparent px-3 text-xl text-white outline-none placeholder:text-white/30 focus-visible:outline-none" />
@@ -62,7 +62,7 @@ export function V2Coverage({ index = "08" }: { index?: string }) {
       </div>
       <ul data-cities className="lg:col-span-5 lg:col-start-8">
         {v2Coverage.cities.map((city) => <li key={city} className="overflow-hidden border-b border-white/12">
-          <span data-city className="v2-display flex items-center justify-between py-3 text-[clamp(1.6rem,3vw,2.6rem)] font-medium tracking-[-.03em]">{city}<span aria-hidden="true" className="size-2 rounded-full bg-amitel-red" /></span>
+          <span data-city className="v2-display flex items-center justify-between py-3 v2-t-h3">{city}<span aria-hidden="true" className="size-2 rounded-full bg-amitel-red" /></span>
         </li>)}
       </ul>
     </div>
@@ -74,12 +74,12 @@ export function V2Coverage({ index = "08" }: { index?: string }) {
 export function V2Faq({ index = "09", clientOnly = false }: { index?: string; clientOnly?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
-  return <section id="faq" className="bg-v2-paper py-24 text-v2-ink sm:py-32">
+  return <section id="faq" className="bg-v2-paper v2-section text-v2-ink">
     <div className="container-x grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <div className="lg:sticky lg:top-28">
           <SectionLabel index={index}>{clientFaq.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 text-[clamp(2.1rem,4vw,3.6rem)] font-medium leading-[1] tracking-[-.045em]">{clientFaq.title}</SplitReveal>
+          <SplitReveal className="v2-display mt-6 v2-t-h2">{clientFaq.title}</SplitReveal>
           {!clientOnly && <p className="mt-6 text-base text-v2-ink/60">Still unsure? <a href={contact.phoneHref} className="font-semibold text-v2-ink underline decoration-amitel-red decoration-2 underline-offset-4">Call {contact.phoneDisplay}</a></p>}
         </div>
       </div>
@@ -91,12 +91,12 @@ export function V2Faq({ index = "09", clientOnly = false }: { index?: string; cl
           return <li key={item.q} className="border-b border-v2-line">
             <h3>
               <button id={buttonId} type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : itemIndex)} className="group flex w-full items-center justify-between gap-6 py-6 text-left">
-                <span className="v2-display text-xl font-medium tracking-tight sm:text-2xl">{item.q}</span>
+                <span className="v2-display v2-t-h4">{item.q}</span>
                 <span className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${isOpen ? "rotate-45 border-amitel-red bg-amitel-red text-white" : "border-v2-ink/20 group-hover:border-v2-ink"}`}><Plus size={18} aria-hidden="true" /></span>
               </button>
             </h3>
             <div id={panelId} role="region" aria-labelledby={buttonId} className={`v2-accordion ${isOpen ? "is-open" : ""}`}>
-              <div className="overflow-hidden"><p className="max-w-2xl pb-7 pr-14 text-base leading-relaxed text-v2-ink/65">{item.a}</p></div>
+              <div className="overflow-hidden"><p className="max-w-2xl pb-7 pr-14 v2-t-body text-v2-ink/65">{item.a}</p></div>
             </div>
           </li>;
         })}
@@ -145,15 +145,15 @@ export function V2Contact({ index = "10", clientOnly = false }: { index?: string
   });
 
   const field = "mt-2 h-12 w-full border-0 border-b border-v2-ink/20 bg-transparent px-0 text-base text-v2-ink outline-none transition-colors placeholder:text-v2-ink/30 focus:border-v2-ink focus-visible:outline-none aria-[invalid=true]:border-red-500";
-  const label = "font-mono text-[10px] uppercase tracking-[.16em] text-v2-ink/55";
+  const label = "v2-t-label text-v2-ink/55";
   const err = (message?: string) => message ? <p role="alert" className="mt-1.5 text-xs text-red-600">{message}</p> : null;
 
-  return <section id="v2-contact" className="bg-white py-24 text-v2-ink sm:py-32">
+  return <section id="v2-contact" className="bg-white v2-section text-v2-ink">
     <div className="container-x grid gap-14 lg:grid-cols-12">
       <div className="lg:col-span-5">
         <SectionLabel index={index}>{clientOnly ? null : v2Contact.label}</SectionLabel>
-        <SplitReveal className="v2-display mt-6 text-[clamp(2.6rem,6vw,5.6rem)] font-medium leading-[.92] tracking-[-.05em]">{clientConnect.title}</SplitReveal>
-        <p className="mt-6 max-w-sm text-lg leading-relaxed text-v2-ink/60">{clientConnect.text}</p>
+        <SplitReveal className="v2-display mt-6 v2-t-h2">{clientConnect.title}</SplitReveal>
+        <p className="mt-6 max-w-sm v2-t-lead text-v2-ink/60">{clientConnect.text}</p>
         {!clientOnly && <ul className="mt-10 grid gap-3">{v2Contact.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm font-medium"><CheckCircle2 size={18} aria-hidden="true" className="text-amitel-red" />{point}</li>)}</ul>}
         <div className="mt-10 grid gap-2 border-t border-v2-line pt-8 text-sm">
           <a href={contact.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:text-amitel-red"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
@@ -163,7 +163,7 @@ export function V2Contact({ index = "10", clientOnly = false }: { index?: string
 
       <div className="rounded-md bg-v2-paper p-6 sm:p-10 lg:col-span-7">
         {status === "success"
-          ? <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center"><CheckCircle2 size={44} aria-hidden="true" className="text-amitel-red" /><p className="v2-display mt-6 text-3xl font-medium tracking-tight">{feasibilityCopy.success}</p></div>
+          ? <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center"><CheckCircle2 size={44} aria-hidden="true" className="text-amitel-red" /><p className="v2-display v2-t-h3 mt-6">{feasibilityCopy.success}</p></div>
           : <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
             <div><label htmlFor="v2-name" className={label}>{feasibilityCopy.labels.name}</label><input id="v2-name" autoComplete="name" aria-invalid={!!errors.name} className={field} {...register("name")} />{err(errors.name?.message)}</div>
             <div><label htmlFor="v2-phone" className={label}>{feasibilityCopy.labels.phone}</label><input id="v2-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={feasibilityCopy.phonePlaceholder} aria-invalid={!!errors.phone} className={field} {...register("phone")} />{err(errors.phone?.message)}</div>

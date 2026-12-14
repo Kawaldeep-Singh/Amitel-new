@@ -31,25 +31,25 @@ export function V2Solutions({ index: sectionIndex = "02", clientOnly = false }: 
     return () => mm.revert();
   }, { scope: root });
 
-  return <section ref={root} id="solutions" className="bg-white py-24 text-v2-ink sm:py-32">
+  return <section ref={root} id="solutions" className="bg-white v2-section text-v2-ink">
     <div className="container-x">
-      <div className="grid gap-6 border-b border-v2-line pb-12 lg:grid-cols-12 lg:items-end">
+      <div className="grid gap-6 border-b border-v2-line pb-10 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <SectionLabel index={sectionIndex}>{clientOnly ? null : v2Solutions.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,5vw,4.6rem)] font-medium leading-[.98] tracking-[-.045em]">{clientOffer.title}</SplitReveal>
+          <SplitReveal className="v2-display mt-6 v2-t-h2">{clientOffer.title}</SplitReveal>
         </div>
-        <p className="max-w-md text-lg leading-relaxed text-v2-ink/60 lg:col-span-4 lg:col-start-9">{clientOffer.text}</p>
+        <p className="max-w-md v2-t-lead text-v2-ink/60 lg:col-span-4 lg:col-start-9">{clientOffer.text}</p>
       </div>
 
       <div className="grid lg:grid-cols-12 lg:gap-12">
         <ol className="lg:col-span-6">
-          {v2Solutions.items.map((item, index) => <li key={item.number} data-solution className="flex flex-col justify-center border-b border-v2-line py-12 lg:min-h-[72vh] lg:py-16">
+          {v2Solutions.items.map((item, index) => <li key={item.number} data-solution className="flex flex-col justify-center border-b border-v2-line py-12 lg:min-h-[42vh] lg:py-10">
             <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-md lg:hidden">
               <Image src={item.image} alt={item.alt} fill sizes="90vw" className="object-cover" />
             </div>
             <p className="font-mono text-xs tracking-[.18em] text-v2-ink/45"><span className={`transition-colors duration-500 ${active === index ? "lg:text-amitel-red" : ""}`}>{item.number}</span> / {total}</p>
-            <h3 className={`v2-display mt-4 text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-[1] tracking-[-.04em] transition-colors duration-500 ${active === index ? "" : "lg:text-v2-ink/25"}`}>{clientOnly ? <Link href={item.href} className="group/title inline-flex items-start gap-3 hover:text-amitel-red">{item.title}<ArrowUpRight aria-hidden="true" className="mt-[.15em] size-[.6em] shrink-0 transition-transform group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5" /></Link> : item.title}</h3>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-v2-ink/65 sm:text-lg">{item.description}</p>
+            <h3 className={`v2-display mt-4 v2-t-h3 transition-colors duration-500 ${active === index ? "" : "lg:text-v2-ink/25"}`}>{clientOnly ? <Link href={item.href} className="group/title inline-flex items-start gap-3 hover:text-amitel-red">{item.title}<ArrowUpRight aria-hidden="true" className="mt-[.15em] size-[.6em] shrink-0 transition-transform group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5" /></Link> : item.title}</h3>
+            <p className="mt-5 max-w-lg v2-t-body text-v2-ink/65">{item.description}</p>
             {!clientOnly && <><ul className="mt-6 grid gap-2.5">
               {item.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm font-medium text-v2-ink/80"><span className="flex size-5 items-center justify-center rounded-full bg-amitel-red/10 text-amitel-red"><Check size={12} strokeWidth={3} aria-hidden="true" /></span>{point}</li>)}
             </ul>
@@ -60,7 +60,7 @@ export function V2Solutions({ index: sectionIndex = "02", clientOnly = false }: 
         </ol>
 
         <div className="hidden lg:col-span-6 lg:block">
-          <div className="sticky top-[14vh] mt-12 h-[72vh] overflow-hidden rounded-md bg-v2-ink">
+          <div className="sticky top-[20vh] mt-10 h-[56vh] overflow-hidden rounded-md bg-v2-ink">
             {v2Solutions.items.map((item, index) => <div key={item.number} aria-hidden={active !== index} className={`v2-stack-image absolute inset-0 ${active === index ? "is-active" : index < active ? "is-before" : ""}`}>
               <Image src={item.image} alt={active === index ? item.alt : ""} fill sizes="45vw" className="object-cover" />
             </div>)}

@@ -14,7 +14,7 @@ export const motionOkQuery = "(prefers-reduced-motion: no-preference)";
 
 /** Mono section label: "(03) — Solutions" with a hairline. */
 export function SectionLabel({ index, children, light = false, className }: { index: string; children?: ReactNode; light?: boolean; className?: string }) {
-  return <p className={cn("flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[.18em]", light ? "text-white/55" : "text-v2-ink/55", className)}>
+  return <p className={cn("flex items-center gap-3 v2-t-label", light ? "text-white/55" : "text-v2-ink/55", className)}>
     <span className={light ? "text-white" : "text-v2-ink"}>({index})</span>
     <span aria-hidden="true" className={cn("h-px w-8", light ? "bg-white/30" : "bg-v2-ink/25")} />
     {children}

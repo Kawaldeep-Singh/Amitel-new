@@ -49,7 +49,7 @@ export function Commitment() {
 /* ---------------- Industries We Serve ---------------- */
 
 export function Industries() {
-  return <section id="industries" className="bg-white py-16 sm:py-20 lg:py-24">
+  return <section id="industries" className="bg-amitel-bg py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader title={clientIndustries.title} description={clientIndustries.text} />
       <ul className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -74,13 +74,13 @@ export function Industries() {
 
 export function ClientLogos() {
   const logos = Array.from({ length: clientClients.logoCount }, (_, index) => index);
-  return <section id="clients" className="overflow-hidden border-y border-slate-100 bg-amitel-bg py-16 sm:py-20 lg:py-24">
+  return <section id="clients" className="overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader title={clientClients.title} description={clientClients.text} centered />
     </Container>
     <div className="marquee relative mt-10 overflow-hidden [--logo-bg:#fff] sm:mt-12">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-amitel-bg to-transparent sm:w-32" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-amitel-bg to-transparent sm:w-32" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-32" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-32" />
       <div className="marquee-track flex w-max">
         {[false, true].map((copy) => <ul key={String(copy)} aria-hidden={copy || undefined} className="flex shrink-0 gap-4 pr-4">
           {logos.map((index) => <li key={index} className="flex h-20 w-52 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 grayscale transition hover:border-amitel-red/30 hover:text-amitel-red">
@@ -97,7 +97,7 @@ export function ClientLogos() {
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
-  return <section id="faq" className="border-y border-slate-100 bg-amitel-bg py-16 sm:py-20 lg:py-24">
+  return <section id="faq" className="bg-white py-16 sm:py-20 lg:py-24">
     <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-4">
         <SectionHeader eyebrow={clientFaq.label} title={clientFaq.title} className="lg:sticky lg:top-32" />

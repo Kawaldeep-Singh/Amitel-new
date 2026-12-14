@@ -49,18 +49,18 @@ export function V2Compare({ index = "03" }: { index?: string }) {
   const lowestIndex = v2Compare.shared.indexOf(lowest);
   const dip = point(lowest, lowestIndex, v2Compare.shared.length);
 
-  return <section ref={root} className="bg-v2-ink py-24 text-white sm:py-32">
+  return <section ref={root} className="bg-v2-ink v2-section text-white">
     <div className="container-x">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">
           <SectionLabel index={index} light>{v2Compare.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 text-[clamp(2.2rem,4.4vw,4.2rem)] font-medium leading-[1] tracking-[-.045em]">{v2Compare.title}</SplitReveal>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">{v2Compare.text}</p>
+          <SplitReveal className="v2-display mt-6 v2-t-h2">{v2Compare.title}</SplitReveal>
+          <p className="mt-6 max-w-md v2-t-lead text-white/60">{v2Compare.text}</p>
         </div>
 
         <figure data-chart className="rounded-md border border-white/10 bg-white/[.03] p-5 sm:p-8 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[11px] uppercase tracking-[.16em] text-white/50">Speed through a working day</p>
+            <p className="v2-t-label text-white/50">Speed through a working day</p>
             <div className="flex gap-5 text-xs">
               <span data-legend className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded bg-amitel-red" />Amitel dedicated</span>
               <span data-legend className="inline-flex items-center gap-2 text-white/60"><span className="h-0.5 w-5 rounded bg-white/50" />Shared broadband</span>
@@ -87,19 +87,19 @@ export function V2Compare({ index = "03" }: { index?: string }) {
         </figure>
       </div>
 
-      <ul className="mt-16 grid gap-3 sm:hidden">
+      <ul className="mt-12 grid gap-3 sm:hidden">
         {v2Compare.rows.map((row) => <li key={row.feature} className="rounded-md border border-white/10 p-4">
-          <p className="font-mono text-[10px] uppercase tracking-[.16em] text-white/45">{row.feature}</p>
+          <p className="v2-t-label text-white/45">{row.feature}</p>
           <p className="v2-display mt-2 text-lg font-medium"><span className="mr-2 inline-block size-2 rounded-full bg-amitel-red align-middle" />{row.amitel}</p>
           <p className="mt-1 text-sm text-white/45">Broadband: {row.broadband}</p>
         </li>)}
       </ul>
 
-      <div data-table className="mt-20 hidden sm:block">
+      <div data-table className="mt-14 hidden sm:block">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">Shared broadband compared with an Amitel leased line</caption>
           <thead>
-            <tr className="font-mono text-[11px] uppercase tracking-[.16em] text-white/45">
+            <tr className="v2-t-label text-white/45">
               <th scope="col" className="border-b border-white/15 py-4 pr-4 font-medium"> </th>
               <th scope="col" className="border-b border-white/15 py-4 pr-4 font-medium">Shared broadband</th>
               <th scope="col" className="border-b border-white/15 py-4 font-medium text-white">Amitel leased line</th>

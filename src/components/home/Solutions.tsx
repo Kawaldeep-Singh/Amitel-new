@@ -77,7 +77,6 @@ export function Solutions() {
   return <section id="solutions" ref={root} className="overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-10 lg:pt-24">
     <Container>
       <SectionHeader
-        eyebrow={solutionCopy.sectionEyebrow}
         title={solutionCopy.sectionTitle}
         description={solutionCopy.sectionDescription}
         action={<span className="font-mono text-sm font-semibold text-slate-400"><span ref={counter} className="text-amitel-ink">01</span> / {total}</span>}
@@ -93,13 +92,12 @@ export function Solutions() {
               <span aria-hidden="true" className="absolute right-3.5 top-3.5 rounded-full border border-white/70 bg-white/90 px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider text-amitel-ink shadow-sm">{solution.number} <span className="text-amitel-red">/ {total}</span></span>
             </div>
             <div className="flex min-h-0 flex-1 flex-col p-5 sm:p-6">
-              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-amitel-red">{solutionCopy.eyebrow}</p>
-              <h3 className="font-display text-lg font-semibold leading-tight text-amitel-ink">{solution.title}</h3>
+              <h3 className="font-display text-lg font-semibold leading-tight text-amitel-ink">
+                {/* The whole card is clickable through this link's stretched ::after. */}
+                <Link href={solution.href} className="transition-colors after:absolute after:inset-0 after:rounded-2xl hover:text-amitel-red group-hover:text-amitel-red">{solution.title}</Link>
+              </h3>
               <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{solution.description}</p>
-              <Link href={solution.href} className="mt-auto inline-flex min-h-10 items-center justify-between gap-3 self-start pt-3 text-sm font-bold text-amitel-ink transition-colors hover:text-amitel-red">
-                {solutionCopy.explore}
-                <span className="flex size-8 items-center justify-center rounded-full bg-amitel-red text-white transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><ArrowUpRight size={16} aria-hidden="true" /></span>
-              </Link>
+              <span aria-hidden="true" className="mt-auto flex size-9 items-center justify-center self-start rounded-full bg-amitel-red text-white transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><ArrowUpRight size={16} /></span>
             </div>
           </article>)}
         </div>

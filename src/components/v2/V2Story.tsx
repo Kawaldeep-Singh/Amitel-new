@@ -37,10 +37,10 @@ export function V2Manifesto({ index = "01" }: { index?: string }) {
     return () => mm.revert();
   }, { scope: root });
 
-  return <section ref={root} id="v2-manifesto" className="bg-v2-paper py-24 text-v2-ink sm:py-32 lg:py-40">
+  return <section ref={root} id="v2-manifesto" className="bg-v2-paper v2-section text-v2-ink">
     <div className="container-x grid gap-8 lg:grid-cols-12">
       <SectionLabel index={index} className="lg:col-span-3 lg:pt-3">{v2Manifesto.label}</SectionLabel>
-      <p data-manifesto className="v2-display text-[clamp(1.75rem,3.6vw,3.4rem)] font-medium leading-[1.12] tracking-[-.03em] lg:col-span-9">
+      <p data-manifesto className="v2-display v2-t-statement lg:col-span-9">
         {v2Manifesto.text.split(" ").map((word, index) => <span key={`${word}-${index}`} data-word className="inline">{word} </span>)}
       </p>
     </div>

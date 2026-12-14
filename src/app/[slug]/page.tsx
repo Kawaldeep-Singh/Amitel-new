@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { commonCopy, contact } from "@/data/home";
 import { routeSlugs, routes } from "@/lib/routes";
+import { v2Sans, v2Serif } from "@/components/v2/fonts";
 
 export function generateStaticParams() { return routeSlugs.map((slug) => ({ slug })); }
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,13 +22,13 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   if (!routeSlugs.includes(slug)) notFound();
   return (
-    <>
+    <div className={`v2 ${v2Sans.variable} ${v2Serif.variable}`}>
       <Header />
-      <main id="main" className="flex min-h-screen items-center bg-amitel-bg pt-28">
+      <main id="main" className="flex min-h-[70vh] items-center bg-v2-paper text-v2-ink">
         <Container className="py-20">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[.22em] text-amitel-red">Amitel · Delhi NCR</p>
-          <h1 className="font-display max-w-4xl text-5xl font-semibold tracking-[-.05em] text-amitel-ink sm:text-7xl">{titleFromSlug(slug)}</h1>
-          <p className="mt-5 text-xl text-slate-600">{commonCopy.comingSoon}</p>
+          <p className="v2-t-label mb-5 text-amitel-red">Amitel · Delhi NCR</p>
+          <h1 className="v2-display v2-t-hero max-w-4xl">{titleFromSlug(slug)}</h1>
+          <p className="v2-t-lead mt-5 text-v2-ink/65">{commonCopy.comingSoon}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button href={routes.home} variant="dark"><ArrowLeft size={16} aria-hidden="true" />{commonCopy.backHome}</Button>
             <Button href={contact.phoneHref} variant="secondary"><ArrowUpRight size={16} aria-hidden="true" />{commonCopy.callUs}</Button>
@@ -35,6 +36,6 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ slu
         </Container>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
