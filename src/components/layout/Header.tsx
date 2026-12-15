@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { ImageOrPlaceholder } from "@/components/ui/ImageOrPlaceholder";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contact, navigation, socials } from "@/data/home";
-import { routes } from "@/lib/routes";
+import { isV1Path, routes as defaultRoutes, v1Routes } from "@/lib/routes";
 
 type SolutionItem = NonNullable<(typeof navigation)[number]["items"]>[number];
 const solutions = navigation.reduce<SolutionItem[]>((items, item) => {
@@ -18,6 +18,8 @@ const solutions = navigation.reduce<SolutionItem[]>((items, item) => {
 
 export function Header() {
   const pathname = usePathname();
+  /* Inside the V1 design, Home and About stay in V1. */
+  const routes = isV1Path(pathname) ? v1Routes : defaultRoutes;
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);

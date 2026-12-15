@@ -31,7 +31,7 @@ export default function HomeV1Page() {
       <Faq />
       <FeasibilityForm />
     </main>
-    <Footer />
+    <Footer variant="v1" />
     {/* Design switcher: V1 (this page) / V2 (home). */}
     <VariantSwitch current="v1" />
   </>;

@@ -436,3 +436,16 @@
   .v2-stack-image, .v2-accordion { transition: none; }
   .v2-hero-ring, .v2-scroll-dot { animation: none; }
 }
+
+/* ---------- About page (V1) ---------- */
+@media (min-width: 1024px) {
+  .about-slant { clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
+  .about-panel { flex: 1 1 0%; transition: flex-grow .8s cubic-bezier(.22, 1, .36, 1); }
+  .about-panel:hover { flex-grow: 1.6; }
+}
+.about-pulse { animation: about-pulse 3s cubic-bezier(.5, 0, .4, 1) infinite; }
+@keyframes about-pulse { from { stroke-dashoffset: 70; } to { stroke-dashoffset: -1000; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-pulse { display: none; }
+  .about-panel { transition: none; }
+}

@@ -4,14 +4,7 @@ import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucid
 import { Container } from "@/components/ui/Container";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { companyName, contact, footerCopy, footerServices, heroCoverageCities, socials } from "@/data/home";
-import { routes } from "@/lib/routes";
-
-const companyLinks = [
-  { label: "About Us", href: routes.about },
-  { label: "Blog", href: routes.blog },
-  { label: "Contact", href: routes.contact },
-  { label: "Privacy Policy", href: routes.privacy },
-];
+import { routes as defaultRoutes, v1Routes } from "@/lib/routes";
 
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${companyName}, ${contact.address}`)}`;
 
@@ -31,7 +24,15 @@ function LinkColumn({ title, children }: { title: string; children: React.ReactN
 
 const linkClass = "group inline-flex items-center gap-1.5 text-white/70 transition-colors hover:text-white focus-visible:text-white";
 
-export function Footer() {
+/** variant "v1" keeps the Home and About links inside the V1 design. */
+export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
+  const routes = variant === "v1" ? v1Routes : defaultRoutes;
+  const companyLinks = [
+    { label: "About Us", href: routes.about },
+    { label: "Blog", href: routes.blog },
+    { label: "Contact", href: routes.contact },
+    { label: "Privacy Policy", href: routes.privacy },
+  ];
   return (
     <footer className="footer-shell relative isolate overflow-hidden text-white" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Amitel contact and site links</h2>
