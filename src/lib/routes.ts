@@ -12,8 +12,11 @@ export const routes = {
 } as const;
 
 /* The V1 design has its own home and About page; every other page is shared. */
-export const v1Routes = { ...routes, home: "/v1", about: "/v1/about-us" } as const;
+/* V2 hidden: V1 is served at "/" and "/about-us", so its links point there. Restore the line below to bring V2 back. */
+// export const v1Routes = { ...routes, home: "/v1", about: "/v1/about-us" } as const;
+export const v1Routes = routes;
 export const isV1Path = (pathname: string) => pathname === "/v1" || pathname.startsWith("/v1/");
 
-/* Pages still served by the "Coming soon" template. Home and About have their own files. */
-export const routeSlugs = Object.values(routes).filter((route) => route !== routes.home && route !== routes.about).map((route) => route.slice(1));
+/* Pages still served by the "Coming soon" template. Home, About and Contact have their own files. */
+const builtRoutes: string[] = [routes.home, routes.about, routes.contact];
+export const routeSlugs = Object.values(routes).filter((route) => !builtRoutes.includes(route)).map((route) => route.slice(1));

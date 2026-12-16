@@ -12,7 +12,8 @@ import { SectionLabel, SplitReveal } from "@/components/v2/primitives";
 
 const total = String(v2Solutions.items.length).padStart(2, "0");
 
-export function V2Solutions({ index: sectionIndex = "02", clientOnly = false }: { index?: string; clientOnly?: boolean }) {
+/** Core services. The About page passes its own heading. */
+export function V2Solutions({ index: sectionIndex = "02", clientOnly = false, heading = clientOffer }: { index?: string; clientOnly?: boolean; heading?: { label?: string; title: string; text?: string } }) {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
@@ -34,11 +35,11 @@ export function V2Solutions({ index: sectionIndex = "02", clientOnly = false }: 
   return <section ref={root} id="solutions" className="bg-white v2-section text-v2-ink">
     <div className="container-x">
       <div className="grid gap-6 border-b border-v2-line pb-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <SectionLabel index={sectionIndex}>{clientOnly ? null : v2Solutions.label}</SectionLabel>
-          <SplitReveal className="v2-display mt-6 v2-t-h2">{clientOffer.title}</SplitReveal>
+        <div className={heading.text ? "lg:col-span-7" : "lg:col-span-9"}>
+          <SectionLabel index={sectionIndex}>{heading.label ?? (clientOnly ? null : v2Solutions.label)}</SectionLabel>
+          <SplitReveal className="v2-display mt-6 v2-t-h2">{heading.title}</SplitReveal>
         </div>
-        <p className="max-w-md v2-t-lead text-v2-ink/60 lg:col-span-4 lg:col-start-9">{clientOffer.text}</p>
+        {heading.text && <p className="max-w-md v2-t-lead text-v2-ink/60 lg:col-span-4 lg:col-start-9">{heading.text}</p>}
       </div>
 
       <div className="grid lg:grid-cols-12 lg:gap-12">

@@ -99,10 +99,10 @@ export function HeroSkyline() {
     <Container className="grid flex-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-16">
       {/* Copy */}
       <div data-sky-copy className="relative z-10 lg:col-span-7">
-        <h1 aria-label={clientHero.h1} className="font-display text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.35rem] min-[1360px]:text-[3.75rem] 2xl:text-[4.1rem]">
+        <h1 aria-label={clientHero.h1} className="t-title-long">
           <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block">{clientHero.h1Lines.before}</span></span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.2em]">
-            <span data-hero-line className="relative inline-block text-amitel-red">
+            <span data-hero-line className="t-accent t-accent-light relative inline-block">
               {clientHero.h1Lines.accent}
               <svg viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-[0.14em] left-0 h-[0.16em] w-full overflow-visible">
                 <path data-sky-swoosh d="M2 10 C 70 2, 170 2, 298 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
@@ -112,13 +112,13 @@ export function HeroSkyline() {
           <span aria-hidden="true" className="block overflow-hidden pb-[0.1em]"><span data-hero-line className="block text-white/90">{clientHero.h1Lines.after}</span></span>
         </h1>
 
-        <h2 data-hero-fade className="mt-6 max-w-xl text-base font-normal leading-relaxed text-white/70 sm:text-lg">{clientHero.h2}</h2>
+        <h2 data-hero-fade className="t-lead mt-6 max-w-xl font-normal text-white/75">{clientHero.h2}</h2>
 
         <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
           <button type="button" onClick={goToContact} className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white shadow-[0_10px_40px_-8px_rgba(229,25,36,.7)] transition hover:bg-[#f0202b] focus-visible:outline-white">
             {clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
           </button>
-          <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/20 bg-white/[.04] px-6 text-sm font-semibold text-white/90 backdrop-blur transition hover:border-white/45 hover:bg-white/10 hover:text-white">
+          <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/20 bg-white/[.04] px-6 text-base font-semibold text-white/90 backdrop-blur transition hover:border-white/45 hover:bg-white/10 hover:text-white">
             <Phone size={16} aria-hidden="true" />{contact.phoneDisplay}
           </a>
         </div>
@@ -136,8 +136,8 @@ export function HeroSkyline() {
               <span aria-hidden="true" className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" /><span className="relative size-2 rounded-full bg-emerald-400" /></span>
             </div>
             <p className="mt-4 flex flex-col">
-              <span data-sky-count className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{uptimeValue}</span>
-              <span className="mt-1 text-sm text-white/65">{uptimeLabel}</span>
+              <span data-sky-count className="t-stat">{uptimeValue}</span>
+              <span className="t-small mt-1 text-white/70">{uptimeLabel}</span>
             </p>
             <div aria-hidden="true" className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div data-sky-bar className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-300" style={{ width: `${uptimeNumber}%` }} /></div>
           </div>
@@ -147,7 +147,7 @@ export function HeroSkyline() {
           <div data-hero-card className="hero-sky-card hero-sky-float relative h-full rounded-2xl p-4 sm:p-5 [animation-delay:-2s]">
             <span aria-hidden="true" className="hero-sky-node hidden lg:block" />
             <Gauge size={20} aria-hidden="true" className="text-red-300" />
-            <p className="mt-3 font-display text-lg sm:mt-4 sm:text-xl font-semibold leading-snug">{speeds}</p>
+            <p className="t-h4 mt-3 sm:mt-4">{speeds}</p>
             <div aria-hidden="true" className="mt-4 hidden h-9 items-end gap-[3px] sm:flex">
               {[30, 55, 40, 75, 60, 90, 70, 100, 82, 95, 65, 88, 72, 96, 58, 84].map((height, index) => <span key={index} className="hero-sky-eq flex-1 rounded-t-full bg-gradient-to-t from-amitel-red to-[#ff6b71]" style={{ height: `${height}%`, animationDelay: `${index * -0.17}s` }} />)}
             </div>
@@ -158,7 +158,7 @@ export function HeroSkyline() {
           <div data-hero-card className="hero-sky-card hero-sky-float relative h-full rounded-2xl p-4 sm:p-5 [animation-delay:-4s]">
             <span aria-hidden="true" className="hero-sky-node hidden lg:block" />
             <Rocket size={20} aria-hidden="true" className="text-red-300" />
-            <p className="mt-3 font-display text-lg sm:mt-4 sm:text-xl font-semibold leading-snug">{delivery}</p>
+            <p className="t-h4 mt-3 sm:mt-4">{delivery}</p>
             <div aria-hidden="true" className="mt-4 hidden items-center gap-2 sm:flex">
               {[0, 1, 2].map((step) => <span key={step} className="flex flex-1 items-center gap-2"><span className="size-2.5 shrink-0 rounded-full bg-amitel-red shadow-[0_0_12px_rgba(229,25,36,.8)]" />{step < 2 && <span className="h-px flex-1 bg-gradient-to-r from-amitel-red/80 to-white/15" />}</span>)}
             </div>

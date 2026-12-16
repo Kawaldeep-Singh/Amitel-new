@@ -50,7 +50,7 @@ export function V2Process({ index = "04" }: { index?: string }) {
 }
 
 /** Why Amitel: sticky parallax photo beside the client's numbered list of reasons. */
-export function V2Why({ index = "05" }: { index?: string }) {
+export function V2Why({ index = "05", paper = false }: { index?: string; paper?: boolean }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -65,7 +65,7 @@ export function V2Why({ index = "05" }: { index?: string }) {
     return () => mm.revert();
   }, { scope: root });
 
-  return <section ref={root} className="bg-white v2-section text-v2-ink">
+  return <section ref={root} className={`${paper ? "bg-v2-paper" : "bg-white"} v2-section text-v2-ink`}>
     <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">

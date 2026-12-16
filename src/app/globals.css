@@ -40,6 +40,34 @@
   :focus-visible { outline: 3px solid #e51924; outline-offset: 3px; }
 }
 
+/*
+ * Type scale for Home, About and Contact: every title, paragraph and label uses one of these, so sizes match across pages.
+ * It sits in the components layer, so a Tailwind utility can still override a single property.
+ */
+@layer components {
+  /* The one top and bottom gap for every section below the hero: 48px on phones, 64px on desktop. */
+  .section-gap { padding-block: clamp(3rem, 4.5vw, 4rem); }
+  /* Page titles: t-title for two or three words, t-title-long for a full sentence. */
+  .t-title, .t-title-long { font-family: var(--font-display), sans-serif; font-weight: 600; letter-spacing: -.045em; }
+  .t-title { font-size: clamp(3.125rem, 5.4vw, 5.25rem); line-height: 1; }
+  .t-title-long { font-size: clamp(2.3rem, 4vw, 4.25rem); line-height: 1.05; }
+  .t-h2 { font-family: var(--font-display), sans-serif; font-size: clamp(1.875rem, 3.1vw, 2.875rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+  .t-h3 { font-family: var(--font-display), sans-serif; font-size: clamp(1.5rem, 2.1vw, 1.875rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+  .t-h4 { font-family: var(--font-display), sans-serif; font-size: clamp(1.125rem, 1.35vw, 1.25rem); line-height: 1.35; letter-spacing: -.015em; font-weight: 600; }
+  .t-stat { font-family: var(--font-display), sans-serif; font-size: clamp(2.125rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .t-lead { font-size: clamp(1.0625rem, 1.25vw, 1.125rem); line-height: 1.65; }
+  .t-body { font-size: 1rem; line-height: 1.65; }
+  .t-small { font-size: .9375rem; line-height: 1.55; }
+  .t-label { font-size: .9375rem; line-height: 1.4; font-weight: 600; }
+  /* The signature: the key words of a title in red serif italic. The serif runs small, so it is set slightly larger. */
+  .t-accent { font-family: var(--font-v2-serif), Georgia, serif; font-size: 1.12em; line-height: .9; font-style: italic; font-weight: 400; letter-spacing: -.015em; color: #e51924; }
+  .t-accent-light { color: #ff4a52; }
+}
+/* The V2 clients section on the About page: same layout, with this page's title size. */
+.t-scope .v2-section { padding-block: clamp(3rem, 4.5vw, 4rem); }
+.t-scope .v2-t-h2 { font-size: clamp(1.875rem, 3.1vw, 2.875rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 600; }
+.t-scope .v2-t-h2 em { font-size: 1.12em; line-height: .9; letter-spacing: -.015em; color: #ff4a52; }
+
 .container-x { width: 90%; max-width: 90rem; margin-inline: auto; }
 .bg-blueprint {
   background-color: #f6f8fb;
@@ -308,6 +336,7 @@
 .hero-sky-float { animation: hero-sky-float 6s ease-in-out infinite; }
 .hero-sky-eq { transform-origin: bottom; animation: hero-sky-eq 1.6s ease-in-out infinite alternate; }
 .hero-sky :focus-visible { outline-color: #fff; }
+.hero-sky .bg-white :focus-visible { outline-color: #e51924; }
 @keyframes hero-sky-pulse { from { top: -60px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
 @keyframes hero-sky-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @keyframes hero-sky-eq { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
@@ -440,12 +469,9 @@
 /* ---------- About page (V1) ---------- */
 @media (min-width: 1024px) {
   .about-slant { clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
-  .about-panel { flex: 1 1 0%; transition: flex-grow .8s cubic-bezier(.22, 1, .36, 1); }
-  .about-panel:hover { flex-grow: 1.6; }
 }
 .about-pulse { animation: about-pulse 3s cubic-bezier(.5, 0, .4, 1) infinite; }
 @keyframes about-pulse { from { stroke-dashoffset: 70; } to { stroke-dashoffset: -1000; } }
 @media (prefers-reduced-motion: reduce) {
   .about-pulse { display: none; }
-  .about-panel { transition: none; }
 }

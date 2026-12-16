@@ -244,7 +244,7 @@ export function HeroNetwork() {
               <span className="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-count={uptimeValue}>{uptimeValue}</span>
               <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-white/60"><span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-400" />{uptimeLabel}</span>
             </p>
-git             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div data-hero-bar className="h-full rounded-full bg-emerald-400" style={{ width: `${uptimePercent}%` }} /></div>
+           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div data-hero-bar className="h-full rounded-full bg-emerald-400" style={{ width: `${uptimePercent}%` }} /></div>
           </div>
         </div>
         </div>

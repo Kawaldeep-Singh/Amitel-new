@@ -1,54 +1,46 @@
 /*
- * About page copy, shared by both designs.
- * Rewritten from https://amitel.in/about-us.php: same facts, shorter and plainer. No claims beyond that page and the client brief.
+ * About page copy supplied by the client ("About Us" brief), shared by both designs.
+ * Keep these strings word for word (one grammar fix: "We specialises" is "We specialise").
+ * The counter, core services, client logos, "Why Amitel?" and "Let's Connect" reuse the home page copy in client.ts.
  */
 
 export const aboutHero = {
-  title: "Your partner for managed internet leased lines.",
-  /* The title split for display. Joined with spaces, the parts are exactly title. */
-  parts: { before: "Your partner for", accent: "managed internet", after: "leased lines." },
-  text: "Amitel gives businesses dedicated, high-speed internet, set up around what each one needs and supported 24×7.",
+  label: "About Us",
+  h1: "Who We Are",
+  /* The H1 split for display. Joined with a space, the parts are exactly h1. */
+  h1Parts: { before: "Who", accent: "We Are" },
+  h2: "Your Business Connectivity Partner.",
+  text: "We specialise in business internet, Internet Leased Lines and advanced networking solutions. We take the time to understand your business requirements and deliver connectivity solutions that truly work for you.",
 };
 
 export const aboutStory = {
-  label: "About Us",
-  text: "Your work depends on your connection. So we plan it around your business, keep it running once it is live, and pick up when you call, day or night. You get on with your work. We look after the line.",
+  label: "About Amitel",
+  title: "More Than an Internet Provider, A Partner in Business Connectivity",
+  paragraphs: [
+    "At Amitel, we understand that internet connectivity is more than just being online. It is the backbone of modern business operations.",
+    "We specialise in Internet Leased Lines and business connectivity solutions, helping organisations choose the right technology based on their unique requirements.",
+    "Our approach starts with understanding your business, your network needs and the challenges you face. From dedicated internet connectivity to Managed Wi-Fi, SD-WAN and value-added services, we bring the expertise and solutions to keep your business connected, productive and ready for what’s next.",
+  ],
+  /* Last paragraph of the section, set large as its closing statement. */
+  closing: "At Amitel, we don't believe in one-size-fits-all connectivity. We believe in solutions that work for your business.",
 };
 
-/* From the client brief ("Why Amitel?" and "Our Commitment"). */
-export const aboutFacts = [
-  { value: "99.95%", label: "Guaranteed uptime" },
-  { value: "10 Gbps", label: "Maximum speed" },
-  { value: "3 days", label: "Fast delivery" },
-  { value: "24×7", label: "Support availability" },
-];
-
+/* Heading above the core services, which are the same ones as on the home page. */
 export const aboutExpertise = {
-  title: "Our expertise",
-  text: "Leased lines are what we do. Our team brings together specialists from each part of the job, so the person working on your connection knows it well.",
-  points: [
-    { title: "Skilled specialists", text: "Professionals who each excel in their own field, working as one team." },
-    { title: "Solutions made to fit", text: "We design around your requirements instead of handing you a standard package." },
-    { title: "Up to date", text: "We follow industry trends, new technology and best practice, and put them to use for you." },
-  ],
+  label: "Our Expertise",
+  title: "Specialised Solutions. Built Around Your Business.",
+  /* Part of the title set in the accent style. */
+  accent: "Built Around Your Business.",
 };
 
 export const aboutVision = {
-  title: "Our vision",
-  text: "To lead our industry through innovation and exceptional service, and to open new possibilities for our clients.",
+  title: "Our Vision",
+  statement: "To Be the First Choice for Business Connectivity.",
+  text: "To become a trusted connectivity partner for businesses by delivering reliable solutions and building lasting relationships.",
 };
 
 export const aboutMission = {
-  title: "Our mission",
-  text: "To serve our clients well, empower our team, and contribute to a better future through our work.",
-};
-
-export const aboutWhy = {
-  title: "Why choose us",
-  items: [
-    { title: "Reliable internet with 24×7 support", text: "When the internet stops, work stops. We keep you connected, and if something does go wrong, our team is there at any hour to fix it.", image: "/images/why/support.jpg", alt: "Team working together on laptops around a table" },
-    { title: "Network reimagined", text: "We use newer technology to build networks that are more agile, more efficient and more secure.", image: "/images/journey/fiber-real.jpg", alt: "Yellow fiber cables plugged into a network panel" },
-    { title: "Committed service levels", text: "Our service level agreements spell out the performance you can expect. We monitor your connection continuously to keep to them.", image: "/images/journey/core-real.jpg", alt: "Network equipment in a server rack" },
-    { title: "Digital excellence", text: "We keep improving the solutions we offer, so your business is ready for whatever it needs to do online next.", image: "/images/journey/office-real-alt.jpg", alt: "Modern office with glass-walled rooms" },
-  ],
+  title: "Our Mission",
+  statement: "To Connect Businesses with the Right Solutions.",
+  text: "To understand every business's needs and provide reliable internet and networking solutions that help them grow.",
 };

@@ -20,7 +20,7 @@ function splitTitle(title: string) {
 
 /* ---------------- Your Business. Our Commitment. ---------------- */
 
-export function V2Commitment({ index = "01" }: { index?: string }) {
+export function V2Commitment({ index = "01", light = false }: { index?: string; light?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const { head, tail } = splitTitle(clientCommitment.title);
 
@@ -35,23 +35,23 @@ export function V2Commitment({ index = "01" }: { index?: string }) {
     return () => mm.revert();
   }, { scope: root });
 
-  return <section ref={root} id="commitment" className="bg-v2-ink v2-section text-white">
+  return <section ref={root} id="commitment" className={`v2-section ${light ? "bg-v2-paper text-v2-ink" : "bg-v2-ink text-white"}`}>
     <div className="container-x">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <SectionLabel index={index} light />
+          <SectionLabel index={index} light={!light} />
           <SplitReveal className="v2-display mt-6 v2-t-h2">
             {head}{tail && <> <em className="v2-serif font-normal italic tracking-[-.02em] text-amitel-red">{tail}</em></>}
           </SplitReveal>
         </div>
-        <p className="max-w-sm v2-t-lead text-white/60 lg:col-span-4">{clientCommitment.text}</p>
+        <p className={`max-w-sm v2-t-lead lg:col-span-4 ${light ? "text-v2-ink/65" : "text-white/60"}`}>{clientCommitment.text}</p>
       </div>
 
       <dl data-stats className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:gap-x-8">
         {clientCommitment.stats.map((stat, statIndex) => <div key={stat.label} data-stat className={`relative flex flex-col pt-6 ${statIndex === clientCommitment.stats.length - 1 ? "max-sm:col-span-2" : ""}`}>
-          <span aria-hidden="true" data-stat-rule className="absolute inset-x-0 top-0 h-px bg-white/20" />
+          <span aria-hidden="true" data-stat-rule className={`absolute inset-x-0 top-0 h-px ${light ? "bg-v2-ink/15" : "bg-white/20"}`} />
           <span aria-hidden="true" className="absolute left-0 top-0 h-px w-8 bg-amitel-red" />
-          <dt className="v2-t-label text-white/55">{stat.label}</dt>
+          <dt className={`v2-t-label ${light ? "text-v2-ink/65" : "text-white/55"}`}>{stat.label}</dt>
           <dd className="v2-display order-first mt-3 v2-t-stat">
             <span data-count={countAttr(stat.value)}>{stat.value}</span>
           </dd>

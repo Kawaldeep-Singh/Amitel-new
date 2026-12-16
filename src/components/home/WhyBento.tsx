@@ -34,17 +34,17 @@ export function WhyBento() {
   }, { scope: root });
 
   const card = "spotlight-card h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
-  const title = "font-display text-lg font-semibold leading-snug text-amitel-ink sm:text-xl";
+  const title = "t-h4 text-amitel-ink";
 
-  return <section id="why-us" ref={root} className="bg-amitel-bg py-16 sm:py-20 lg:py-24">
+  return <section id="why-us" ref={root} className="bg-amitel-bg section-gap">
     <Container>
-      <SectionHeader eyebrow={clientWhy.title} title={clientWhy.text} />
+      <SectionHeader eyebrow={clientWhy.title} title={clientWhy.text} accent="Different?" />
       <div className="mt-10 grid auto-rows-[minmax(190px,auto)] items-stretch gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-12">
         <Reveal className="lg:col-span-6 lg:row-span-2">
           <article onPointerMove={spotlight} className="spotlight-card group relative flex h-full min-h-[420px] overflow-hidden rounded-2xl bg-amitel-ink p-6 sm:p-8">
             <ImageOrPlaceholder src={whyCopy.supportImage} alt={whyCopy.supportAlt} className="absolute inset-0" imageClassName="opacity-55 transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-amitel-ink via-amitel-ink/45 to-amitel-ink/10" />
-            <div className="relative z-10 mt-auto max-w-md"><Rocket className="mb-5 size-7 text-red-300" aria-hidden="true"/><h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">{delivery}</h3></div>
+            <div className="relative z-10 mt-auto max-w-md"><Rocket className="mb-5 size-7 text-red-300" aria-hidden="true"/><h3 className="t-h3 text-white">{delivery}</h3></div>
           </article>
         </Reveal>
         <Reveal delay={.06} className="lg:col-span-3">
@@ -70,12 +70,12 @@ export function WhyBento() {
             <ImageOrPlaceholder src={whyCopy.engineersImage} alt={whyCopy.engineersAlt} className="absolute inset-0" imageClassName="opacity-55 transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 30vw" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-amitel-ink/95 to-transparent" />
             <ServerCog className="relative size-7 text-red-300" aria-hidden="true"/>
-            <h3 className="relative font-display text-lg font-semibold leading-snug text-white sm:text-xl">{backup}</h3>
+            <h3 className="relative t-h4 text-white">{backup}</h3>
           </article>
         </Reveal>
         <Reveal delay={.12} className="lg:col-span-4">
           <article onPointerMove={spotlight} className="spotlight-card flex h-full flex-col justify-between rounded-2xl bg-amitel-red p-6 text-white shadow-[0_14px_40px_rgba(229,25,36,.18)]">
-            <ArrowUpRight className="size-6" aria-hidden="true"/><h3 className="font-display text-2xl font-semibold leading-snug sm:text-3xl">{contract}</h3>
+            <ArrowUpRight className="size-6" aria-hidden="true"/><h3 className="t-h3">{contract}</h3>
           </article>
         </Reveal>
         <Reveal delay={.16} className="lg:col-span-4">

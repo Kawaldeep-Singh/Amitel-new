@@ -41,16 +41,16 @@ export const navigation = [
   {
     label: "Internet Leased Line",
     items: [
-      { label: "Internet Leased Line", href: routes.ill, image: "/images/solutions/leased-line.jpg", description: "Dedicated bandwidth for critical business operations." },
-      { label: "Managed Internet Leased Line", href: routes.managedIll, image: "/images/solutions/managed-ill.jpg", description: "Monitoring, security and ongoing network management." },
+      { label: "Internet Leased Line", href: routes.ill, image: "/images/solutions/leased-line-fiber.jpg", description: "Dedicated bandwidth for critical business operations." },
+      { label: "Managed Internet Leased Line", href: routes.managedIll, image: "/images/solutions/managed-ill-technician.jpg", description: "Monitoring, security and ongoing network management." },
     ],
   },
   {
     label: "Network Solution",
     items: [
-      { label: "Managed Office Wi-Fi", href: routes.wifi, image: "/images/solutions/managed-wifi.jpg", description: "Plan, secure and maintain office wireless networks." },
-      { label: "Office Network Solution", href: routes.network, image: "/images/solutions/office-network.jpg", description: "Structured cabling and office network infrastructure." },
-      { label: "Security Solutions", href: routes.security, image: "/images/solutions/security.jpg", description: "Network security tools for business environments." },
+      { label: "Managed Office Wi-Fi", href: routes.wifi, image: "/images/solutions/managed-wifi-router.jpg", description: "Plan, secure and maintain office wireless networks." },
+      { label: "Office Network Solution", href: routes.network, image: "/images/solutions/office-network-cabling.jpg", description: "Structured cabling and office network infrastructure." },
+      { label: "Security Solutions", href: routes.security, image: "/images/solutions/security-lock.jpg", description: "Network security tools for business environments." },
     ],
   },
   { label: "Blog", href: routes.blog },
@@ -85,23 +85,23 @@ export const solutionCopy = {
 
 export const solutions = [
   {
-    number: "01", title: "Internet Leased Line", href: routes.ill, image: "/images/solutions/leased-line.jpg", alt: "Network equipment in a secure server room",
+    number: "01", title: "Internet Leased Line", href: routes.ill, image: "/images/solutions/leased-line-fiber.jpg", alt: "Glowing strands of a fiber optic cable",
     description: "A dedicated, high-speed internet connection designed for businesses, ensuring reliable and consistent performance for critical online activities.",
   },
   {
-    number: "02", title: "Managed Internet Leased Line", href: routes.managedIll, image: "/images/solutions/managed-ill.jpg", alt: "Modern office corridor with glass meeting rooms",
+    number: "02", title: "Managed Internet Leased Line", href: routes.managedIll, image: "/images/solutions/managed-ill-technician.jpg", alt: "Technician checking a network rack with a handheld tester",
     description: "Choose a trusted ISP, monitor performance, maintain security, and plan for scalability as your business grows.",
   },
   {
-    number: "03", title: "Managed Office Wi-Fi", href: routes.wifi, image: "/images/solutions/managed-wifi.jpg", alt: "Contemporary office interior prepared for workplace connectivity",
+    number: "03", title: "Managed Office Wi-Fi", href: routes.wifi, image: "/images/solutions/managed-wifi-router.jpg", alt: "Wi-Fi router on a desk beside a laptop",
     description: "Plan network layout, use quality hardware, focus on security, and perform regular maintenance and updates.",
   },
   {
-    number: "04", title: "Office Network Solution", href: routes.network, image: "/images/solutions/office-network.jpg", alt: "Close view of electronic network hardware",
+    number: "04", title: "Office Network Solution", href: routes.network, image: "/images/solutions/office-network-cabling.jpg", alt: "Blue network cables plugged into office network switches",
     description: "Structured cabling, fiber installation and wireless integration for office network infrastructure.",
   },
   {
-    number: "05", title: "Security Solution", href: routes.security, image: "/images/solutions/security.jpg", alt: "Modern commercial buildings viewed from below",
+    number: "05", title: "Security Solution", href: routes.security, image: "/images/solutions/security-lock.jpg", alt: "Closed padlock resting on a laptop keyboard",
     description: "Technologies like firewalls, antivirus, encryption, and intrusion detection to protect against cyber threats.",
   },
 ];

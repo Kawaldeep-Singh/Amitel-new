@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSkyline } from "@/components/home/HeroSkyline";
-import { ClientLogos, Commitment, Faq } from "@/components/home/ClientSections";
+import { Commitment, Faq } from "@/components/home/ClientSections";
 import { IndustriesHub } from "@/components/home/IndustriesHub";
 import { Solutions } from "@/components/home/Solutions";
 import { WhyBento } from "@/components/home/WhyBento";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
-import { VariantSwitch } from "@/components/layout/VariantSwitch";
+// import { VariantSwitch } from "@/components/layout/VariantSwitch";
+import { V2Clients } from "@/components/v2/V2Client";
 import { siteCopy } from "@/data/home";
 
 export const metadata: Metadata = {
@@ -26,13 +27,14 @@ export default function HomeV1Page() {
       <Commitment />
       <Solutions />
       <IndustriesHub />
-      <ClientLogos />
       <WhyBento />
+      {/* Same clients section as on the About page. */}
+      <div className="t-scope [--font-v2-sans:var(--font-display)]"><V2Clients index="05" /></div>
       <Faq />
       <FeasibilityForm />
     </main>
     <Footer variant="v1" />
-    {/* Design switcher: V1 (this page) / V2 (home). */}
-    <VariantSwitch current="v1" />
+    {/* V2 hidden: no design switcher. */}
+    {/* <VariantSwitch current="v1" /> */}
   </>;
 }
