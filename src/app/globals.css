@@ -351,6 +351,23 @@
   .hero-sky-fiber::after, .hero-sky-float, .hero-sky-eq { animation: none; }
 }
 
+/* ---------- Service pages ---------- */
+/* Traffic moving along a line: a dash pattern that slides by exactly one period. */
+.svc-flow { stroke-dasharray: 10 14; animation: svc-flow var(--flow, 1s) linear infinite; }
+.svc-flow-back { animation-direction: reverse; }
+@keyframes svc-flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.svc-trace { stroke-dasharray: 100; animation: svc-trace 4s linear infinite; }
+@keyframes svc-trace { 0% { stroke-dashoffset: 100; } 70%, 100% { stroke-dashoffset: 0; } }
+.svc-fade { animation: svc-fade .5s ease-out both; }
+@keyframes svc-fade { from { opacity: 0; transform: translateY(8px); } }
+/* Light pulse along the fiber of the Managed hero, ending inside the office. */
+.svc-lift { stroke-dasharray: 80 3000; animation: svc-lift 3.6s cubic-bezier(.5, 0, .4, 1) infinite; }
+@keyframes svc-lift { from { stroke-dashoffset: 80; } to { stroke-dashoffset: -1400; } }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-hero :is([data-hero-line], [data-hero-fade], [data-hero-stage], [data-hero-office]) { visibility: hidden; animation: hero-reveal-failsafe 0s 4s forwards; }
+}
+@media (prefers-reduced-motion: reduce) { .svc-flow, .svc-trace, .svc-fade { animation: none; } .svc-lift { display: none; } }
+
 /* ---------- Footer ---------- */
 .footer-shell {
   background-color: #070d18;

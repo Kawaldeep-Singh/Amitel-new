@@ -26,9 +26,9 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 /** The enquiry form itself, without a section around it. Also used in the Contact page hero. */
-export function LeadForm({ variant2 = false, className }: { variant2?: boolean; className?: string }) {
+export function LeadForm({ variant2 = false, className, product: defaultProduct = feasibilityCopy.products[0] }: { variant2?: boolean; className?: string; product?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const { register, handleSubmit, setValue, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(formSchema), defaultValues: { pincode: "", website: "", product: feasibilityCopy.products[0] } });
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(formSchema), defaultValues: { pincode: "", website: "", product: defaultProduct } });
 
   useEffect(() => {
     const prefill = (event: Event) => {
@@ -76,7 +76,7 @@ export function LeadForm({ variant2 = false, className }: { variant2?: boolean; 
   </form>;
 }
 
-export function FeasibilityForm({ variant2 = false, className }: { variant2?: boolean; className?: string } = {}) {
+export function FeasibilityForm({ variant2 = false, className, product }: { variant2?: boolean; className?: string; product?: string } = {}) {
   return <section id="feasibility" className={cn("section-gap", variant2 ? "bg-white" : "bg-amitel-bg", className)}>
     <Container>
       <div className="grid grid-cols-12 items-start gap-6 lg:gap-8">
@@ -86,7 +86,7 @@ export function FeasibilityForm({ variant2 = false, className }: { variant2?: bo
             <div className="mt-5 flex flex-wrap gap-3"><Button href={contact.phoneHref} variant="secondary">Call us</Button><Button href={contact.whatsapp} variant="ghost">WhatsApp</Button></div>
           </> : <div className="mt-8 rounded-2xl bg-amitel-ink p-6 text-white"><p className="t-label text-red-300">{feasibilityCopy.companyName}</p><p className="t-small mt-2 text-slate-300">{contact.address}</p><a href={contact.phoneHref} className="t-h4 mt-4 inline-block text-white">{contact.phoneDisplay}</a></div>}
         </div>
-        <LeadForm variant2={variant2} className={`col-span-12 rounded-2xl border border-slate-200/80 ${variant2 ? "bg-amitel-bg" : "bg-white"} p-5 shadow-sm sm:p-8 lg:col-span-7`} />
+        <LeadForm variant2={variant2} product={product} className={`col-span-12 rounded-2xl border border-slate-200/80 ${variant2 ? "bg-amitel-bg" : "bg-white"} p-5 shadow-sm sm:p-8 lg:col-span-7`} />
       </div>
     </Container>
   </section>;

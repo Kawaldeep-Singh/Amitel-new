@@ -17,6 +17,6 @@ export const routes = {
 export const v1Routes = routes;
 export const isV1Path = (pathname: string) => pathname === "/v1" || pathname.startsWith("/v1/");
 
-/* Pages still served by the "Coming soon" template. Home, About and Contact have their own files. */
-const builtRoutes: string[] = [routes.home, routes.about, routes.contact];
+/* Pages still served by the "Coming soon" template. The ones below have their own files. */
+const builtRoutes: string[] = [routes.home, routes.about, routes.contact, routes.ill, routes.managedIll];
 export const routeSlugs = Object.values(routes).filter((route) => !builtRoutes.includes(route)).map((route) => route.slice(1));

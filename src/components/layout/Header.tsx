@@ -66,6 +66,8 @@ export function Header() {
     return () => document.removeEventListener("mousedown", onOutside);
   }, []);
   const active = (href: string) => pathname === href;
+  const solutionActive = solutions.some((item) => active(item.href));
+  const drawerLink = (href: string) => ({ href, onClick: () => setDrawerOpen(false), "aria-current": active(href) ? "page" as const : undefined, className: `block border-b py-4 text-lg font-semibold ${active(href) ? "border-amitel-red text-amitel-red" : ""}` });
   const closeNavigation = () => { setMegaOpen(false); setDrawerOpen(false); };
   const openMega = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -106,11 +108,11 @@ export function Header() {
             <Link href={routes.home} onClick={closeNavigation} aria-current={active(routes.home) ? "page" : undefined} className={`nav-underline ${active(routes.home) ? "active" : ""}`}>Home</Link>
             <Link href={routes.about} onClick={closeNavigation} aria-current={active(routes.about) ? "page" : undefined} className={`nav-underline ${active(routes.about) ? "active" : ""}`}>About Us</Link>
             <div onMouseEnter={openMega} onMouseLeave={closeMegaSoon} onKeyDown={onMegaKeyDown}>
-              <button ref={solutionsButton} type="button" aria-haspopup="true" aria-expanded={megaOpen} aria-controls="solutions-menu" onClick={toggleMega} onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); focusFirstSolutionOnOpen.current = true; openMega(); } }} className={`nav-underline inline-flex items-center gap-1 ${solutions.some((item) => active(item.href)) ? "active" : ""}`}>Solutions<ChevronDown size={15}/></button>
+              <button ref={solutionsButton} type="button" aria-haspopup="true" aria-expanded={megaOpen} aria-controls="solutions-menu" onClick={toggleMega} onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); focusFirstSolutionOnOpen.current = true; openMega(); } }} className={`nav-underline inline-flex items-center gap-1 ${solutionActive ? "active" : ""}`}>Solutions<ChevronDown size={15}/></button>
               <div ref={megaMenu} id="solutions-menu" onMouseEnter={openMega} onMouseLeave={closeMegaSoon} className={`mega-menu border-b border-slate-200 bg-white shadow-xl ${megaOpen ? "is-open" : "pointer-events-none"}`} aria-hidden={!megaOpen}>
                 <div className="container-x grid grid-cols-3 gap-6 py-8">
-                  <SolutionColumn title="Internet Leased Line" entries={solutions.slice(0,2)} onNavigate={closeNavigation} onKeyDown={(event) => { if (event.key === "Escape") setMegaOpen(false); if (event.key === "ArrowDown") { event.preventDefault(); (event.currentTarget.nextElementSibling?.querySelector("a") as HTMLElement | null)?.focus(); } }}/>
-                  <SolutionColumn title="Network Solution" entries={solutions.slice(2)} onNavigate={closeNavigation} onKeyDown={(event) => { if (event.key === "Escape") setMegaOpen(false); }}/>
+                  <SolutionColumn title="Internet Leased Line" entries={solutions.slice(0,2)} current={pathname} onNavigate={closeNavigation} onKeyDown={(event) => { if (event.key === "Escape") setMegaOpen(false); if (event.key === "ArrowDown") { event.preventDefault(); (event.currentTarget.nextElementSibling?.querySelector("a") as HTMLElement | null)?.focus(); } }}/>
+                  <SolutionColumn title="Network Solution" entries={solutions.slice(2)} current={pathname} onNavigate={closeNavigation} onKeyDown={(event) => { if (event.key === "Escape") setMegaOpen(false); }}/>
                   <div className="rounded-2xl bg-amitel-bg p-5"><ImageOrPlaceholder src="/images/solutions/ill.jpg" alt="Business internet connection" className="h-28 rounded-xl" imageClassName="object-cover" sizes="300px"/><h3 className="mt-4 text-sm font-semibold">Not sure what you need?</h3><p className="mt-1 text-xs text-slate-500">We’ll help you find the right connection.</p><Button href={routes.contact} onClick={closeNavigation} className="mt-4 min-h-10 px-4 py-2 text-xs">Talk to an Expert</Button></div>
                 </div>
               </div>
@@ -120,17 +122,17 @@ export function Header() {
           </nav>
         <div className="flex items-center justify-end gap-4">
         <div className="hidden xl:flex"><Button href={routes.contact} onClick={closeNavigation} className="min-h-10 px-4 py-2 text-sm">Get a Quote</Button></div>
-        <button ref={mobileMenuButton} type="button" onClick={() => setDrawerOpen(true)} aria-label="Open menu" aria-expanded={drawerOpen} aria-controls="mobile-drawer" className="rounded-xl border border-slate-200 p-2.5 text-amitel-navy lg:hidden"><Menu/></button>
+        <button ref={mobileMenuButton} type="button" onClick={() => { setMobileSolutionsOpen(solutionActive); setDrawerOpen(true); }} aria-label="Open menu" aria-expanded={drawerOpen} aria-controls="mobile-drawer" className="rounded-xl border border-slate-200 p-2.5 text-amitel-navy lg:hidden"><Menu/></button>
         </div>
       </div>
     </div>
     {drawerOpen && <div className="fixed inset-0 z-[60] bg-slate-950/40 lg:hidden" onClick={() => setDrawerOpen(false)}>
       <aside id="mobile-drawer" data-drawer role="dialog" aria-modal="true" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()} className="ml-auto flex h-full w-[88%] max-w-sm flex-col bg-white p-5 shadow-2xl">
         <div className="flex items-center justify-between"><Link href={routes.home} aria-label="Amitel home"><ImageOrPlaceholder src="/images/logo/amitel-wordmark.webp" alt="Amitel logo" className="h-11 w-36" imageClassName="object-contain object-left" sizes="144px" fallbackText="AMITEL"/></Link><button type="button" aria-label="Close menu" onClick={() => setDrawerOpen(false)} className="rounded-xl border border-slate-200 p-2"><X/></button></div>
-        <nav className="mt-8 flex-1 overflow-y-auto" aria-label="Mobile navigation"><Link onClick={() => setDrawerOpen(false)} href={routes.home} className="block border-b py-4 text-lg font-semibold">Home</Link><Link onClick={() => setDrawerOpen(false)} href={routes.about} className="block border-b py-4 text-lg font-semibold">About Us</Link>
-          <button type="button" aria-expanded={mobileSolutionsOpen} onClick={() => setMobileSolutionsOpen((value) => !value)} className="flex w-full items-center justify-between border-b py-4 text-lg font-semibold">Solutions<ChevronDown size={18}/></button>
-          {mobileSolutionsOpen && <div className="grid gap-1 border-b py-2 pl-3">{solutions.map((item) => <Link key={item.href} onClick={() => setDrawerOpen(false)} href={item.href} className="rounded-lg px-3 py-3 text-sm text-slate-600 hover:bg-slate-50">{item.label}</Link>)}</div>}
-          <Link onClick={() => setDrawerOpen(false)} href={routes.blog} className="block border-b py-4 text-lg font-semibold">Blog</Link><Link onClick={() => setDrawerOpen(false)} href={routes.contact} className="block border-b py-4 text-lg font-semibold">Contact</Link>
+        <nav className="mt-8 flex-1 overflow-y-auto" aria-label="Mobile navigation"><Link {...drawerLink(routes.home)}>Home</Link><Link {...drawerLink(routes.about)}>About Us</Link>
+          <button type="button" aria-expanded={mobileSolutionsOpen} onClick={() => setMobileSolutionsOpen((value) => !value)} className={`flex w-full items-center justify-between border-b py-4 text-lg font-semibold ${solutionActive ? "border-amitel-red text-amitel-red" : ""}`}>Solutions<ChevronDown size={18}/></button>
+          {mobileSolutionsOpen && <div className="grid gap-1 border-b py-2 pl-3">{solutions.map((item) => <Link key={item.href} onClick={() => setDrawerOpen(false)} href={item.href} aria-current={active(item.href) ? "page" : undefined} className={`rounded-lg px-3 py-3 text-sm ${active(item.href) ? "bg-red-50 font-semibold text-amitel-red" : "text-slate-600 hover:bg-slate-50"}`}>{item.label}</Link>)}</div>}
+          <Link {...drawerLink(routes.blog)}>Blog</Link><Link {...drawerLink(routes.contact)}>Contact</Link>
         </nav>
         <div className="grid grid-cols-2 gap-3 pt-4"><a href={contact.phoneHref} className="rounded-xl bg-amitel-red px-4 py-3 text-center text-sm font-semibold text-white">Call Now</a><a href={contact.whatsapp} className="rounded-xl bg-emerald-600 px-4 py-3 text-center text-sm font-semibold text-white">WhatsApp</a></div>
       </aside>
@@ -139,6 +141,6 @@ export function Header() {
   </>;
 }
 
-function SolutionColumn({ title, entries, onNavigate, onKeyDown }: { title: string; entries: typeof solutions; onNavigate: () => void; onKeyDown: KeyboardEventHandler<HTMLDivElement> }) {
-  return <div onKeyDown={onKeyDown}><h3 className="mb-3 text-sm font-semibold text-amitel-navy">{title}</h3><div className="grid gap-1">{entries.map((item) => <Link key={item.href} href={item.href} onClick={onNavigate} className="group flex items-center gap-3 rounded-xl p-2 hover:bg-slate-50"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-sm font-bold text-amitel-red">↗</span><span className="min-w-0"><span className="block text-sm font-semibold">{item.label}</span><span className="block truncate text-xs text-slate-500">{item.description}</span></span></Link>)}</div></div>;
+function SolutionColumn({ title, entries, current, onNavigate, onKeyDown }: { title: string; entries: typeof solutions; current: string; onNavigate: () => void; onKeyDown: KeyboardEventHandler<HTMLDivElement> }) {
+  return <div onKeyDown={onKeyDown}><h3 className="mb-3 text-sm font-semibold text-amitel-navy">{title}</h3><div className="grid gap-1">{entries.map((item) => <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={current === item.href ? "page" : undefined} className={`group flex items-center gap-3 rounded-xl p-2 ${current === item.href ? "bg-red-50" : "hover:bg-slate-50"}`}><span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${current === item.href ? "bg-amitel-red text-white" : "bg-red-50 text-amitel-red"}`}>↗</span><span className="min-w-0"><span className={`block text-sm font-semibold ${current === item.href ? "text-amitel-red" : ""}`}>{item.label}</span><span className="block truncate text-xs text-slate-500">{item.description}</span></span></Link>)}</div></div>;
 }
