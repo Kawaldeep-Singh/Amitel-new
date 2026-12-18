@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP);
 
-type Page = { title: string; accent: string; subtitle: string; text: string; image: string; alt: string; office: string; stages: { title: string; text: string }[] };
-/** icons: one per stage, in order. photoClass: which part of the photo stays in view. long: smaller title size, for titles that need two lines. */
-type Props = { page: Page; icons: LucideIcon[]; photoClass: string; long?: boolean };
+type Page = { label?: string; title: string; accent: string; subtitle: string; text: string; image: string; alt: string; office?: string; stages?: { title: string; text: string }[] };
+/** stages: left out, the hero is the text and the photo only. icons: one per stage, in order. photoClass: which part of the photo stays in view. long: the title needs two lines; without it the title stays on one line on large screens. */
+type Props = { page: Page; icons?: LucideIcon[]; photoClass: string; long?: boolean };
 
 const fiberPath = "M0 112 H976 Q1000 112 1000 88 V0";
 
@@ -25,8 +25,9 @@ const fiberPath = "M0 112 H976 Q1000 112 1000 88 V0";
  * Hero of a service page, drawn as a cutaway: the customer's office on top, the Amitel network underneath.
  * One live fiber leaves Amitel, passes each stage, then rises into the office.
  */
-export function ServiceHero({ page, icons, photoClass, long = false }: Props) {
+export function ServiceHero({ page, icons = [], photoClass, long = false }: Props) {
   const root = useRef<HTMLElement>(null);
+  const stages = page.stages ?? [];
   useGSAP(() => {
     const q = gsap.utils.selector(root);
     const mm = gsap.matchMedia();
@@ -48,15 +49,15 @@ export function ServiceHero({ page, icons, photoClass, long = false }: Props) {
         <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
           <li><Link href={routes.home} className="transition-colors hover:text-amitel-red">Home</Link></li>
           <li aria-hidden="true"><ChevronRight size={14} /></li>
-          <li aria-current="page" className="text-amitel-ink">{page.title}</li>
+          <li aria-current="page" className="text-amitel-ink">{page.label ?? page.title}</li>
         </ol>
       </nav>
       <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8 xl:gap-12">
-        <div className="lg:col-span-6 xl:col-span-7">
-          <h1 data-hero-line className={cn("max-w-[11em] text-balance", long ? "t-title-long" : "t-title")}><AccentTitle title={page.title} accent={page.accent} /></h1>
-          <p data-hero-fade className="t-h3 mt-4">{page.subtitle}</p>
+        <div className={long ? "lg:col-span-6 xl:col-span-7" : "lg:col-span-7"}>
+          <h1 data-hero-line className={cn("t-title text-balance", long ? "max-w-[11em]" : "lg:whitespace-nowrap")}><AccentTitle title={page.title} accent={page.accent} /></h1>
+          <h2 data-hero-fade className="t-h3 mt-4">{page.subtitle}</h2>
         </div>
-        <div className="lg:col-span-6 xl:col-span-5">
+        <div className={long ? "lg:col-span-6 xl:col-span-5" : "lg:col-span-5"}>
           <p data-hero-fade className="t-lead max-w-xl text-slate-600">{page.text}</p>
           <div data-hero-fade className="mt-6 flex flex-wrap gap-3">
             <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-amitel-red-dark">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
@@ -66,11 +67,11 @@ export function ServiceHero({ page, icons, photoClass, long = false }: Props) {
       </div>
 
       <div className="relative mt-8 overflow-hidden rounded-3xl bg-amitel-ink text-white lg:mt-10">
-        <div className="relative h-64 overflow-hidden sm:h-80 lg:h-[clamp(16rem,34svh,26rem)]">
+        <div className={cn("relative h-64 overflow-hidden sm:h-80", stages.length ? "lg:h-[clamp(16rem,34svh,26rem)]" : "lg:h-[clamp(20rem,48svh,32rem)]")}>
           <div data-service-photo className="absolute inset-0"><Image src={page.image} alt={page.alt} fill preload sizes="(max-width: 1440px) 95vw, 1400px" className={cn("object-cover", photoClass)} /></div>
         </div>
 
-        <div className="relative px-5 py-7 sm:px-8 lg:pb-6 lg:pt-0 lg:pl-9 lg:pr-48">
+        {stages.length > 0 && <div className="relative px-5 py-7 sm:px-8 lg:pb-6 lg:pt-0 lg:pl-9 lg:pr-48">
           {/* Fiber: upright beside the stages on small screens, along them and up into the office on large ones */}
           <span aria-hidden="true" className="hero-sky-fiber absolute -top-14 bottom-14 left-[2.5rem] w-0.5 rotate-180 sm:left-[3.25rem] lg:hidden" />
           <svg aria-hidden="true" data-hero-fiber viewBox="0 0 1000 240" preserveAspectRatio="none" fill="none" className="absolute -top-16 left-44 right-24 hidden h-60 w-[calc(100%-17rem)] overflow-visible lg:block">
@@ -83,20 +84,20 @@ export function ServiceHero({ page, icons, photoClass, long = false }: Props) {
 
           <div className="relative grid gap-6 lg:grid-cols-[8.5rem_1fr] lg:gap-10 lg:pt-7">
             <span data-hero-fade className="hidden h-11 w-32 items-center justify-center self-start rounded-full bg-white lg:-mt-0.5 lg:flex"><Image src="/images/logo/amitel-wordmark.webp" alt="Amitel" width={1200} height={348} sizes="96px" className="h-auto w-[5.75rem]" /></span>
-            <ol className={cn("grid gap-6", page.stages.length > 3 ? "lg:grid-cols-4 lg:gap-6" : "lg:grid-cols-3 lg:gap-8")}>
-              {page.stages.map((stage, index) => {
+            <ol className={cn("grid gap-6", stages.length > 3 ? "lg:grid-cols-4 lg:gap-6" : "lg:grid-cols-3 lg:gap-8")}>
+              {stages.map((stage, index) => {
                 const Icon = icons[index];
                 return <li key={stage.title} data-hero-stage className="flex gap-4 lg:block">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-amitel-red bg-amitel-ink"><Icon size={18} aria-hidden="true" /></span>
                   <div className="lg:mt-3">
-                    <h2 className="t-h4">{stage.title}</h2>
+                    <h3 className="t-h4">{stage.title}</h3>
                     <p className="t-small mt-1 text-white/75">{stage.text}</p>
                   </div>
                 </li>;
               })}
             </ol>
           </div>
-        </div>
+        </div>}
       </div>
     </Container>
   </section>;

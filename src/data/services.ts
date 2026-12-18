@@ -1,81 +1,74 @@
-import { contact, DELIVERY, UPTIME_SLA } from "@/data/home";
-import { routes } from "@/lib/routes";
 
 /*
- * Copy for the Internet Leased Line and Managed Internet Leased Line pages, taken from the matching pages on amitel.in
- * and tidied up (grammar, spacing). No claims beyond those pages and the client brief.
- * The old pages say both 99.5% and 99.95% uptime; the client brief confirms 99.95%, so that is used throughout.
+ * Internet Leased Line page: copy from the client brief ("Internet Leased Line" PDF), word for word.
+ * Plan cards: the brief asks for the reference site's card content (fusionnet.in/internetleasedline); it has no 10 Mbps card,
+ * so that one uses the lines of the 10 Mbps card on the old amitel.in page. Neither site shows prices, so the cards have none.
+ * Managed Internet Leased Line page: copy from the matching page on amitel.in, tidied up (grammar, spacing).
  */
 
 export const illPage = {
-  title: "Internet Leased Line",
-  accent: "Leased Line",
-  subtitle: "Don’t like to share? Go dedicated and maximise your internet speed.",
-  text: "A dedicated, high-speed internet connection designed for businesses, ensuring reliable and consistent performance for critical online activities.",
+  label: "Internet Leased Line",
+  title: "Want Dedicated Internet?",
+  accent: "Dedicated Internet?",
+  subtitle: "That's Our Speciality.",
+  text: "We understand your business connectivity needs and deliver Internet Leased Line solutions built around your requirements.",
   image: "/images/journey/office-real.jpg",
   alt: "Modern office with a reception desk, lounge and workstations",
-  office: "Your office",
-  stages: [
-    { title: "10 Gbps", text: "Maximum speed" },
-    { title: UPTIME_SLA, text: "Service uptime SLA" },
-    { title: DELIVERY, text: "Fast delivery" },
-    { title: "24×7", text: "Support team" },
-  ],
 };
 
-export const illAdvantages = {
-  title: "Why a Leased Line Beats a Shared Connection",
-  accent: "a Shared Connection",
-  text: "Leased line services offer a number of advantages over traditional internet connections.",
-  shared: { title: "Traditional connection", text: "Everyone nearby uses the same line" },
-  dedicated: { title: "Amitel leased line", text: "One line, used only by your office" },
-  labels: { you: "Your office", others: "Other users", download: "Download", upload: "Upload" },
-  items: [
-    { title: "Dedicated bandwidth", text: "Your bandwidth is guaranteed to be available at all times, so there is no slowdown or lag, even during peak traffic hours." },
-    { title: "Symmetrical speeds", text: "Upload and download run at the same speed, so you can send files as quickly as you receive them." },
-    { title: "Reliability", text: "A highly reliable, consistent connection. Essential for businesses that depend on the internet for critical operations." },
+export const illWhat = {
+  title: "What Is an Internet Leased Line?",
+  accent: "Internet Leased Line?",
+  lead: "An Internet Leased Line is a dedicated internet connection exclusively for your business.",
+  paragraphs: [
+    "Unlike a regular broadband connection, where internet bandwidth is shared among multiple users, an Internet Leased Line provides dedicated bandwidth for your business. This means you get consistent internet speeds, equal upload and download speeds, and reliable connectivity throughout the day.",
+    "Whether your team is attending video meetings, accessing cloud applications, transferring large files or managing daily operations, a dedicated internet connection helps your business stay connected and productive.",
   ],
+  image: "/images/services/ill-video-meeting.jpg",
+  alt: "Team in a meeting room on a video call",
 };
 
-export const illBenefits = {
-  title: "Built for Speed. Made to Stay Up.",
-  accent: "Made to Stay Up.",
-  items: [
-    { title: "Runway Speeds", text: "Up to 10 Gbps of uninterrupted internet speed and dedicated connectivity at your fingertips.", image: "/images/services/ill-light-trails.jpg", alt: "Light trails of fast traffic on a road at night" },
-    { title: "Uncompromised Bandwidth", text: "Get the full symmetric bandwidth you subscribed for, with balanced upload and download at all times.", image: "/images/services/ill-video-meeting.jpg", alt: "Team in a meeting room on a video call" },
-    { title: "High Network Performance", text: "Guaranteed committed information rate on-net, with ultra-low latency, jitter and packet loss.", image: "/images/services/ill-monitoring-screen.jpg", alt: "Screen showing live performance graphs" },
-    { title: "Enterprise Grade Reliability", text: "A dedicated fiber link to the internet that prioritises your traffic to meet your specific demands.", image: "/images/services/ill-fiber-switch.jpg", alt: "Fiber cables plugged into a network switch" },
-  ],
+export const illReasons = {
+  title: "Why Businesses Choose Internet Leased Line?",
+  accent: "Internet Leased Line?",
+  items: ["Dedicated Bandwidth", "Symmetric Speed", "99.95% Uptime SLA", "Static Public IP", "Scalable Bandwidth", "24×7 Support"],
 };
 
 export const illPlans = {
-  title: "Choose the Dedicated Internet Plan for Your Business",
+  title: "Choose the Right Internet Plan for Your Business",
   accent: "for Your Business",
-  prompt: "Pick a speed",
-  cta: "Book Now",
-  includedTitle: "With your line",
-  included: [
-    "Flexible contract period",
-    `Fast delivery of service within ${DELIVERY}`,
-    `${UPTIME_SLA} service uptime SLA`,
-    "On-net ultra-low latency, jitter and packet loss",
-    "Dedicated bandwidth and symmetric speeds",
-    "Guaranteed committed information rate on-net",
-    "Dedicated relationship officer and 24/7 support team",
-    "FREE optional 1 Static WAN IP or 8 Static LAN IPs",
-    "FREE optional bandwidth utilisation report",
-    "Optional enterprise-grade router",
+  text: "Explore our dedicated Internet Leased Line plans with speeds and pricing designed to match your business requirements.",
+  cta: "Enquire Now",
+  items: [
+    { speed: "10", ideal: "Ideal for 5 to 10 Employees", points: ["Light web browsing", "Occasional uploads & downloads", "VoIP"] },
+    { speed: "20", ideal: "Ideal for Small Offices", points: ["Emails & web browsing", "Video meetings", "Cloud applications", "Online business tools", "Small teams"] },
+    { speed: "50", ideal: "Ideal for Growing Offices", points: ["Multiple video meetings", "Cloud applications", "CRM & ERP", "File sharing", "Small to mid-sized teams"] },
+    { speed: "100", ideal: "Ideal for Growing Businesses", points: ["Multiple teams & users", "Cloud-based applications", "Video conferencing", "Large file sharing", "Business operations"] },
+    { speed: "200", ideal: "Ideal for Medium Businesses", points: ["Heavy cloud usage", "Multiple departments", "Large file transfers", "Video conferencing", "Data-intensive applications"] },
+    { speed: "500", ideal: "Ideal for High-Usage Businesses", points: ["Enterprise cloud applications", "High-volume data transfer", "Multiple departments", "Multi-location connectivity", "Large-scale operations"] },
+    { speed: "1000", ideal: "Ideal for Large Enterprises", points: ["Mission-critical applications", "High-volume data workloads", "Multiple locations", "Enterprise cloud platforms", "Large-scale business operations"] },
   ],
+  unit: "Mbps",
+  more: { title: "Want 1000+ Bandwidth?", text: "Get a Custom Internet Leased Line Solution", cta: "Let's Connect" },
 };
 
-export const illAddOns = {
-  title: "Services That Go With Your Line",
-  accent: "With Your Line",
+export const illWhy = {
+  title: "Why Choose Amitel Internet Leased Line?",
+  accent: "Amitel Internet Leased Line?",
+  image: "/images/services/ill-fiber-switch.jpg",
+  alt: "Fiber cables plugged into a network switch",
   items: [
-    { title: "Secured Internet", text: "With our Managed Firewall Services", href: routes.security },
-    { title: "Anti-Spam", text: "With our Managed WiFi Services", href: routes.wifi },
-    { title: "Network Management", text: "With our Managed CPE Services", href: routes.network },
-    { title: "Crystal Clear Voice", text: "With our high-end voice service", href: contact.phoneHref },
+    "Flexible Contract Terms",
+    "Fast Delivery in 3 Days",
+    "99.95% Guaranteed Uptime",
+    "Backup-enabled Leased Line",
+    "Up to 10 Gbps Speeds",
+    "Symmetric Upload & Download",
+    "FREE Static WAN IP",
+    "Up to 8 Static LAN IPs",
+    "24×7 Network Monitoring",
+    "Bandwidth Usage Reports",
+    "Realtime Network Visibility",
   ],
 };
 

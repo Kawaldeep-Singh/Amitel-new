@@ -42,7 +42,7 @@ export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
         {/* Contact strip */}
         <div className="grid gap-8 border-b border-white/10 pb-12 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{footerCopy.ctaTitle}</p>
+            <p className="t-h3">{footerCopy.ctaTitle}</p>
             <p className="mt-3 max-w-md text-sm leading-6 text-white/55">{footerCopy.ctaText}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">

@@ -11,6 +11,9 @@ export const routes = {
   privacy: "/privacy-policy",
 } as const;
 
+/* Design V2 of the two leased line pages; their V1 design is at routes.ill and routes.managedIll. */
+export const v2Routes = { ill: "/v2/internet-leased-line", managedIll: "/v2/managed-internet-leased-line" } as const;
+
 /* The V1 design has its own home and About page; every other page is shared. */
 /* V2 hidden: V1 is served at "/" and "/about-us", so its links point there. Restore the line below to bring V2 back. */
 // export const v1Routes = { ...routes, home: "/v1", about: "/v1/about-us" } as const;

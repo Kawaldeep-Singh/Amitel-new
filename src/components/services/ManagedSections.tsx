@@ -38,7 +38,7 @@ export function ManagedBenefits() {
 
   return <section ref={root} aria-label={managedBenefits.title} className="section-gap bg-amitel-bg">
     <Container>
-      <SectionHeader title={managedBenefits.title} accent={managedBenefits.accent} />
+      <SectionHeader title={managedBenefits.title} accent={managedBenefits.accent} centered />
       <div className="mt-10 grid lg:grid-cols-12 lg:gap-16">
         <div className="hidden lg:col-span-6 lg:block">
           <div className="sticky top-24 h-[min(34rem,calc(100svh-8rem))] overflow-hidden rounded-2xl bg-amitel-ink">
@@ -49,7 +49,7 @@ export function ManagedBenefits() {
           {managedBenefits.items.map((item, index) => <li key={item.title} data-benefit className="flex flex-col justify-center border-slate-300/70 lg:min-h-[17rem] lg:border-b lg:py-8 lg:first:border-t">
             <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-2xl lg:hidden"><Image src={item.image} alt={item.alt} fill sizes="90vw" className="object-cover" /></div>
             <h3 className={`t-h3 text-amitel-ink transition-colors duration-500 ${active === index ? "lg:text-amitel-red" : ""}`}>{item.title}</h3>
-            <p className="t-lead mt-3 max-w-xl text-slate-600">{item.text}</p>
+            <p className="t-body mt-3 max-w-xl text-slate-600">{item.text}</p>
           </li>)}
         </ul>
       </div>
@@ -67,7 +67,7 @@ export function ManagedFeatures() {
   const text = "t-body mt-2 max-w-md text-white/75";
   return <section aria-label={managedFeatures.title} className="section-gap bg-amitel-ink text-white">
     <Container>
-      <SectionHeader title={managedFeatures.title} accent={managedFeatures.accent} light />
+      <SectionHeader title={managedFeatures.title} accent={managedFeatures.accent} light centered />
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
         <article className={`${card} lg:col-span-7`}>
           <svg aria-hidden="true" viewBox="0 0 600 150" className="w-full" fill="none">

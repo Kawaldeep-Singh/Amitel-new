@@ -17,7 +17,8 @@ const solutions = navigation.reduce<SolutionItem[]>((items, item) => {
 }, []);
 
 export function Header() {
-  const pathname = usePathname();
+  /* The V2 design of a service page (/v2/...) counts as that page in the menu. */
+  const pathname = usePathname().replace(/^\/v2(?=\/)/, "");
   /* Inside the V1 design, Home and About stay in V1. */
   const routes = isV1Path(pathname) ? v1Routes : defaultRoutes;
   const [scrolled, setScrolled] = useState(false);

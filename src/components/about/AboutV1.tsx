@@ -88,7 +88,7 @@ export function AboutStory() {
         <div>
           <p className="t-label mb-3 text-amitel-red">{aboutStory.label}</p>
           <h2 id="about-story" className="t-h2 text-amitel-ink"><AccentTitle title={aboutStory.title} accent="Business Connectivity" /></h2>
-          <div className="mt-6 grid t-lead max-w-xl gap-5 text-slate-600">
+          <div className="mt-6 grid t-body max-w-xl gap-5 text-slate-600">
             {aboutStory.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
@@ -112,10 +112,10 @@ export function AboutPurpose() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-amitel-ink via-amitel-ink/80 to-amitel-ink/30" />
       <div className="w-full px-[5vw] py-12 lg:py-14">
         <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-2xl bg-amitel-red"><Icon size={26} /></span>
-        <h2 className="t-title mt-5"><AccentTitle title={panel.title} accent={panel.accent} light /></h2>
+        <h2 className="t-h2 mt-5"><AccentTitle title={panel.title} accent={panel.accent} light /></h2>
         <span aria-hidden="true" className="mt-6 block h-1 w-16 rounded-full bg-amitel-red transition-[width] duration-700 group-hover:w-40" />
         <p className="t-h3 mt-6 max-w-[30rem]">{panel.statement}</p>
-        <p className="t-lead mt-3 max-w-[30rem] text-pretty text-white/85">{panel.text}</p>
+        <p className="t-body mt-3 max-w-[30rem] text-pretty text-white/85">{panel.text}</p>
       </div>
     </article>)}
   </section>;

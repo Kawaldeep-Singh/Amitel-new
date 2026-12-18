@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
 import { ManagedBenefits, ManagedFeatures, ManagedGuestWifi, ManagedHero } from "@/components/services/ManagedSections";
 import { managedPage } from "@/data/services";
+import { ServiceVariantSwitch } from "@/components/services/ServiceV2";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -23,5 +24,6 @@ export default function ManagedInternetLeasedLinePage() {
       <FeasibilityForm product={managedPage.title} />
     </main>
     <Footer variant="v1" />
+    <ServiceVariantSwitch current="v1" page="managedIll" />
   </>;
 }
