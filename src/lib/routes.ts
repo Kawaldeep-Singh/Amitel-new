@@ -9,6 +9,8 @@ export const routes = {
   blog: "/blog",
   contact: "/contact",
   privacy: "/privacy-policy",
+  terms: "/terms-and-conditions",
+  sitemap: "/sitemap",
 } as const;
 
 /* Design V2 of the two leased line pages; their V1 design is at routes.ill and routes.managedIll. */
@@ -21,5 +23,5 @@ export const v1Routes = routes;
 export const isV1Path = (pathname: string) => pathname === "/v1" || pathname.startsWith("/v1/");
 
 /* Pages still served by the "Coming soon" template. The ones below have their own files. */
-const builtRoutes: string[] = [routes.home, routes.about, routes.contact, routes.ill, routes.managedIll];
+const builtRoutes: string[] = [routes.home, routes.about, routes.contact, routes.ill, routes.managedIll, routes.terms, routes.privacy, routes.sitemap, routes.blog];
 export const routeSlugs = Object.values(routes).filter((route) => !builtRoutes.includes(route)).map((route) => route.slice(1));

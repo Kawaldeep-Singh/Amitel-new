@@ -32,6 +32,8 @@ export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
     { label: "Blog", href: routes.blog },
     { label: "Contact", href: routes.contact },
     { label: "Privacy Policy", href: routes.privacy },
+    { label: "Terms & Conditions", href: routes.terms },
+    { label: "Sitemap", href: routes.sitemap },
   ];
   return (
     <footer className="footer-shell relative isolate overflow-hidden text-white" aria-labelledby="footer-heading">
@@ -107,8 +109,10 @@ export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {footerCopy.year} {companyName}. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href={routes.privacy} className="transition-colors hover:text-white">Privacy Policy</Link>
+            <Link href={routes.terms} className="transition-colors hover:text-white">Terms</Link>
+            <Link href={routes.sitemap} className="transition-colors hover:text-white">Sitemap</Link>
             <a href="#main" className="group inline-flex items-center gap-2 font-medium text-white/70 transition-colors hover:text-white">
               {footerCopy.backToTop}
               <span className="flex size-8 items-center justify-center rounded-full border border-white/15 transition group-hover:-translate-y-0.5 group-hover:border-white/40"><ArrowUp size={14} aria-hidden="true" /></span>
