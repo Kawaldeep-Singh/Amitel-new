@@ -3,7 +3,8 @@
  * Internet Leased Line page: copy from the client brief ("Internet Leased Line" PDF), word for word.
  * Plan cards: the brief asks for the reference site's card content (fusionnet.in/internetleasedline); it has no 10 Mbps card,
  * so that one uses the lines of the 10 Mbps card on the old amitel.in page. Neither site shows prices, so the cards have none.
- * Managed Internet Leased Line page: copy from the matching page on amitel.in, tidied up (grammar, spacing).
+ * Managed Internet Leased Line and Managed Office Wi-Fi pages: copy from the client briefs ("Managed Leased line" and
+ * "Managed Office Wi-Fi" PDFs), word for word. The lists are titles only; the briefs give no descriptions for them.
  */
 
 export const illPage = {
@@ -12,8 +13,8 @@ export const illPage = {
   accent: "Dedicated Internet?",
   subtitle: "That's Our Speciality.",
   text: "We understand your business connectivity needs and deliver Internet Leased Line solutions built around your requirements.",
-  image: "/images/journey/office-real.jpg",
-  alt: "Modern office with a reception desk, lounge and workstations",
+  image: "/images/services/ill-hero-fiber.jpg",
+  alt: "Glowing strands of a fibre optic cable",
 };
 
 export const illWhat = {
@@ -72,52 +73,141 @@ export const illWhy = {
   ],
 };
 
+/* ---------- Managed Internet Leased Line ---------- */
+
 export const managedPage = {
+  label: "Managed Leased Line",
+  /* Name of this service in the enquiry form's list. */
+  product: "Managed Internet Leased Line",
   title: "Managed Internet Leased Line",
   accent: "Leased Line",
   subtitle: "Focus on your business with peace of mind.",
-  text: "From initial setup to ongoing maintenance and support, Amitel manages your network requirements, allowing you to concentrate on other vital aspects of your business.",
+  text: "We manage, monitor and maintain your connectivity, so your team can focus on business while we take care of the network.",
   image: "/images/services/managed-office-team.jpg",
   alt: "People working together in a bright open office",
-  office: "Your office",
-  stages: [
-    { title: "Initial setup", text: "Project management with a single point of contact." },
-    { title: "Ongoing maintenance", text: "Real-time monitoring that detects issues early." },
-    { title: "24/7 support", text: "A service desk for outages and quick resolution." },
+};
+
+export const managedWhat = {
+  title: "What Is a Managed Leased Line?",
+  accent: "Managed Leased Line?",
+  paragraphs: [
+    "A Managed Leased Line is more than just a dedicated internet connection. It is a complete connectivity management service where experts take care of your leased line, from continuous network monitoring and performance management to fault detection and technical support.",
+    "Whether your internet connection is sourced from Amitel or another ISP, our team helps manage its performance, resolve connectivity issues and keep your business network running smoothly. This allows your team to focus on daily operations without worrying about the technical challenges of managing the connection.",
   ],
+  image: "/images/services/managed-service-desk.jpg",
+  alt: "Support engineer with a headset working at two monitors",
 };
 
 export const managedBenefits = {
   title: "We Run the Network. You Run the Business.",
   accent: "You Run the Business.",
+  subtitle: "Your Leased Line. Our Expertise.",
+  text: "From network monitoring to technical support, we take care of every aspect of your leased line so your business stays connected, productive and worry-free.",
+  label: "Key Benefits & Services",
   items: [
-    { title: "Optimal Connectivity", text: "Unlock a new era of productivity with our high-performance fiber network. Lightning-fast speeds and low latency let you upload, download and collaborate with unprecedented efficiency.", image: "/images/services/ill-video-meeting.jpg", alt: "Team in a meeting room on a video call" },
-    { title: "Central Management", text: "No more coordinating between multiple vendors. Our enterprise-grade service desk is available 24/7 for end-to-end monitoring, outage notification, circuit trouble isolation and quick resolution.", image: "/images/services/managed-service-desk.jpg", alt: "Support engineer with a headset working at two monitors" },
-    { title: "Cost-Effectiveness", text: "We take care of everything at an affordable fixed monthly cost. There is no upfront CAPEX for new network equipment and no constant training for your IT team.", image: "/images/services/managed-budget.jpg", alt: "Person working through figures with a calculator" },
-    { title: "Expert Support", text: "Immediate access to a dedicated team with the specialised skills to keep your network up and running, and to the latest technology, so you can compete with enterprise-level organisations.", image: "/images/services/managed-support-team.jpg", alt: "Smiling support team wearing headsets" },
+    "24×7 Network Monitoring & Management",
+    "Proactive Fault Detection & Quick Resolution",
+    "Network Performance Optimisation",
+    "Bandwidth & Traffic Management",
+    "SLA & Uptime Management",
+    "ISP Coordination & Escalation Handling",
+    "Regular Network Health Checks",
+    "Network Performance Reports",
+    "Dedicated Technical Support",
+    "No Dedicated IT Staff Required",
   ],
 };
 
-export const managedFeatures = {
-  title: "Key Features of Amitel Managed Network",
-  accent: "Managed Network",
-  monitoring: { title: "Real-time Monitoring", text: "Continuous, real-time monitoring to detect issues proactively and maintain uninterrupted connectivity." },
-  support: { title: "End-to-End Support", text: "A single point of contact for everything, from project management to rapid troubleshooting and issue resolution.", steps: ["Project management", "Troubleshooting", "Issue resolution"] },
-  cloud: { title: "Cloud Monitoring", text: "A centralised cloud dashboard for easy remote oversight and configuration of your entire network infrastructure." },
-  equipment: { title: "Quality Equipment", text: "Unmatched connectivity and performance, driven by our fiber broadband network and industry-grade 802 technology." },
+export const managedWhy = {
+  title: "Why Choose Amitel Managed Leased Line?",
+  accent: "Amitel Managed Leased Line?",
+  image: "/images/services/managed-support-team.jpg",
+  alt: "Smiling support team wearing headsets",
+  items: [
+    "ISP Independent Management",
+    "No Need to Change Your Existing ISP",
+    "Single Point of Contact",
+    "No Dedicated IT Staff Required",
+    "Reduced Network Downtime",
+    "Expert Network Management",
+    "Flexible Management Plans",
+    "Complete Network Visibility",
+    "Proactive Issue Prevention",
+    "Business-Focused Support",
+  ],
 };
 
-export const managedGuest = {
-  title: "Are Customers Using Your Network as Well?",
-  accent: "Your Network",
-  text: "Here’s how Amitel Managed WiFi Services enhance the experience for both you and your customers.",
+/* ---------- Managed Office Wi-Fi ---------- */
+
+export const wifiPage = {
+  label: "Managed Office Wi-Fi",
+  product: "Managed Office Wi-Fi",
+  title: "Your Wi-Fi. Our Responsibility.",
+  accent: "Our Responsibility.",
+  subtitle: "Your Connectivity. Our Priority.",
+  text: "We manage, monitor and maintain your business Wi-Fi, so your team stays connected and your business keeps moving.",
+  image: "/images/stock/workspace.jpg",
+  alt: "Modern office corridor with glass-walled meeting rooms",
+};
+
+export const wifiWhat = {
+  title: "What Is Managed Wi-Fi?",
+  accent: "Managed Wi-Fi?",
+  lead: "More Than Wi-Fi. A Better Connected Workplace.",
+  paragraphs: [
+    "Managed Wi-Fi is a service where experts take care of your business wireless network, from planning and installation to configuration, monitoring and maintenance.",
+    "Whether your internet connection comes from Amitel or another ISP, we manage your Wi-Fi infrastructure to provide seamless connectivity across your workplace. This means less technical hassle, better network control and more time for your team to focus on business.",
+  ],
+  image: "/images/solutions/managed-wifi-router.jpg",
+  alt: "Wi-Fi router on a desk beside a laptop",
+};
+
+export const wifiBenefits = {
+  title: "Benefits of Managed Wi-Fi",
+  accent: "Managed Wi-Fi",
+  items: [
+    "Seamless Wi-Fi Coverage",
+    "Centralised Wi-Fi Management",
+    "No Dedicated IT Staff Required",
+    "24×7 Network Monitoring",
+    "Enhanced Network Security",
+    "Quick Issue Resolution",
+    "Scalable Wi-Fi Network",
+    "Reduced IT Workload",
+    "Better User Experience",
+    "Reliable Wireless Connectivity",
+  ],
+};
+
+export const wifiServices = {
+  title: "Our Managed Wi-Fi Services",
+  accent: "Wi-Fi Services",
+  items: [
+    "Wi-Fi Network Design & Planning",
+    "Access Point Installation & Configuration",
+    "Centralised Access Point Management",
+    "Wi-Fi Performance Monitoring",
+    "Network Security & Access Management",
+    "Guest Wi-Fi Setup & Management",
+    "Bandwidth & User Management",
+    "Troubleshooting & Technical Support",
+    "Device Health Checks & Maintenance",
+    "Network Performance Reporting",
+  ],
+};
+
+export const wifiWhy = {
+  title: "Why Choose Amitel Managed Office Wi-Fi?",
+  accent: "Amitel Managed Office Wi-Fi?",
   image: "/images/services/managed-guest-wifi.jpg",
-  alt: "Customer using a phone at a café table",
+  alt: "Person using a phone on Wi-Fi at a table",
   items: [
-    { title: "Customisable Landing Page", text: "Choose what your customers see when they log in to your WiFi: brief surveys, micro questionnaires or your own digital ads, designed to match your branding." },
-    { title: "Analytics Dashboard", text: "Data gathered from logins is presented on a cloud-managed dashboard, giving you easy access to valuable customer insights." },
-    { title: "Customer Segmentation", text: "Group your customers by demographics, personality traits, usage behaviour or location, then tailor their experience and launch precise marketing campaigns." },
+    "Seamless Office-Wide Coverage",
+    "Works with Any ISP",
+    "Centralised Wi-Fi Control",
+    "Reduced IT Workload",
+    "Reliable Network Performance",
+    "Scalable Wi-Fi Solutions",
+    "Expert Technical Support",
   ],
-  /* Labels inside the drawn phone screen (decorative). */
-  mock: { brand: "Your brand", welcome: "Welcome! You’re almost online.", question: "How was your visit today?", answers: ["Great", "Good", "Could be better"], connect: "Connect to WiFi", visits: "Visits this week", groups: ["Demographics", "Personality traits", "Usage behaviour", "Location"], campaign: "Create campaign" },
 };

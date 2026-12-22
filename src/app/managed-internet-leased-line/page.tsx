@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
-import { ManagedBenefits, ManagedFeatures, ManagedGuestWifi, ManagedHero } from "@/components/services/ManagedSections";
-import { managedPage } from "@/data/services";
+import { Commitment } from "@/components/home/ClientSections";
+import { ManagedHero, ManagedWhat, ManagedBenefits, ManagedWhy } from "@/components/services/ManagedSections";
 import { ServiceVariantSwitch } from "@/components/services/ServiceV2";
+import { managedPage } from "@/data/services";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -13,15 +14,17 @@ export const metadata: Metadata = {
   alternates: { canonical: routes.managedIll },
 };
 
+/** In the order of the client brief; the counting numbers of the home page sit above the enquiry form. */
 export default function ManagedInternetLeasedLinePage() {
   return <>
     <Header />
     <main id="main">
       <ManagedHero />
+      <ManagedWhat />
       <ManagedBenefits />
-      <ManagedFeatures />
-      <ManagedGuestWifi />
-      <FeasibilityForm product={managedPage.title} />
+      <ManagedWhy />
+      <Commitment />
+      <FeasibilityForm product={managedPage.product} />
     </main>
     <Footer variant="v1" />
     <ServiceVariantSwitch current="v1" page="managedIll" />

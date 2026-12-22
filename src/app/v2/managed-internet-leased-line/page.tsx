@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
-import { ManagedBenefitsV2, ManagedFeaturesV2, ManagedGuestV2, ManagedHeroV2, ServiceVariantSwitch } from "@/components/services/ServiceV2";
+import { CommitmentV2, ManagedHeroV2, ManagedWhatV2, ManagedBenefitsV2, ManagedWhyV2, ServiceVariantSwitch } from "@/components/services/ServiceV2";
 import { managedPage } from "@/data/services";
 import { routes } from "@/lib/routes";
 
@@ -14,16 +14,17 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-/** Managed Internet Leased Line, design V2: the copy of the V1 page in a different layout. */
+/** In the order of the client brief; the counting numbers of the home page sit above the enquiry form. */
 export default function ManagedInternetLeasedLineV2Page() {
   return <>
     <Header />
     <main id="main">
       <ManagedHeroV2 />
+      <ManagedWhatV2 />
       <ManagedBenefitsV2 />
-      <ManagedFeaturesV2 />
-      <ManagedGuestV2 />
-      <FeasibilityForm product={managedPage.title} />
+      <ManagedWhyV2 />
+      <CommitmentV2 />
+      <FeasibilityForm product={managedPage.product} />
     </main>
     <Footer variant="v1" />
     <ServiceVariantSwitch current="v2" page="managedIll" />

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ArrowUpDown, Cable, Check, Headset, MapPin, Rocket, ShieldCheck, TrendingUp } from "lucide-react";
+import { Activity, ArrowRight, ArrowUpDown, Cable, ChartColumn, Check, Eye, FileText, Gauge, Globe, Headset, MapPin, Network, RefreshCw, Rocket, ShieldCheck, TrendingUp } from "lucide-react";
 import { AccentTitle } from "@/components/ui/AccentTitle";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,9 +11,9 @@ import { illPage, illPlans, illReasons, illWhat, illWhy } from "@/data/services"
 
 /* Internet Leased Line page, in the order of the client brief. Copy lives in src/data/services.ts. */
 
-/** Title, subtitle and subline of the brief above an office photo. */
+/** Title, subtitle and subline of the brief above a photo of lit fibre. */
 export function IllHero() {
-  return <ServiceHero page={illPage} photoClass="object-[30%_50%] lg:object-[50%_72%]" />;
+  return <ServiceHero page={illPage} photoClass="object-[35%_55%] lg:object-[50%_56%]" />;
 }
 
 /** The definition, word for word from the brief, beside a photo. */
@@ -35,27 +35,27 @@ export function IllWhat() {
 
 const reasonIcons = [Cable, ArrowUpDown, ShieldCheck, MapPin, TrendingUp, Headset];
 
-/** Six reasons as numbered tiles on the dark band. */
+/** Six reasons in one compact row on the dark band: icons strung along a live fibre line, each with its name underneath. */
 export function IllReasons() {
-  return <section aria-label={illReasons.title} className="section-gap bg-amitel-ink text-white">
+  return <section aria-labelledby="ill-reasons" className="bg-amitel-ink py-12 text-white sm:py-14 lg:py-16">
     <Container>
-      <SectionHeader title={illReasons.title} accent={illReasons.accent} light centered />
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
-        {illReasons.items.map((item, index) => {
-          const Icon = reasonIcons[index];
-          return <li key={item}>
-            <Reveal delay={(index % 3) * 0.06} className="h-full">
-              <div className="group flex h-full flex-col gap-8 rounded-2xl border border-white/12 bg-white/[.05] p-5 transition-colors duration-300 hover:border-amitel-red/70 hover:bg-white/[.08] sm:gap-10 sm:p-7">
-                <div className="flex items-start justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-amitel-red transition-transform duration-300 group-hover:-translate-y-1 sm:size-14"><Icon size={24} aria-hidden="true" /></span>
-                  <span aria-hidden="true" className="font-display text-sm font-semibold text-white/40">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <h3 className="t-h3">{item}</h3>
-              </div>
-            </Reveal>
-          </li>;
-        })}
-      </ul>
+      <h2 id="ill-reasons" className="t-h2 text-center lg:whitespace-nowrap"><AccentTitle title={illReasons.title} accent={illReasons.accent} light /></h2>
+      <Reveal className="relative mt-9 lg:mt-11">
+        {/* The line the icons sit on (large screens) */}
+        <svg aria-hidden="true" viewBox="0 0 1000 4" preserveAspectRatio="none" fill="none" className="absolute inset-x-[8.33%] top-8 hidden h-1 w-[83.34%] -translate-y-1/2 lg:block">
+          <path d="M0 2 H1000" stroke="rgb(255 255 255 / .14)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          <path d="M0 2 H1000" stroke="#e51924" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="svc-flow" />
+        </svg>
+        <ul className="relative grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-2">
+          {illReasons.items.map((item, index) => {
+            const Icon = reasonIcons[index];
+            return <li key={item} className="group flex flex-col items-center text-center">
+              <span className="flex size-16 items-center justify-center rounded-full border-2 border-amitel-red bg-amitel-ink text-white shadow-[0_0_0_6px_rgb(229_25_36/.12)] transition duration-300 group-hover:-translate-y-1 group-hover:bg-amitel-red"><Icon size={24} aria-hidden="true" /></span>
+              <h3 className="t-h4 mt-4">{item}</h3>
+            </li>;
+          })}
+        </ul>
+      </Reveal>
     </Container>
   </section>;
 }
@@ -105,21 +105,33 @@ export function IllPlans() {
   </section>;
 }
 
-/** Eleven points as a numbered list beside a photo that stays in view. */
+const whyIcons = [FileText, Rocket, ShieldCheck, RefreshCw, Gauge, ArrowUpDown, Globe, Network, Activity, ChartColumn, Eye];
+
+/** Dark band: the heading set over a tall photo on the left, the eleven points as icon cards on the right. */
 export function IllWhy() {
-  return <section aria-label={illWhy.title} className="section-gap bg-white">
-    <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div className="lg:col-span-5">
-        <div className="lg:sticky lg:top-28">
-          <SectionHeader title={illWhy.title} accent={illWhy.accent} />
-          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-2xl bg-amitel-ink"><Image src={illWhy.image} alt={illWhy.alt} fill sizes="(max-width: 1023px) 90vw, 40vw" className="object-cover" /></div>
+  return <section aria-labelledby="ill-why" className="section-gap bg-amitel-ink text-white">
+    <Container className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+      <Reveal className="lg:col-span-5">
+        <div className="relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl p-6 sm:p-9 lg:min-h-0">
+          <Image src={illWhy.image} alt={illWhy.alt} fill sizes="(max-width: 1023px) 90vw, 40vw" className="-z-20 object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-amitel-ink via-amitel-ink/70 to-amitel-ink/10" />
+          <span aria-hidden="true" className="mb-5 block h-1 w-16 rounded-full bg-amitel-red" />
+          <h2 id="ill-why" className="t-h2"><AccentTitle title={illWhy.title} accent={illWhy.accent} light /></h2>
         </div>
-      </div>
-      <ol className="border-t border-slate-200 sm:grid sm:grid-cols-2 sm:gap-x-10 lg:col-span-7">
-        {illWhy.items.map((item, index) => <li key={item} className="group flex items-center gap-4 border-b border-slate-200 py-5">
-          <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amitel-red/10 font-display text-sm font-semibold text-amitel-red transition-colors duration-300 group-hover:bg-amitel-red group-hover:text-white">{String(index + 1).padStart(2, "0")}</span>
-          <span className="t-h4 text-amitel-ink">{item}</span>
-        </li>)}
+      </Reveal>
+      <ol className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+        {illWhy.items.map((item, index) => {
+          const Icon = whyIcons[index];
+          return <li key={item} className="last:sm:col-span-2">
+            <Reveal delay={(index % 2) * 0.05} className="h-full">
+              <div className="group flex h-full items-center gap-4 rounded-2xl border border-white/12 bg-white/[.05] p-4 transition duration-300 hover:-translate-y-0.5 hover:border-amitel-red/70 hover:bg-white/[.09]">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-amitel-red/15 text-[#ff6b71] transition-colors duration-300 group-hover:bg-amitel-red group-hover:text-white"><Icon size={22} aria-hidden="true" /></span>
+                <span className="t-h4 flex-1">{item}</span>
+                <span aria-hidden="true" className="font-display text-sm font-semibold text-white/35">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+            </Reveal>
+          </li>;
+        })}
       </ol>
     </Container>
   </section>;

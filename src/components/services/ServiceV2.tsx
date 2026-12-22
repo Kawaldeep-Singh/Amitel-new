@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, ArrowRight, ArrowUpDown, Cable, Check, ChevronRight, Cloud, Headset, MapPin, Phone, Server, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpDown, Cable, Check, ChevronRight, Headset, MapPin, Phone, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { AccentTitle } from "@/components/ui/AccentTitle";
 import { Container } from "@/components/ui/Container";
@@ -11,19 +11,21 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { clientCommitment, clientConnect } from "@/data/client";
 import { contact } from "@/data/home";
-import { illPage, illPlans, illReasons, illWhat, illWhy, managedBenefits, managedFeatures, managedGuest, managedPage } from "@/data/services";
+import { managedBenefitIcons } from "@/components/services/ManagedSections";
+import { wifiBenefitIcons } from "@/components/services/WifiSections";
+import { illPage, illPlans, illReasons, illWhat, illWhy, managedBenefits, managedPage, managedWhat, managedWhy, wifiBenefits, wifiPage, wifiServices, wifiWhat, wifiWhy } from "@/data/services";
 import { countAttr, countUp } from "@/lib/countUp";
 import { gsap } from "@/lib/gsap";
 import { routes, v2Routes } from "@/lib/routes";
 
 gsap.registerPlugin(useGSAP);
 
-/* Design V2 of the two leased line pages: same copy as V1 (src/data/services.ts), different layout. */
+/* Design V2 of the service pages: same copy as V1 (src/data/services.ts), different layout. */
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
 /** Floating V1 / V2 toggle: shows the same service page in the other design. */
-export function ServiceVariantSwitch({ current, page }: { current: "v1" | "v2"; page: "ill" | "managedIll" }) {
+export function ServiceVariantSwitch({ current, page }: { current: "v1" | "v2"; page: "ill" | "managedIll" | "wifi" }) {
   const links = [{ key: "v1", href: routes[page] }, { key: "v2", href: v2Routes[page] }];
   return <nav aria-label="Design variants" className="fixed bottom-5 left-5 z-40 flex items-center gap-1 rounded-full border border-white/10 bg-[#0b0f17]/90 p-1 text-xs font-semibold uppercase tracking-[.14em] shadow-xl backdrop-blur">
     {links.map(({ key, href }) => <Link key={key} href={href} aria-current={current === key ? "page" : undefined} className={`rounded-full px-4 py-2 transition-colors ${current === key ? "bg-white text-[#0b0f17]" : "text-white/75 hover:text-white"}`}>{key}</Link>)}
@@ -92,21 +94,27 @@ export function IllHeroV2() {
   return <HeroV2 page={illPage} image="/images/services/ill-hero-fiber.jpg" imageClass="-scale-x-100" />;
 }
 
-/** The question on one line, its answer on the next, then the two paragraphs side by side under a live line. */
-export function IllWhatV2() {
-  return <section aria-label={illWhat.title} className="section-gap bg-white">
+type What = { title: string; accent: string; lead?: string; paragraphs: string[] };
+
+/** The question on one line, its answer (when the brief has one) on the next, then the two paragraphs side by side under a live line. */
+function WhatV2({ data }: { data: What }) {
+  return <section aria-label={data.title} className="section-gap bg-white">
     <Container>
-      <h2 className="t-h2 text-center text-amitel-ink"><AccentTitle title={illWhat.title} accent={illWhat.accent} /></h2>
-      <Reveal><p className="t-h3 mt-4 text-center text-slate-700">{illWhat.lead}</p></Reveal>
+      <h2 className="t-h2 text-center text-amitel-ink"><AccentTitle title={data.title} accent={data.accent} /></h2>
+      {data.lead && <Reveal><p className="t-h3 mt-4 text-center text-slate-700">{data.lead}</p></Reveal>}
       <svg aria-hidden="true" viewBox="0 0 1000 8" preserveAspectRatio="none" fill="none" className="mt-10 h-2 w-full">
         <path d="M0 4 H1000" stroke="#e2e8f0" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         <path d="M0 4 H1000" stroke="#e51924" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="svc-flow" />
       </svg>
       <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:gap-16">
-        {illWhat.paragraphs.map((paragraph, index) => <Reveal key={paragraph} delay={index * 0.1}><p className="t-body text-slate-600">{paragraph}</p></Reveal>)}
+        {data.paragraphs.map((paragraph, index) => <Reveal key={paragraph} delay={index * 0.1}><p className="t-body text-slate-600">{paragraph}</p></Reveal>)}
       </div>
     </Container>
   </section>;
+}
+
+export function IllWhatV2() {
+  return <WhatV2 data={illWhat} />;
 }
 
 const reasonIcons = [Cable, ArrowUpDown, ShieldCheck, MapPin, TrendingUp, Headset];
@@ -190,13 +198,15 @@ export function IllPlansV2() {
   </section>;
 }
 
-/** Eleven points as numbered pills on the red band. */
-export function IllWhyV2() {
-  return <section aria-labelledby="ill-why-v2" className="section-gap bg-amitel-red-dark text-white">
+type List = { title: string; accent: string; items: string[] };
+
+/** The points as numbered pills on the red band. */
+function PillsV2({ data }: { data: List }) {
+  return <section aria-label={data.title} className="section-gap bg-amitel-red-dark text-white">
     <Container>
-      <h2 id="ill-why-v2" className="t-h2 text-center">{illWhy.title}</h2>
+      <h2 className="t-h2 text-center">{data.title}</h2>
       <ol className="mt-10 flex flex-wrap justify-center gap-3">
-        {illWhy.items.map((item, index) => <li key={item}>
+        {data.items.map((item, index) => <li key={item}>
           <Reveal delay={(index % 4) * 0.04}>
             <span className="flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-6 text-amitel-ink shadow-lg shadow-black/10 transition-transform duration-300 hover:-translate-y-1">
               <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amitel-ink font-display text-sm font-semibold text-white">{number(index)}</span>
@@ -207,6 +217,10 @@ export function IllWhyV2() {
       </ol>
     </Container>
   </section>;
+}
+
+export function IllWhyV2() {
+  return <PillsV2 data={illWhy} />;
 }
 
 /** The counting numbers of the home page, set large on the dark band. */
@@ -230,84 +244,65 @@ export function CommitmentV2() {
   </section>;
 }
 
-/* ================= Managed Internet Leased Line ================= */
+/* ================= Managed Leased Line and Managed Office Wi-Fi ================= */
 
-export function ManagedHeroV2() {
-  return <HeroV2 page={managedPage} image="/images/solutions/managed-ill-technician.jpg" imageClass="object-[70%_50%]" />;
-}
+type Grid = List & { subtitle?: string; text?: string; label?: string };
 
-/** Four photo panels in a row; the one under the pointer opens wide and shows its text. Stacked on small screens. */
-export function ManagedBenefitsV2() {
-  const [active, setActive] = useState(0);
-  return <section aria-label={managedBenefits.title} className="section-gap bg-white">
+/** A list of the brief in one ruled grid, five to a row; a cell turns red under the pointer. */
+function GridV2({ data, icons }: { data: Grid; icons: LucideIcon[] }) {
+  return <section aria-label={data.title} className="section-gap bg-amitel-bg">
     <Container>
-      <SectionHeader title={managedBenefits.title} accent={managedBenefits.accent} centered />
-      <ul className="mt-10 flex flex-col gap-3 lg:h-[32rem] lg:flex-row">
-        {managedBenefits.items.map((item, index) => {
-          const open = active === index;
-          return <li key={item.title} onMouseEnter={() => setActive(index)} className={`group relative isolate flex min-h-80 min-w-0 items-end overflow-hidden rounded-3xl bg-amitel-ink text-white transition-[flex-grow] duration-700 ease-out lg:min-h-0 lg:basis-0 ${open ? "lg:grow-[2.6]" : "lg:grow"}`}>
-            <Image src={item.image} alt={item.alt} fill sizes="(max-width: 1023px) 90vw, 55vw" className="-z-20 object-cover" />
-            <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-gradient-to-t from-amitel-ink via-amitel-ink/55 to-amitel-ink/35`} />
-            <span aria-hidden="true" className="absolute left-6 top-6 font-display text-sm font-semibold">{number(index)}</span>
-            <div className={`p-6 sm:p-8 ${open ? "" : "lg:p-5"}`}>
-              <h3 className={`t-h3 ${open ? "" : "lg:text-[1.2rem]"}`}><button type="button" aria-expanded={open} onFocus={() => setActive(index)} onClick={() => setActive(index)} className="text-left focus-visible:outline-white max-lg:pointer-events-none">{item.title}</button></h3>
-              <p className={`t-body mt-3 max-w-xl text-white/85 ${open ? "svc-fade" : "lg:hidden"}`}>{item.text}</p>
-            </div>
-          </li>;
-        })}
-      </ul>
-    </Container>
-  </section>;
-}
-
-/** Four features in one ruled grid, each with its icon; the support steps are set as a chain. */
-export function ManagedFeaturesV2() {
-  const { monitoring, support, cloud, equipment } = managedFeatures;
-  const items: { icon: LucideIcon; title: string; text: string; steps?: string[] }[] = [
-    { icon: Activity, ...monitoring }, { icon: Headset, ...support }, { icon: Cloud, ...cloud }, { icon: Server, ...equipment },
-  ];
-  return <section aria-label={managedFeatures.title} className="section-gap bg-amitel-bg">
-    <Container>
-      <SectionHeader title={managedFeatures.title} accent={managedFeatures.accent} centered />
-      <Reveal className="mt-10">
-        <ul className="grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
-          {items.map(({ icon: Icon, title, text, steps }, index) => <li key={title} className="group flex flex-col bg-white p-6 sm:p-9">
-            <div className="flex items-start justify-between">
-              <span className="flex size-14 items-center justify-center rounded-2xl bg-amitel-red/10 text-amitel-red transition-colors duration-300 group-hover:bg-amitel-red group-hover:text-white"><Icon size={26} strokeWidth={1.75} aria-hidden="true" /></span>
-              <span aria-hidden="true" className="font-display text-sm font-semibold text-slate-400">{number(index)}</span>
-            </div>
-            <h3 className="t-h3 mt-8 text-amitel-ink">{title}</h3>
-            <p className="t-body mt-3 max-w-lg text-slate-600">{text}</p>
-            {steps && <ol className="mt-6 flex flex-wrap items-center gap-2">
-              {steps.map((step, stepIndex) => <li key={step} className="flex items-center gap-2">
-                {stepIndex > 0 && <ArrowRight size={15} aria-hidden="true" className="text-amitel-red" />}
-                <span className="rounded-full bg-amitel-ink px-4 py-2 text-sm font-semibold text-white">{step}</span>
-              </li>)}
-            </ol>}
-          </li>)}
+      {/* One line on large screens */}
+      <h2 className="t-h2 text-center text-amitel-ink lg:whitespace-nowrap"><AccentTitle title={data.title} accent={data.accent} /></h2>
+      {data.subtitle && <p className="t-h3 mt-6 text-center text-amitel-ink">{data.subtitle}</p>}
+      {data.text && <p className="t-lead mx-auto mt-3 max-w-3xl text-center text-slate-600">{data.text}</p>}
+      {data.label && <h3 className="mt-10 text-center"><span className="t-label inline-block rounded-full bg-amitel-ink px-5 py-2 text-white">{data.label}</span></h3>}
+      <Reveal className={data.label ? "mt-6" : "mt-10"}>
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-3 lg:grid-cols-5">
+          {data.items.map((item, index) => {
+            const Icon = icons[index];
+            return <li key={item} className="group flex min-h-44 flex-col justify-between gap-8 bg-white p-5 transition-colors duration-300 hover:bg-amitel-red hover:text-white sm:min-h-52 sm:p-6">
+              <div className="flex items-start justify-between">
+                <Icon aria-hidden="true" strokeWidth={1.5} className="size-9 text-amitel-red transition-colors duration-300 group-hover:text-white sm:size-10" />
+                <span aria-hidden="true" className="font-display text-sm font-semibold text-slate-400 transition-colors duration-300 group-hover:text-white/80">{number(index)}</span>
+              </div>
+              <p className="t-h4 text-amitel-ink transition-colors duration-300 group-hover:text-white">{item}</p>
+            </li>;
+          })}
         </ul>
       </Reveal>
     </Container>
   </section>;
 }
 
-/** Guest WiFi on the dark band: the photo on one side, the three services as large numbered rows on the other. */
-export function ManagedGuestV2() {
-  return <section aria-labelledby="managed-guest-v2" className="section-gap bg-amitel-ink text-white">
-    <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div className="lg:col-span-5">
-        <h2 id="managed-guest-v2" className="t-h2"><AccentTitle title={managedGuest.title} accent={managedGuest.accent} light /></h2>
-        <p className="t-lead mt-4 text-white/80">{managedGuest.text}</p>
-        <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl"><Image src={managedGuest.image} alt={managedGuest.alt} fill sizes="(max-width: 1023px) 90vw, 40vw" className="object-cover" /></div>
-      </div>
-      <ol className="border-t border-white/15 lg:col-span-7">
-        {managedGuest.items.map((item, index) => <li key={item.title} className="border-b border-white/15">
-          <Reveal delay={index * 0.08} className="group flex gap-5 py-8 sm:gap-8 lg:py-10">
-            <span aria-hidden="true" className="t-title text-white/25 transition-colors duration-500 group-hover:text-[#ff4a52]">{number(index)}</span>
-            <div><h3 className="t-h3">{item.title}</h3><p className="t-body mt-3 text-white/80">{item.text}</p></div>
+/** A numbered list on the dark band: two columns of ruled rows, each led by its large number. */
+function RowsV2({ data }: { data: List }) {
+  return <section aria-label={data.title} className="section-gap bg-amitel-ink text-white">
+    <Container>
+      <SectionHeader title={data.title} accent={data.accent} light centered />
+      <ol className="mt-10 grid border-t border-white/15 sm:grid-cols-2 sm:gap-x-12 lg:gap-x-20">
+        {data.items.map((item, index) => <li key={item} className="border-b border-white/15">
+          <Reveal delay={(index % 2) * 0.06} className="group flex items-center gap-5 py-6 sm:gap-7">
+            <span aria-hidden="true" className="t-h2 w-[1.6em] shrink-0 text-white/25 transition-colors duration-500 group-hover:text-[#ff4a52]">{number(index)}</span>
+            <span className="t-h4">{item}</span>
           </Reveal>
         </li>)}
       </ol>
     </Container>
   </section>;
 }
+
+export function ManagedHeroV2() {
+  return <HeroV2 page={managedPage} image="/images/solutions/managed-ill-technician.jpg" imageClass="object-[70%_50%]" />;
+}
+export function ManagedWhatV2() { return <WhatV2 data={managedWhat} />; }
+export function ManagedBenefitsV2() { return <GridV2 data={managedBenefits} icons={managedBenefitIcons} />; }
+export function ManagedWhyV2() { return <PillsV2 data={managedWhy} />; }
+
+export function WifiHeroV2() {
+  return <HeroV2 page={wifiPage} image="/images/solutions/managed-wifi-router.jpg" imageClass="object-[60%_50%]" />;
+}
+export function WifiWhatV2() { return <WhatV2 data={wifiWhat} />; }
+export function WifiBenefitsV2() { return <GridV2 data={wifiBenefits} icons={wifiBenefitIcons} />; }
+export function WifiServicesV2() { return <RowsV2 data={wifiServices} />; }
+export function WifiWhyV2() { return <PillsV2 data={wifiWhy} />; }
