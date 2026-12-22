@@ -7,7 +7,7 @@ import { IndustriesHub } from "@/components/home/IndustriesHub";
 import { Solutions } from "@/components/home/Solutions";
 import { WhyBento } from "@/components/home/WhyBento";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
-// import { VariantSwitch } from "@/components/layout/VariantSwitch";
+import { VariantSwitch } from "@/components/layout/VariantSwitch";
 import { V2Clients } from "@/components/v2/V2Client";
 import { siteCopy } from "@/data/home";
 
@@ -34,7 +34,7 @@ export default function HomeV1Page() {
       <FeasibilityForm />
     </main>
     <Footer variant="v1" />
-    {/* V2 hidden: no design switcher. */}
-    {/* <VariantSwitch current="v1" /> */}
+    {/* Design switcher: V1 (this page) / V2 (src/app/v2/page.tsx). */}
+    <VariantSwitch current="v1" />
   </>;
 }

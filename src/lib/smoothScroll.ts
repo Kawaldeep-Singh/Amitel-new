@@ -7,11 +7,15 @@ export function setActiveLenis(instance: Lenis | null) {
 }
 
 export function scrollWithLenis(target: string, options: { offset?: number } = {}) {
+  /* Next keeps the previous page hidden in the document, so the same id can exist twice: take the visible one. */
+  const matches = Array.from(document.querySelectorAll<HTMLElement>(target));
+  const element = matches.find((match) => match.getClientRects().length > 0) ?? matches[0];
+  if (!element) return;
+
   if (activeLenis) {
-    activeLenis.scrollTo(target, { offset: options.offset ?? 0 });
+    activeLenis.scrollTo(element, { offset: options.offset ?? 0 });
     return;
   }
 
-  const element = document.querySelector<HTMLElement>(target);
-  element?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
