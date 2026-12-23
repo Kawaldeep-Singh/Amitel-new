@@ -21,7 +21,9 @@ export function scrollWithLenis(target: string, options: { offset?: number } = {
     return;
   }
 
-  element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  /* No Lenis (touch screens, or before the first wheel turn): the browser scrolls, with the same offset. */
+  const top = element.getBoundingClientRect().top + window.scrollY + (options.offset ?? 0);
+  window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 /** Opens the "Get a Quote" pop-up from anywhere (the pop-up lives once in the root layout). */

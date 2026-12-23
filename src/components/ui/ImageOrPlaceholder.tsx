@@ -12,7 +12,7 @@ export function ImageOrPlaceholder({ src, alt, className, imageClassName, sizes 
   return (
     <div className={cn("relative overflow-hidden", className)}>
       {!missing ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn("object-cover", imageClassName)} onError={() => setMissing(true)} />
+        <Image src={src} alt={alt} fill sizes={sizes} preload={priority} fetchPriority={priority ? "high" : undefined} className={cn("object-cover", imageClassName)} onError={() => setMissing(true)} />
       ) : (
         <div role="img" aria-label={`${alt}. Image unavailable: ${src}`} className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-amitel-navy via-slate-700 to-amitel-red/70 p-5 text-center text-white">
           {fallbackText ? <span className="font-display text-xl font-extrabold tracking-[.16em]">{fallbackText}</span> : <><ImageIcon aria-hidden="true" className="size-8 opacity-75" /><span className="text-xs font-medium">{src.split("/").pop()}</span></>}

@@ -9,6 +9,7 @@ import { ImageOrPlaceholder } from "@/components/ui/ImageOrPlaceholder";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { solutionCopy, solutions } from "@/data/home";
 import { gsap } from "@/lib/gsap";
+import { useNear } from "@/hooks/useNear";
 
 gsap.registerPlugin(useGSAP);
 
@@ -23,8 +24,10 @@ export function Solutions({ heading = homeHeading, oneLine = false }: { heading?
   const progress = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
 
+  const near = useNear(root);
+
   useGSAP(() => {
-    if (!root.current || !track.current) return;
+    if (!near || !root.current || !track.current) return;
     const media = gsap.matchMedia();
     media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const trackEl = track.current!;
@@ -38,7 +41,7 @@ export function Solutions({ heading = homeHeading, oneLine = false }: { heading?
         if (counter.current) counter.current.textContent = String(index + 1).padStart(2, "0");
         cards.forEach((card, cardIndex) => gsap.to(card, {
           scale: cardIndex === index ? 1 : 0.94,
-          opacity: cardIndex === index ? 1 : 0.55,
+          opacity: cardIndex === index ? 1 : 0.85,
           duration: 0.45,
           ease: "power3.out",
           overwrite: "auto",
@@ -76,7 +79,7 @@ export function Solutions({ heading = homeHeading, oneLine = false }: { heading?
       });
     });
     return () => media.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [near] });
 
   return <section id="solutions" ref={root} className="section-gap overflow-hidden bg-white">
     <Container>
@@ -86,7 +89,7 @@ export function Solutions({ heading = homeHeading, oneLine = false }: { heading?
         accent={heading.accent}
         description={heading.text}
         oneLine={oneLine}
-        action={<span className="font-mono text-sm font-semibold text-slate-400"><span ref={counter} className="text-amitel-ink">01</span> / {total}</span>}
+        action={<span className="font-mono text-sm font-semibold text-slate-600"><span ref={counter} className="text-amitel-ink">01</span> / {total}</span>}
       />
       <div className="solution-window -mx-4 mt-8 overflow-x-auto pb-2 sm:-mx-6 sm:mt-10 lg:mx-0 lg:overflow-visible lg:pb-0">
         <div ref={track} className="flex w-max snap-x snap-mandatory gap-5 px-4 sm:px-6 lg:gap-6 lg:px-0">

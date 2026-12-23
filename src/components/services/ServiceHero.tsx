@@ -68,7 +68,7 @@ export function ServiceHero({ page, icons = [], photoClass }: Props) {
 
       <div className="relative mt-8 overflow-hidden rounded-3xl bg-amitel-ink text-white lg:mt-10">
         <div className={cn("relative h-64 overflow-hidden sm:h-80", stages.length ? "lg:h-[clamp(16rem,34svh,26rem)]" : "lg:h-[clamp(20rem,48svh,32rem)]")}>
-          <div data-service-photo className="absolute inset-0"><Image src={page.image} alt={page.alt} fill preload sizes="(max-width: 1440px) 95vw, 1400px" className={cn("object-cover", photoClass)} /></div>
+          <div data-service-photo className="absolute inset-0"><Image src={page.image} alt={page.alt} fill preload fetchPriority="high" sizes="(max-width: 1440px) 95vw, 1400px" className={cn("object-cover", photoClass)} /></div>
         </div>
 
         {stages.length > 0 && <div className="relative px-5 py-7 sm:px-8 lg:pb-6 lg:pt-0 lg:pl-9 lg:pr-48">

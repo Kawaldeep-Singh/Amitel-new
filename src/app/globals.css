@@ -117,7 +117,12 @@
 .marquee-track { animation: marquee 34s linear infinite; }
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .menu-link { opacity: 1; transform: none; }
+/* Reveal on scroll (src/components/ui/Reveal.tsx): visible by default; the script hides what is below the screen, then lets it rise in. */
 .will-reveal { opacity: 1; transform: none; }
+.will-reveal.reveal-armed { opacity: 0; transform: translateY(20px); visibility: hidden; }
+.will-reveal.reveal-armed.reveal-in { opacity: 1; transform: none; visibility: visible; transition: opacity .75s cubic-bezier(.25, .46, .45, .94) var(--reveal-delay, 0s), transform .75s cubic-bezier(.25, .46, .45, .94) var(--reveal-delay, 0s); }
+/* Small red labels: a touch darker, so they pass contrast on the tinted bands too. */
+.t-label.text-amitel-red { color: #dc1620; }
 
 @property --angle {
   syntax: "<angle>";

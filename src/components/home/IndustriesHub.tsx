@@ -9,6 +9,7 @@ import { AccentTitle } from "@/components/ui/AccentTitle";
 import { industryIcons } from "@/components/ui/industryIcons";
 import { clientIndustries } from "@/data/client";
 import { gsap } from "@/lib/gsap";
+import { useNear } from "@/hooks/useNear";
 
 gsap.registerPlugin(useGSAP);
 
@@ -36,7 +37,10 @@ export function IndustriesHub() {
   const [slider, setSlider] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
 
   /* One highlight that glides to the active row instead of each row lighting up on its own. */
+  const near = useNear(root);
+
   useLayoutEffect(() => {
+    if (!near) return;
     const measure = () => {
       /* Only the <li> rows: the highlight itself is also a child of the list. */
       const item = list.current?.querySelectorAll<HTMLElement>(":scope > li")[active];
@@ -45,7 +49,7 @@ export function IndustriesHub() {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [active]);
+  }, [active, near]);
 
   /* Autoplay through the industries while the section is on screen and nobody is interacting with it. */
   useEffect(() => {
@@ -67,6 +71,7 @@ export function IndustriesHub() {
   }, [active, hold, visible]);
 
   useGSAP(() => {
+    if (!near) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const q = gsap.utils.selector(root);
@@ -76,7 +81,7 @@ export function IndustriesHub() {
       gsap.from(q("[data-ind-spoke]"), { attr: { "stroke-dashoffset": 1 }, duration: 1, stagger: 0.07, delay: 0.2, ease: "power2.out", scrollTrigger: trigger });
     });
     return () => mm.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [near] });
 
   /* Pause only while the pointer (or focus) is on one industry; elsewhere the tour keeps playing. */
   const select = (index: number) => { setActive(index); setHold(true); };

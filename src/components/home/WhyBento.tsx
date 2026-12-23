@@ -10,6 +10,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { whyCopy } from "@/data/home";
 import { clientWhy } from "@/data/client";
 import { gsap } from "@/lib/gsap";
+import { useNear } from "@/hooks/useNear";
 
 gsap.registerPlugin(useGSAP);
 
@@ -23,15 +24,16 @@ const [delivery, uptime, contract, backup, speeds, symmetric, wanIp, lanIps] = c
 
 export function WhyBento() {
   const root = useRef<HTMLElement>(null);
+  const near = useNear(root);
   useGSAP(() => {
     const bars = root.current?.querySelectorAll(".uptime-bar");
-    if (!bars) return;
+    if (!near || !bars) return;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(bars, { scaleY: 0 }, { scaleY: 1, transformOrigin: "bottom", duration: .55, stagger: .035, ease: "power2.out", scrollTrigger: { trigger: root.current, start: "top 60%", once: true } });
     });
     return () => media.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [near] });
 
   const card = "spotlight-card h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
   const title = "t-h4 text-amitel-ink";

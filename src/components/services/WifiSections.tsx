@@ -110,7 +110,7 @@ export function WifiWhy() {
               {dark && <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_120%_at_100%_0%,rgb(229_25_36/.35),transparent_70%)]" />}
               <span className={cn("relative flex size-12 shrink-0 items-center justify-center rounded-xl transition-colors duration-300", dark ? "bg-amitel-red text-white" : "bg-white text-amitel-red shadow-sm ring-1 ring-slate-200/80 group-hover:bg-amitel-red group-hover:text-white group-hover:ring-amitel-red")}><Icon size={22} aria-hidden="true" /></span>
               <span className="relative min-w-0">
-                <span aria-hidden="true" className={cn("block font-display text-xs font-semibold tracking-wider", dark ? "text-red-300" : "text-amitel-red")}>{String(index + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true" className={cn("block font-display text-xs font-semibold tracking-wider", dark ? "text-red-300" : "text-[#dc1620]")}>{String(index + 1).padStart(2, "0")}</span>
                 <span className={cn("t-h4 mt-0.5 block", dark ? "text-white" : "text-amitel-ink")}>{item}</span>
               </span>
             </li>;

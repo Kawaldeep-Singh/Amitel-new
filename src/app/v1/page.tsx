@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -24,16 +25,17 @@ export default function HomeV1Page() {
     <Header />
     <main id="main">
       <HeroSkyline />
-      <Commitment />
-      <Solutions />
-      <IndustriesHub />
-      <WhyBento />
+      {/* Each section below the hero wakes up on its own, so the browser is never busy with all of them at once. */}
+      <Suspense><Commitment /></Suspense>
+      <Suspense><Solutions /></Suspense>
+      <Suspense><IndustriesHub /></Suspense>
+      <Suspense><WhyBento /></Suspense>
       {/* Same clients section as on the About page. */}
       {/* <div className="t-scope [--font-v2-sans:var(--font-display)]"><V2Clients index="05" /></div> */}
-      <Faq />
-      <FeasibilityForm />
+      <Suspense><Faq /></Suspense>
+      <Suspense><FeasibilityForm /></Suspense>
     </main>
-    <Footer variant="v1" />
+    <Suspense><Footer variant="v1" /></Suspense>
     {/* Design switcher: V1 (this page) / V2 (src/app/v2/page.tsx). */}
     <VariantSwitch current="v1" />
   </>;

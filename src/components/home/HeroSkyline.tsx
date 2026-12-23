@@ -56,11 +56,22 @@ export function HeroSkyline() {
         intro.to(state, { value: uptimeNumber, duration: 1.8, ease: "power2.out", onUpdate: render }, 1);
       }
 
-      /* Scroll depth: photo drifts slower than the copy */
-      gsap.to(q("[data-sky-bg]"), { yPercent: 10, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.6 } });
-      gsap.to(q("[data-sky-copy]"), { y: -40, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.6 } });
+      /* Scroll depth: photo drifts slower than the copy. Set up on the first scroll, so it costs nothing while the page loads. */
+      let depth: gsap.core.Tween[] = [];
+      const addDepth = () => {
+        depth = [
+          gsap.to(q("[data-sky-bg]"), { yPercent: 10, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.6 } }),
+          gsap.to(q("[data-sky-copy]"), { y: -40, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.6 } }),
+        ];
+      };
+      if (window.scrollY > 0) addDepth();
+      else window.addEventListener("scroll", addDepth, { once: true, passive: true });
 
-      return () => { if (counter) counter.textContent = uptimeValue; };
+      return () => {
+        window.removeEventListener("scroll", addDepth);
+        depth.forEach((tween) => { tween.scrollTrigger?.kill(); tween.kill(); });
+        if (counter) counter.textContent = uptimeValue;
+      };
     });
 
     /* Cards follow the pointer a little, desktop only */
@@ -94,7 +105,7 @@ export function HeroSkyline() {
     {/* Photo + tint */}
     <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
       <div data-sky-bg className="absolute -inset-y-[8%] inset-x-0">
-        <Image src="/images/stock/building.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center] opacity-70 saturate-[.7]" />
+        <Image src="/images/stock/building.jpg" alt="" fill preload fetchPriority="high" quality={60} sizes="100vw" className="object-cover object-[70%_center] opacity-70 saturate-[.7]" />
       </div>
     </div>
     <div aria-hidden="true" className="hero-sky-tint absolute inset-0 -z-10" />

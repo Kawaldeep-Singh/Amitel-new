@@ -60,7 +60,7 @@ export function AboutHero() {
     <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
       <div className="about-slant absolute inset-0 overflow-hidden">
         <div data-about-photo className="absolute inset-0">
-          <Image src="/images/journey/fiber-real.jpg" alt="Yellow fiber cables plugged into a network panel" fill priority sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+          <Image src="/images/journey/fiber-real.jpg" alt="Yellow fiber cables plugged into a network panel" fill preload fetchPriority="high" sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-amitel-ink/70 via-transparent to-amitel-ink/20" />
       </div>

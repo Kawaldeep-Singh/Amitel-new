@@ -9,7 +9,7 @@ import { ogImage, seo } from "@/data/seo";
 
 const display = Sora({ variable: "--font-display", subsets: ["latin"], display: "swap" });
 const body = Plus_Jakarta_Sans({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap", preload: false });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.amitel.in";
 

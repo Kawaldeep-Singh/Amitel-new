@@ -62,8 +62,8 @@ export function QuoteModal() {
     const root = document.documentElement;
     const before = root.style.overflow;
     root.style.overflow = "hidden";
-    const first = panel.current?.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea");
-    first?.focus({ preventScroll: true });
+    /* The form puts the cursor in its first field once it is loaded; until then focus waits on the panel. */
+    panel.current?.focus({ preventScroll: true });
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { close(); return; }
@@ -86,8 +86,8 @@ export function QuoteModal() {
   if (!open) return null;
 
   return createPortal(<div className="quote-backdrop fixed inset-0 z-[90] flex items-end justify-center bg-amitel-ink/70 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
-    <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="quote-title" aria-describedby="quote-text"
-      className="quote-panel relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_40px_120px_-30px_rgba(7,13,24,.6)] sm:max-h-[92svh] sm:max-w-5xl sm:rounded-3xl lg:flex-row">
+    <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="quote-title" aria-describedby="quote-text"
+      className="quote-panel relative flex outline-none max-h-[92svh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_40px_120px_-30px_rgba(7,13,24,.6)] sm:max-h-[92svh] sm:max-w-5xl sm:rounded-3xl lg:flex-row">
 
       <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 z-10 flex size-10 items-center justify-center rounded-full bg-white/90 text-amitel-ink shadow-md ring-1 ring-slate-200 transition hover:bg-amitel-red hover:text-white hover:ring-amitel-red lg:bg-white/10 lg:text-white lg:ring-white/20">
         <X size={18} aria-hidden="true" />
@@ -123,7 +123,7 @@ export function QuoteModal() {
         <p className="t-label text-amitel-red">{clientConnect.title}</p>
         <h2 id="quote-title" className="t-h3 mt-1 text-amitel-ink">{commonCopy.getQuote}</h2>
         <p id="quote-text" className="t-small mt-2 max-w-md text-slate-600">{clientConnect.text}</p>
-        <LeadForm key={round} idPrefix="quote-" product={product} bandwidth={bandwidth} steps className="mt-5" />
+        <LeadForm key={round} eager autoFocus idPrefix="quote-" product={product} bandwidth={bandwidth} steps className="mt-5" />
       </div>
     </div>
   </div>, document.body);

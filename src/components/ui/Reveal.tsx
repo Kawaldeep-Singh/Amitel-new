@@ -1,24 +1,35 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-gsap.registerPlugin(useGSAP);
+/*
+ * One observer for every Reveal on the page. Its first report says where each block is: a block already on
+ * screen stays as it is, a block below is hidden (reveal-armed) and rises in (reveal-in) when it scrolls into view.
+ * The styles are in globals.css; without JavaScript, or with reduced motion, everything simply stays visible.
+ */
+let observer: IntersectionObserver | null = null;
+
+function watch(element: Element) {
+  observer ??= new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) {
+        if (target.classList.contains("reveal-armed")) target.classList.add("reveal-in");
+        observer?.unobserve(target);
+      } else {
+        target.classList.add("reveal-armed");
+      }
+    }
+  }, { rootMargin: "0px 0px -12% 0px" });
+  observer.observe(element);
+  return () => observer?.unobserve(element);
+}
 
 export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const root = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
-    if (!root.current) return;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(root.current, { y: 20, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: 0.75, delay, ease: "power2.out",
-        scrollTrigger: { trigger: root.current, start: "top 88%", once: true },
-      });
-    });
-    return () => media.revert();
-  }, { scope: root, dependencies: [delay] });
-  return <div ref={root} className={cn("will-reveal", className)}>{children}</div>;
+  useEffect(() => {
+    if (!root.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    return watch(root.current);
+  }, []);
+  return <div ref={root} className={cn("will-reveal", className)} style={delay ? { "--reveal-delay": `${delay}s` } as CSSProperties : undefined}>{children}</div>;
 }

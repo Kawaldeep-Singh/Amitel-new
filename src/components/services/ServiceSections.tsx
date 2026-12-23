@@ -112,7 +112,7 @@ export function SvcWhyGrid({ data }: { data: List }) {
       <ol className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 xl:grid-cols-5">
         {data.items.map((item, index) => <li key={item} className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 sm:p-5 transition duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:shadow-[0_18px_40px_-24px_rgba(229,25,36,.35)] xl:flex-col xl:items-start xl:gap-0 xl:p-6">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-amitel-red transition-transform duration-300 group-hover:scale-x-100" />
-          <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amitel-red/10 font-display text-sm font-semibold text-amitel-red transition-colors duration-300 group-hover:bg-amitel-red group-hover:text-white">{number(index)}</span>
+          <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amitel-red/10 font-display text-sm font-semibold text-amitel-red-dark transition-colors duration-300 group-hover:bg-amitel-red group-hover:text-white">{number(index)}</span>
           <span className="t-h4 text-amitel-ink xl:mt-5">{item}</span>
         </li>)}
       </ol>

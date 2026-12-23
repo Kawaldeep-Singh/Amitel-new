@@ -45,7 +45,7 @@ export function LegalBody({ page, sections, cta }: { page: LegalPage; sections: 
         <ol className="mt-3 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map(({ id, title }, index) => <li key={id} className="min-w-0">
             <a href={`#${id}`} className="group flex h-full items-center gap-3 rounded-xl bg-amitel-bg px-3.5 py-3 text-sm font-medium leading-snug text-slate-700 transition-colors hover:bg-amitel-ink hover:text-white">
-              <span className="font-display text-xs font-bold tabular-nums text-amitel-red group-hover:text-[#ff6b71]">{num(index)}</span>
+              <span className="font-display text-xs font-bold tabular-nums text-[#dc1620] group-hover:text-[#ff6b71]">{num(index)}</span>
               <span className="min-w-0 flex-1">{title}</span>
               <ArrowDown size={14} aria-hidden="true" className="shrink-0 text-slate-400 transition group-hover:translate-y-0.5 group-hover:text-white" />
             </a>
