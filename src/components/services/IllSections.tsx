@@ -13,7 +13,7 @@ import { illPage, illPlans, illReasons, illWhat, illWhy } from "@/data/services"
 
 /** Title, subtitle and subline of the brief above a photo of lit fibre. */
 export function IllHero() {
-  return <ServiceHero page={illPage} photoClass="object-[35%_55%] lg:object-[50%_56%]" />;
+  return <ServiceHero page={illPage} photoClass="object-[52%_50%]" />;
 }
 
 /** The definition, word for word from the brief, beside a photo. */
@@ -22,7 +22,7 @@ export function IllWhat() {
     <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
       <div className="lg:col-span-5">
         <SectionHeader title={illWhat.title} accent={illWhat.accent} />
-        <p className="t-h4 mt-6 border-l-[3px] border-amitel-red pl-4 text-amitel-ink">{illWhat.lead}</p>
+        <p className="t-h4 mt-6 text-amitel-ink max-lg:text-center lg:border-l-[3px] lg:border-amitel-red lg:pl-4">{illWhat.lead}</p>
         {illWhat.paragraphs.map((paragraph) => <p key={paragraph} className="t-body mt-5 text-slate-600">{paragraph}</p>)}
       </div>
 
@@ -112,7 +112,7 @@ export function IllWhy() {
   return <section aria-labelledby="ill-why" className="section-gap bg-amitel-ink text-white">
     <Container className="grid gap-5 lg:grid-cols-12 lg:gap-6">
       <Reveal className="lg:col-span-5">
-        <div className="relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl p-6 sm:p-9 lg:min-h-0">
+        <div className="relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl p-6 max-lg:items-center max-lg:text-center sm:p-9 lg:min-h-0">
           <Image src={illWhy.image} alt={illWhy.alt} fill sizes="(max-width: 1023px) 90vw, 40vw" className="-z-20 object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-amitel-ink via-amitel-ink/70 to-amitel-ink/10" />
           <span aria-hidden="true" className="mb-5 block h-1 w-16 rounded-full bg-amitel-red" />

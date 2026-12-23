@@ -41,7 +41,7 @@ export function LegalBody({ page, sections, cta }: { page: LegalPage; sections: 
   return <section className="bg-white pb-16 lg:pb-24">
     <Container>
       <nav aria-label={page.tocTitle} className="relative z-10 -mt-20 rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_30px_70px_-35px_rgba(7,13,24,.45)] sm:p-6 lg:-mt-24">
-        <h2 className="t-label px-2 text-amitel-red">{page.tocTitle}</h2>
+        <h2 className="t-label px-2 text-amitel-red max-lg:text-center">{page.tocTitle}</h2>
         <ol className="mt-3 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map(({ id, title }, index) => <li key={id} className="min-w-0">
             <a href={`#${id}`} className="group flex h-full items-center gap-3 rounded-xl bg-amitel-bg px-3.5 py-3 text-sm font-medium leading-snug text-slate-700 transition-colors hover:bg-amitel-ink hover:text-white">
@@ -55,9 +55,9 @@ export function LegalBody({ page, sections, cta }: { page: LegalPage; sections: 
 
       <div className="mt-6 lg:mt-10">
         {sections.map(({ id, title, paragraphs, points }, index) => <article key={id} id={id} className="group grid scroll-mt-28 gap-4 border-b border-slate-200 py-9 lg:grid-cols-12 lg:gap-10 lg:py-12">
-          <div className="lg:col-span-5">
+          <div className="max-lg:text-center lg:col-span-5">
             <p aria-hidden="true" className="font-display text-6xl font-bold leading-none tracking-[-.04em] text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_#cbd5e1] group-hover:text-amitel-red group-hover:[-webkit-text-stroke:1.5px_#e51924] lg:text-7xl">{num(index)}</p>
-            <h2 className="t-h3 mt-4 max-w-[14em]">{title}</h2>
+            <h2 className="t-h3 mt-4 max-w-[14em] max-lg:mx-auto">{title}</h2>
           </div>
           <div className="lg:col-span-7 lg:pt-2">
             {paragraphs?.map((paragraph) => <p key={paragraph} className="t-body mb-4 text-slate-600 last:mb-0">{paragraph}</p>)}

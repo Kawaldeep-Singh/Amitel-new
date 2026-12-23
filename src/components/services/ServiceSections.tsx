@@ -20,7 +20,7 @@ export function SvcWhat({ data, flip = false }: { data: What; flip?: boolean }) 
     <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
       <div className={cn("lg:col-span-6", flip && "lg:order-2")}>
         <SectionHeader title={data.title} accent={data.accent} />
-        {data.lead && <p className="t-h4 mt-6 border-l-[3px] border-amitel-red pl-4 text-amitel-ink">{data.lead}</p>}
+        {data.lead && <p className="t-h4 mt-6 text-amitel-ink max-lg:text-center lg:border-l-[3px] lg:border-amitel-red lg:pl-4">{data.lead}</p>}
         {data.paragraphs.map((paragraph) => <p key={paragraph} className="t-body mt-5 text-slate-600">{paragraph}</p>)}
       </div>
       <Reveal className="lg:col-span-6">
@@ -73,8 +73,8 @@ export function SvcSteps({ data }: { data: List }) {
   return <section aria-label={data.title} className="section-gap bg-amitel-ink text-white">
     <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-4">
-        <div className="lg:sticky lg:top-28">
-          <span aria-hidden="true" className="mb-6 block h-1 w-16 rounded-full bg-amitel-red" />
+        <div className="max-lg:text-center lg:sticky lg:top-28">
+          <span aria-hidden="true" className="mb-6 block h-1 w-16 rounded-full bg-amitel-red max-lg:mx-auto" />
           <h2 className="t-h2"><AccentTitle title={data.title} accent={data.accent} light /></h2>
         </div>
       </div>

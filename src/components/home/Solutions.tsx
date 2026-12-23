@@ -17,7 +17,7 @@ const total = String(solutions.length).padStart(2, "0");
 const homeHeading = { title: solutionCopy.sectionTitle, accent: "Offer", text: solutionCopy.sectionDescription };
 
 /** Core services. The About page passes its own heading. */
-export function Solutions({ heading = homeHeading }: { heading?: { label?: string; title: string; accent?: string; text?: string } }) {
+export function Solutions({ heading = homeHeading, oneLine = false }: { heading?: { label?: string; title: string; accent?: string; text?: string }; oneLine?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -85,6 +85,7 @@ export function Solutions({ heading = homeHeading }: { heading?: { label?: strin
         title={heading.title}
         accent={heading.accent}
         description={heading.text}
+        oneLine={oneLine}
         action={<span className="font-mono text-sm font-semibold text-slate-400"><span ref={counter} className="text-amitel-ink">01</span> / {total}</span>}
       />
       <div className="solution-window -mx-4 mt-8 overflow-x-auto pb-2 sm:-mx-6 sm:mt-10 lg:mx-0 lg:overflow-visible lg:pb-0">

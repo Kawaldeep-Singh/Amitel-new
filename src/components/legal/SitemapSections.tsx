@@ -17,7 +17,7 @@ export function SitemapBody() {
   return <section className="bg-amitel-bg section-gap">
     <Container>
       {sitemapGroups.map(({ title, links }, index) => <Reveal key={title} className="grid gap-6 border-t border-slate-200 py-9 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-12 lg:gap-10 lg:py-12">
-        <div className="lg:col-span-4">
+        <div className="max-lg:text-center lg:col-span-4">
           <p aria-hidden="true" className="font-display text-sm font-bold tabular-nums text-amitel-red">{num(index)}</p>
           <h2 className="t-h3 mt-2">{title}</h2>
           <p className="t-small mt-2 text-slate-500">{links.length} {links.length === 1 ? sitemapPage.pagesLabel.one : sitemapPage.pagesLabel.many}</p>

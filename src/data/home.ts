@@ -157,10 +157,10 @@ export const compareCopy = {
 };
 
 export const whyCopy = {
-  supportImage: "/images/why/support.jpg",
-  supportAlt: "Colleagues working together around a table",
-  engineersImage: "/images/why/engineers.jpg",
-  engineersAlt: "Technician working carefully with electronic equipment",
+  supportImage: "/images/services/about-story-planning.jpg",
+  supportAlt: "Amitel consultants planning an office network with a client team around a table",
+  engineersImage: "/images/services/about-story-engineer-hands.jpg",
+  engineersAlt: "Amitel engineer plugging a fibre cable into a router, with an optical power meter beside it",
   cta: "Talk to our team",
 };
 
@@ -202,6 +202,7 @@ export const feasibilityCopy = {
   error: "We couldn’t send your request. Please try again or call us directly.",
   companyName,
   phonePlaceholder: "10-digit mobile number",
+  steps: { next: "Next", back: "Back", of: "of", label: "Step", titles: ["Your details", "What you need"] },
   labels: { name: "Your name", phone: "Phone number", email: "Work email", company: "Company name", city: "City", pincode: "Pincode", product: "What do you need?", message: "Anything else?" },
   products: ["Internet Leased Line", "Managed Internet Leased Line", "Managed Office Wi-Fi", "Office Network Solution", "Security Solution"],
 };

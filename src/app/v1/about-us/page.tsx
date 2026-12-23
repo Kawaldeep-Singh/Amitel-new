@@ -7,7 +7,7 @@ import { Commitment } from "@/components/home/ClientSections";
 import { Solutions } from "@/components/home/Solutions";
 import { WhyBento } from "@/components/home/WhyBento";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
-import { V2Clients } from "@/components/v2/V2Client";
+// import { V2Clients } from "@/components/v2/V2Client"; // "Our Clients That Trust Us!" section hidden for now
 import { aboutExpertise, aboutHero } from "@/data/about";
 import { routes } from "@/lib/routes";
 
@@ -26,11 +26,11 @@ export default function AboutV1Page() {
     <main id="main">
       <AboutHero />
       <AboutStory />
-      <Solutions heading={aboutExpertise} />
+      <Solutions heading={aboutExpertise} oneLine />
       <AboutPurpose />
       <Commitment />
       {/* The V2 clients section: same layout, set in this page's title font. */}
-      <div className="t-scope [--font-v2-sans:var(--font-display)]"><V2Clients index="05" /></div>
+      {/* <div className="t-scope [--font-v2-sans:var(--font-display)]"><V2Clients index="05" /></div> */}
       <WhyBento />
       {/* Same background as the section above, so that section's bottom gap is enough. */}
       <FeasibilityForm className="pt-0" />

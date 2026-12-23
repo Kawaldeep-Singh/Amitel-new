@@ -23,5 +23,7 @@ export const v1Routes = routes;
 export const isV1Path = (pathname: string) => pathname === "/v1" || pathname.startsWith("/v1/");
 
 /* Pages still served by the "Coming soon" template. The ones below have their own files. */
+/* Office Network and Security pages are built but held back for now: they sit in src/app/_office-network-solution and src/app/_security-solution.
+   To publish them, drop the "_" from both folder names and add routes.network, routes.security back to this list. */
 const builtRoutes: string[] = [routes.home, routes.about, routes.contact, routes.ill, routes.managedIll, routes.wifi, routes.terms, routes.privacy, routes.sitemap, routes.blog];
 export const routeSlugs = Object.values(routes).filter((route) => !builtRoutes.includes(route)).map((route) => route.slice(1));

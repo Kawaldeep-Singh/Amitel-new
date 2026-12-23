@@ -64,6 +64,12 @@
   /* The key words of a title: same typeface as the title, in red (as in the first V1 design). */
   .t-accent { font-style: normal; color: #e51924; }
   .t-accent-light { color: #ff4a52; }
+  /* Phones: section titles and subtitles a step smaller (26px / 14px). */
+  @media (max-width: 639px) {
+    .t-h2 { font-size: 1.625rem; }
+    .t-h3 { font-size: 1.3125rem; }
+    .t-lead { font-size: .875rem; }
+  }
 }
 /* The V2 clients section on the About page: same layout, with this page's title size. */
 .t-scope .v2-section { padding-block: clamp(3rem, 4.5vw, 4rem); }
@@ -101,7 +107,7 @@
 .spotlight-card { --pointer-x: 50%; --pointer-y: 50%; background-image: radial-gradient(380px circle at var(--pointer-x) var(--pointer-y), rgb(255 255 255 / 66%), transparent 55%); }
 .hero-fiber path { stroke-dasharray: 8 12; animation: fiber-dash 18s linear infinite; }
 .hero-pattern { background-image: radial-gradient(rgb(15 23 42 / 0.08) 1px, transparent 1px), radial-gradient(60% 60% at 85% 0%, rgb(229 25 36 / .08), transparent 70%), radial-gradient(50% 50% at 0% 100%, rgb(13 31 61 / .06), transparent 70%); background-size: 22px 22px, auto, auto; mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
-.nav-underline { position: relative; padding-block: .5rem; color: #334155; font-size: .875rem; font-weight: 500; transition: color .2s; }
+.nav-underline { position: relative; padding-block: .5rem; color: #334155; font-size: 1.0625rem; font-weight: 600; transition: color .2s; }
 .nav-underline::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; content: ""; background: #e51924; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .nav-underline:hover, .nav-underline.active { color: #e51924; }
 .nav-underline:hover::after, .nav-underline.active::after { transform: scaleX(1); }
@@ -516,3 +522,18 @@
 @media (prefers-reduced-motion: reduce) {
   .about-pulse { display: none; }
 }
+
+/* Phones: V2 titles and subtitles a step smaller. */
+@media (max-width: 639px) {
+  .v2-t-h2 { font-size: 1.75rem; }
+  .t-scope .v2-t-h2 { font-size: 1.625rem; }
+  .v2-t-lead, .t-scope .v2-t-lead { font-size: .875rem; }
+}
+
+/* "Get a Quote" pop-up: the backdrop fades in; the card rises from the bottom on phones and settles in from tablets up. */
+@keyframes quote-fade { from { opacity: 0; } }
+@keyframes quote-rise { from { transform: translateY(100%); } }
+@keyframes quote-pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+.quote-backdrop { animation: quote-fade .25s ease-out; }
+.quote-panel { animation: quote-rise .45s cubic-bezier(.16, 1, .3, 1); }
+@media (min-width: 640px) { .quote-panel { animation: quote-pop .4s cubic-bezier(.16, 1, .3, 1); } }

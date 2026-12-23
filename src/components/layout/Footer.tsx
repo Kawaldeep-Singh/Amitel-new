@@ -43,9 +43,9 @@ export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
       <Container className="relative pt-16 sm:pt-20">
         {/* Contact strip */}
         <div className="grid gap-8 border-b border-white/10 pb-12 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-5">
+          <div className="max-lg:text-center lg:col-span-5">
             <p className="t-h3">{footerCopy.ctaTitle}</p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white/55">{footerCopy.ctaText}</p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-white/55 max-lg:mx-auto">{footerCopy.ctaText}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
             {contactCards.map(({ label, value, href, Icon, external }) => <li key={label}>
@@ -69,8 +69,8 @@ export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
         {/* Main grid */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 lg:col-span-4">
-            <Link href={routes.home} aria-label="Amitel home" className="inline-flex rounded-xl bg-white px-3 py-2 shadow-[0_10px_30px_-12px_rgba(229,25,36,.45)]">
-              <Image src="/images/logo/amitel-wordmark.webp" alt="Amitel" width={1200} height={348} sizes="144px" className="h-9 w-auto" />
+            <Link href={routes.home} aria-label="Amitel home" className="inline-flex">
+              <Image src="/images/logo/amitel-wordmark-light.webp" alt="Amitel" width={1200} height={348} sizes="200px" className="h-12 w-auto" />
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-6 text-white/55">{footerCopy.description}</p>
             <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/20 bg-emerald-400/[.07] py-1.5 pl-2.5 pr-3.5 text-xs font-medium text-emerald-200">

@@ -6,6 +6,10 @@ export function setActiveLenis(instance: Lenis | null) {
   activeLenis = instance;
 }
 
+export function getActiveLenis() {
+  return activeLenis;
+}
+
 export function scrollWithLenis(target: string, options: { offset?: number } = {}) {
   /* Next keeps the previous page hidden in the document, so the same id can exist twice: take the visible one. */
   const matches = Array.from(document.querySelectorAll<HTMLElement>(target));
@@ -18,4 +22,9 @@ export function scrollWithLenis(target: string, options: { offset?: number } = {
   }
 
   element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/** Opens the "Get a Quote" pop-up from anywhere (the pop-up lives once in the root layout). */
+export function openQuote(product?: string) {
+  window.dispatchEvent(new CustomEvent("amitel:quote", { detail: { product } }));
 }

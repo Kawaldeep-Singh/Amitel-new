@@ -88,8 +88,8 @@ export function IndustriesHub() {
     <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
       {/* Heading + list */}
       <div className="lg:col-span-5">
-        <h2 className="t-h2"><AccentTitle title={clientIndustries.title} accent="We Serve" light /></h2>
-        <p className="t-lead mt-3 max-w-md text-white/65">{clientIndustries.text}</p>
+        <h2 className="t-h2 max-lg:text-center"><AccentTitle title={clientIndustries.title} accent="We Serve" light /></h2>
+        <p className="t-lead mt-3 max-w-md text-white/65 max-lg:mx-auto max-lg:text-center">{clientIndustries.text}</p>
 
         <ul ref={list} className="relative mt-7 grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
           {slider && <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 overflow-hidden rounded-xl border border-amitel-red/50 bg-white/[.07] shadow-[0_10px_40px_-12px_rgb(229_25_36/.45)] transition-[transform,width,height] duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)]" style={{ transform: `translate(${slider.x}px, ${slider.y}px)`, width: slider.w, height: slider.h }}>

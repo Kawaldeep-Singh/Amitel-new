@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(useGSAP);
 
 type Page = { label?: string; title: string; accent: string; subtitle: string; text: string; image: string; alt: string; office?: string; stages?: { title: string; text: string }[] };
-/** stages: left out, the hero is the text and the photo only. icons: one per stage, in order. photoClass: which part of the photo stays in view. long: the title needs two lines; without it the title stays on one line on large screens. accentLine: the red words of the title start the second line. */
-type Props = { page: Page; icons?: LucideIcon[]; photoClass: string; long?: boolean; accentLine?: boolean };
+/** stages: left out, the hero is the text and the photo only. icons: one per stage, in order. photoClass: which part of the photo stays in view. The title is always two lines: the red words make the second. */
+type Props = { page: Page; icons?: LucideIcon[]; photoClass: string };
 
 const fiberPath = "M0 112 H976 Q1000 112 1000 88 V0";
 
@@ -25,7 +25,7 @@ const fiberPath = "M0 112 H976 Q1000 112 1000 88 V0";
  * Hero of a service page, drawn as a cutaway: the customer's office on top, the Amitel network underneath.
  * One live fiber leaves Amitel, passes each stage, then rises into the office.
  */
-export function ServiceHero({ page, icons = [], photoClass, long = false, accentLine = false }: Props) {
+export function ServiceHero({ page, icons = [], photoClass }: Props) {
   const root = useRef<HTMLElement>(null);
   const stages = page.stages ?? [];
   useGSAP(() => {
@@ -53,15 +53,15 @@ export function ServiceHero({ page, icons = [], photoClass, long = false, accent
         </ol>
       </nav>
       <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8 xl:gap-12">
-        <div className={long ? "lg:col-span-6 xl:col-span-7" : "lg:col-span-7"}>
-          <h1 data-hero-line className={cn("t-title text-balance", long ? "max-w-[11em]" : "lg:whitespace-nowrap", accentLine && "[&_em]:block")}><AccentTitle title={page.title} accent={page.accent} /></h1>
+        <div className="lg:col-span-6 xl:col-span-7">
+          <h1 data-hero-line className="t-title text-[clamp(1.875rem,8.2vw,2.3rem)] sm:text-[clamp(2.3rem,3.6vw,4.25rem)] [&_em]:block [&_em]:whitespace-nowrap"><AccentTitle title={page.title} accent={page.accent} /></h1>
           <h2 data-hero-fade className="t-h3 mt-4">{page.subtitle}</h2>
         </div>
-        <div className={long ? "lg:col-span-6 xl:col-span-5" : "lg:col-span-5"}>
+        <div className="lg:col-span-6 xl:col-span-5">
           <p data-hero-fade className="t-lead max-w-xl text-slate-600">{page.text}</p>
-          <div data-hero-fade className="mt-6 flex flex-wrap gap-3">
-            <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-amitel-red-dark">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
-            <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-slate-300 px-6 text-base font-semibold transition-colors hover:border-amitel-ink hover:bg-white"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
+          <div data-hero-fade className="mt-6 flex flex-wrap gap-3 max-sm:flex-nowrap max-sm:gap-2">
+            <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-amitel-red-dark max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
+            <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-slate-300 px-6 text-base font-semibold transition-colors hover:border-amitel-ink hover:bg-white max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ import { managedBenefits, managedPage, managedWhat, managedWhy } from "@/data/se
 export const managedBenefitIcons = [Activity, Zap, Gauge, ArrowUpDown, ShieldCheck, PhoneForwarded, HeartPulse, ChartColumn, Headset, Users];
 
 export function ManagedHero() {
-  return <ServiceHero page={managedPage} photoClass="object-[35%_50%] lg:object-[50%_31%]" long />;
+  return <ServiceHero page={managedPage} photoClass="object-[30%_40%] sm:object-[50%_40%]" />;
 }
 
 export function ManagedWhat() {

@@ -8,7 +8,7 @@ import { Solutions } from "@/components/home/Solutions";
 import { WhyBento } from "@/components/home/WhyBento";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
 import { VariantSwitch } from "@/components/layout/VariantSwitch";
-import { V2Clients } from "@/components/v2/V2Client";
+// import { V2Clients } from "@/components/v2/V2Client"; // "Our Clients That Trust Us!" section hidden for now
 import { siteCopy } from "@/data/home";
 import { routes } from "@/lib/routes";
 
@@ -31,7 +31,7 @@ export default function HomeV2Page() {
       <IndustriesHub />
       <WhyBento />
       {/* Same clients section as on the About page. */}
-      <div className="t-scope [--font-v2-sans:var(--font-display)]"><V2Clients index="05" /></div>
+      {/* <div className="t-scope [--font-v2-sans:var(--font-display)]"><V2Clients index="05" /></div> */}
       <Faq />
       <FeasibilityForm />
     </main>

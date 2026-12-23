@@ -100,7 +100,7 @@ export function ContactOffice() {
           className="block h-80 w-full border-0 bg-slate-200 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[64%]"
         />
         <div className="relative flex flex-col bg-amitel-ink p-6 text-white sm:p-10 lg:h-full lg:w-[36%]">
-          <h2 id="contact-office" className="t-h2"><AccentTitle title={contactOffice.title} accent="Office" light /></h2>
+          <h2 id="contact-office" className="t-h2 max-lg:text-center"><AccentTitle title={contactOffice.title} accent="Office" light /></h2>
           <dl className="mt-8 grid gap-7">
             <div className="flex gap-4">
               <MapPin size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-[#ff3b44]" />

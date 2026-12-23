@@ -50,9 +50,9 @@ export function AboutHero() {
         </h1>
         <h2 data-hero-fade className="t-h3 mt-4 max-w-xl">{aboutHero.h2}</h2>
         <p data-hero-fade className="t-lead mt-4 max-w-lg text-white/75">{aboutHero.text}</p>
-        <div data-hero-fade className="mt-8 flex flex-wrap gap-3">
-          <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-[#f0202b]">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
-          <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/25 px-6 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
+        <div data-hero-fade className="mt-8 flex flex-wrap gap-3 max-sm:flex-nowrap max-sm:gap-2">
+          <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-[#f0202b] max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
+          <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/25 px-6 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10 max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
         </div>
       </div>
     </Container>
@@ -79,22 +79,22 @@ export function AboutStory() {
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <Reveal className="relative pb-16 pr-10 sm:pr-20">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-square">
-            <Image src="/images/stock/team.jpg" alt="Team working together on laptops around a table" fill sizes="(max-width: 1023px) 90vw, 42vw" className="object-cover object-[50%_60%]" />
+            <Image src="/images/services/about-story-planning.jpg" alt="Amitel consultants planning an office network with a client team around a table" fill sizes="(max-width: 1023px) 90vw, 42vw" className="object-cover object-[50%_50%]" />
           </div>
           <div className="absolute bottom-0 right-0 aspect-[4/3] w-[58%] overflow-hidden rounded-2xl border-8 border-amitel-bg">
-            <Image src="/images/why/engineers.jpg" alt="Engineer repairing electronics under a work light" fill sizes="(max-width: 1023px) 55vw, 25vw" className="object-cover" />
+            <Image src="/images/services/about-story-engineer-hands.jpg" alt="Amitel engineer plugging a fibre cable into a router, with an optical power meter beside it" fill sizes="(max-width: 1023px) 55vw, 25vw" className="object-cover" />
           </div>
         </Reveal>
         <div>
-          <p className="t-label mb-3 text-amitel-red">{aboutStory.label}</p>
-          <h2 id="about-story" className="t-h2 text-amitel-ink"><AccentTitle title={aboutStory.title} accent="Business Connectivity" /></h2>
+          <p className="t-label mb-3 text-amitel-red max-lg:text-center">{aboutStory.label}</p>
+          <h2 id="about-story" className="t-h2 text-amitel-ink max-lg:text-center"><AccentTitle title={aboutStory.title} accent="Business Connectivity" /></h2>
           <div className="mt-6 grid t-body max-w-xl gap-5 text-slate-600">
             {aboutStory.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
       </div>
       <Reveal>
-        <p className="mt-14 max-w-5xl text-balance border-t border-slate-200 pt-10 t-h3 text-amitel-ink sm:mt-16 sm:pt-12">{aboutStory.closing}</p>
+        <p className="mt-14 max-w-5xl text-balance border-t border-slate-200 pt-10 t-h3 text-amitel-ink sm:mt-16 sm:pt-12 lg:max-w-none lg:whitespace-nowrap lg:text-[min(1.6vw,1.65rem)]">{aboutStory.closing}</p>
       </Reveal>
     </Container>
   </section>;
@@ -110,12 +110,12 @@ export function AboutPurpose() {
     {panels.map(({ Icon, ...panel }) => <article key={panel.title} className="group relative isolate flex min-h-[28rem] items-end overflow-hidden border-white/15 max-lg:last:border-t lg:min-h-[36rem] lg:last:border-l">
       <Image src={panel.image} alt={panel.alt} fill sizes="(max-width: 1023px) 100vw, 50vw" className="-z-20 object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-amitel-ink via-amitel-ink/80 to-amitel-ink/30" />
-      <div className="w-full px-[5vw] py-12 lg:py-14">
-        <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-2xl bg-amitel-red"><Icon size={26} /></span>
+      <div className="w-full px-[5vw] py-12 max-lg:text-center lg:py-14">
+        <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-2xl bg-amitel-red max-lg:mx-auto"><Icon size={26} /></span>
         <h2 className="t-h2 mt-5"><AccentTitle title={panel.title} accent={panel.accent} light /></h2>
-        <span aria-hidden="true" className="mt-6 block h-1 w-16 rounded-full bg-amitel-red transition-[width] duration-700 group-hover:w-40" />
-        <p className="t-h3 mt-6 max-w-[30rem]">{panel.statement}</p>
-        <p className="t-body mt-3 max-w-[30rem] text-pretty text-white/85">{panel.text}</p>
+        <span aria-hidden="true" className="mt-6 block h-1 w-16 rounded-full bg-amitel-red transition-[width] duration-700 group-hover:w-40 max-lg:mx-auto" />
+        <p className="t-h3 mt-6 max-w-[30rem] max-lg:mx-auto">{panel.statement}</p>
+        <p className="t-body mt-3 max-w-[30rem] text-pretty text-white/85 max-lg:mx-auto">{panel.text}</p>
       </div>
     </article>)}
   </section>;

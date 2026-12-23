@@ -23,6 +23,10 @@ const uptimeLabel = uptime.slice(uptimeValue.length + 1);
 const uptimeNumber = Number.parseFloat(uptimeValue);
 
 /** V1 hero: full-bleed skyline photo, client headline on the left, three glass "Why Amitel?" cards linked by a fiber line, industries ticker below. */
+/* The first line of the title without its last word ("for"), which joins the red line on phones. */
+const titleLead = clientHero.h1Lines.before.slice(0, clientHero.h1Lines.before.lastIndexOf(" "));
+const titleJoin = clientHero.h1Lines.before.slice(clientHero.h1Lines.before.lastIndexOf(" ") + 1);
+
 export function HeroSkyline() {
   const root = useRef<HTMLElement>(null);
 
@@ -99,26 +103,27 @@ export function HeroSkyline() {
     <Container className="grid flex-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-16">
       {/* Copy */}
       <div data-sky-copy className="relative z-10 lg:col-span-7">
-        <h1 aria-label={clientHero.h1} className="t-title-long">
-          <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block">{clientHero.h1Lines.before}</span></span>
+        {/* Phones: three lines that never wrap, "for" moves down to the red line; larger screens keep the brief's lines. */}
+        <h1 aria-label={clientHero.h1} className="t-title-long max-sm:whitespace-nowrap max-sm:text-[clamp(1.75rem,8.6vw,2.3rem)]">
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.06em]"><span data-hero-line className="block">{titleLead}<span className="max-sm:hidden"> {titleJoin}</span></span></span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.2em]">
-            <span data-hero-line className="t-accent t-accent-light relative inline-block">
+            <span data-hero-line className="relative inline-block"><span className="sm:hidden">{titleJoin} </span><span className="t-accent t-accent-light relative inline-block">
               {clientHero.h1Lines.accent}
               <svg viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-[0.14em] left-0 h-[0.16em] w-full overflow-visible">
                 <path data-sky-swoosh d="M2 10 C 70 2, 170 2, 298 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
               </svg>
-            </span>
+            </span></span>
           </span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.1em]"><span data-hero-line className="block text-white/90">{clientHero.h1Lines.after}</span></span>
         </h1>
 
         <h2 data-hero-fade className="t-lead mt-6 max-w-xl font-normal text-white/75">{clientHero.h2}</h2>
 
-        <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
-          <button type="button" onClick={goToContact} className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white shadow-[0_10px_40px_-8px_rgba(229,25,36,.7)] transition hover:bg-[#f0202b] focus-visible:outline-white">
+        <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3 max-sm:flex-nowrap max-sm:gap-2 sm:gap-4">
+          <button type="button" onClick={goToContact} className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white shadow-[0_10px_40px_-8px_rgba(229,25,36,.7)] transition hover:bg-[#f0202b] focus-visible:outline-white max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]">
             {clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
           </button>
-          <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/20 bg-white/[.04] px-6 text-base font-semibold text-white/90 backdrop-blur transition hover:border-white/45 hover:bg-white/10 hover:text-white">
+          <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/20 bg-white/[.04] px-6 text-base font-semibold text-white/90 backdrop-blur transition hover:border-white/45 hover:bg-white/10 hover:text-white max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]">
             <Phone size={16} aria-hidden="true" />{contact.phoneDisplay}
           </a>
         </div>

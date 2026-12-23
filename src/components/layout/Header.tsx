@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEventHandler } from "react";
-import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ImageOrPlaceholder } from "@/components/ui/ImageOrPlaceholder";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { contact, navigation, socials } from "@/data/home";
+import { commonCopy, contact, navigation, socials } from "@/data/home";
+import { openQuote } from "@/lib/smoothScroll";
 import { isV1Path, routes as defaultRoutes, v1Routes } from "@/lib/routes";
 
 type SolutionItem = NonNullable<(typeof navigation)[number]["items"]>[number];
@@ -114,7 +115,7 @@ export function Header() {
                 <div className="container-x grid grid-cols-3 gap-6 py-8">
                   <SolutionColumn title="Internet Leased Line" entries={solutions.slice(0,2)} current={pathname} onNavigate={closeNavigation} onKeyDown={(event) => { if (event.key === "Escape") setMegaOpen(false); if (event.key === "ArrowDown") { event.preventDefault(); (event.currentTarget.nextElementSibling?.querySelector("a") as HTMLElement | null)?.focus(); } }}/>
                   <SolutionColumn title="Network Solution" entries={solutions.slice(2)} current={pathname} onNavigate={closeNavigation} onKeyDown={(event) => { if (event.key === "Escape") setMegaOpen(false); }}/>
-                  <div className="rounded-2xl bg-amitel-bg p-5"><ImageOrPlaceholder src="/images/solutions/ill.jpg" alt="Business internet connection" className="h-28 rounded-xl" imageClassName="object-cover" sizes="300px"/><h3 className="mt-4 text-sm font-semibold">Not sure what you need?</h3><p className="mt-1 text-xs text-slate-500">We’ll help you find the right connection.</p><Button href={routes.contact} onClick={closeNavigation} className="mt-4 min-h-10 px-4 py-2 text-xs">Talk to an Expert</Button></div>
+                  <div className="rounded-2xl bg-amitel-bg p-5"><ImageOrPlaceholder src="/images/solutions/ill.jpg" alt="Business internet connection" className="h-28 rounded-xl" imageClassName="object-cover" sizes="300px"/><h3 className="mt-4 text-base font-semibold">Not sure what you need?</h3><p className="mt-1 text-sm text-slate-500">We’ll help you find the right connection.</p><Button href={routes.contact} onClick={closeNavigation} className="mt-4 min-h-11 px-5 py-2.5 text-sm">Talk to an Expert</Button></div>
                 </div>
               </div>
             </div>
@@ -122,7 +123,7 @@ export function Header() {
             <Link href={routes.contact} onClick={closeNavigation} aria-current={active(routes.contact) ? "page" : undefined} className={`nav-underline ${active(routes.contact) ? "active" : ""}`}>Contact</Link>
           </nav>
         <div className="flex items-center justify-end gap-4">
-        <div className="hidden xl:flex"><Button href={routes.contact} onClick={closeNavigation} className="min-h-10 px-4 py-2 text-sm">Get a Quote</Button></div>
+        <div className="hidden xl:flex"><Button type="button" onClick={() => { closeNavigation(); openQuote(); }} className="group min-h-11 gap-2 px-5 py-2.5 text-[0.9375rem]">{commonCopy.getQuote}<ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5"/></Button></div>
         <button ref={mobileMenuButton} type="button" onClick={() => { setMobileSolutionsOpen(solutionActive); setDrawerOpen(true); }} aria-label="Open menu" aria-expanded={drawerOpen} aria-controls="mobile-drawer" className="rounded-xl border border-slate-200 p-2.5 text-amitel-navy lg:hidden"><Menu/></button>
         </div>
       </div>
@@ -135,7 +136,8 @@ export function Header() {
           {mobileSolutionsOpen && <div className="grid gap-1 border-b py-2 pl-3">{solutions.map((item) => <Link key={item.href} onClick={() => setDrawerOpen(false)} href={item.href} aria-current={active(item.href) ? "page" : undefined} className={`rounded-lg px-3 py-3 text-sm ${active(item.href) ? "bg-red-50 font-semibold text-amitel-red" : "text-slate-600 hover:bg-slate-50"}`}>{item.label}</Link>)}</div>}
           <Link {...drawerLink(routes.blog)}>Blog</Link><Link {...drawerLink(routes.contact)}>Contact</Link>
         </nav>
-        <div className="grid grid-cols-2 gap-3 pt-4"><a href={contact.phoneHref} className="rounded-xl bg-amitel-red px-4 py-3 text-center text-sm font-semibold text-white">Call Now</a><a href={contact.whatsapp} className="rounded-xl bg-emerald-600 px-4 py-3 text-center text-sm font-semibold text-white">WhatsApp</a></div>
+        <button type="button" onClick={() => { setDrawerOpen(false); openQuote(); }} className="mt-4 w-full rounded-xl bg-amitel-ink px-4 py-3.5 text-center text-sm font-semibold text-white">{commonCopy.getQuote}</button>
+        <div className="grid grid-cols-2 gap-3 pt-3"><a href={contact.phoneHref} className="rounded-xl bg-amitel-red px-4 py-3 text-center text-sm font-semibold text-white">Call Now</a><a href={contact.whatsapp} className="rounded-xl bg-emerald-600 px-4 py-3 text-center text-sm font-semibold text-white">WhatsApp</a></div>
       </aside>
     </div>}
     </header>
@@ -143,5 +145,5 @@ export function Header() {
 }
 
 function SolutionColumn({ title, entries, current, onNavigate, onKeyDown }: { title: string; entries: typeof solutions; current: string; onNavigate: () => void; onKeyDown: KeyboardEventHandler<HTMLDivElement> }) {
-  return <div onKeyDown={onKeyDown}><h3 className="mb-3 text-sm font-semibold text-amitel-navy">{title}</h3><div className="grid gap-1">{entries.map((item) => <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={current === item.href ? "page" : undefined} className={`group flex items-center gap-3 rounded-xl p-2 ${current === item.href ? "bg-red-50" : "hover:bg-slate-50"}`}><span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${current === item.href ? "bg-amitel-red text-white" : "bg-red-50 text-amitel-red"}`}>↗</span><span className="min-w-0"><span className={`block text-sm font-semibold ${current === item.href ? "text-amitel-red" : ""}`}>{item.label}</span><span className="block truncate text-xs text-slate-500">{item.description}</span></span></Link>)}</div></div>;
+  return <div onKeyDown={onKeyDown}><h3 className="mb-3 text-base font-semibold text-amitel-navy">{title}</h3><div className="grid gap-1">{entries.map((item) => <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={current === item.href ? "page" : undefined} className={`group flex items-center gap-3 rounded-xl p-2 ${current === item.href ? "bg-red-50" : "hover:bg-slate-50"}`}><span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${current === item.href ? "bg-amitel-red text-white" : "bg-red-50 text-amitel-red"}`}>↗</span><span className="min-w-0"><span className={`block text-base font-semibold ${current === item.href ? "text-amitel-red" : ""}`}>{item.label}</span><span className="block truncate text-sm text-slate-500">{item.description}</span></span></Link>)}</div></div>;
 }

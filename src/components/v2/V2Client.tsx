@@ -37,14 +37,14 @@ export function V2Commitment({ index = "01", light = false }: { index?: string; 
 
   return <section ref={root} id="commitment" className={`v2-section ${light ? "bg-v2-paper text-v2-ink" : "bg-v2-ink text-white"}`}>
     <div className="container-x">
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div className="grid gap-6 max-lg:text-center lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <SectionLabel index={index} light={!light} />
+          <SectionLabel index={index} light={!light} className="max-lg:justify-center" />
           <SplitReveal className="v2-display mt-6 v2-t-h2">
             {head}{tail && <> <em className="v2-serif font-normal italic tracking-[-.02em] text-amitel-red">{tail}</em></>}
           </SplitReveal>
         </div>
-        <p className={`max-w-sm v2-t-lead lg:col-span-4 ${light ? "text-v2-ink/65" : "text-white/60"}`}>{clientCommitment.text}</p>
+        <p className={`max-w-sm v2-t-lead max-lg:mx-auto lg:col-span-4 ${light ? "text-v2-ink/65" : "text-white/60"}`}>{clientCommitment.text}</p>
       </div>
 
       <dl data-stats className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:gap-x-8">
@@ -76,12 +76,12 @@ export function V2IndustryGrid({ index = "06" }: { index?: string }) {
 
   return <section ref={root} id="industries" className="bg-v2-paper v2-section text-v2-ink">
     <div className="container-x">
-      <div className="grid gap-6 border-b border-v2-line pb-10 lg:grid-cols-12 lg:items-end">
+      <div className="grid gap-6 border-b border-v2-line pb-10 max-lg:text-center lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <SectionLabel index={index} />
+          <SectionLabel index={index} className="max-lg:justify-center" />
           <SplitReveal className="v2-display mt-6 v2-t-h2">{clientIndustries.title}</SplitReveal>
         </div>
-        <p className="max-w-md v2-t-lead text-v2-ink/60 lg:col-span-4 lg:col-start-9">{clientIndustries.text}</p>
+        <p className="max-w-md v2-t-lead text-v2-ink/60 max-lg:mx-auto lg:col-span-4 lg:col-start-9">{clientIndustries.text}</p>
       </div>
 
       <ul data-industries className="grid grid-cols-1 gap-px border-b border-v2-line bg-v2-line sm:grid-cols-2 lg:grid-cols-4">

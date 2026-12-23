@@ -72,9 +72,9 @@ function HeroV2({ page, image, imageClass }: { page: HeroPage; image: string; im
         </div>
         <div data-hero-fade className="hero-sky-card rounded-3xl p-6 sm:p-8 lg:col-span-5">
           <p className="t-lead text-white/85">{page.text}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-[#f0202b]">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
-            <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/30 px-6 text-base font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
+          <div className="mt-6 flex flex-wrap gap-3 max-sm:flex-nowrap max-sm:gap-2">
+            <a href="#feasibility" className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-amitel-red px-7 text-base font-semibold text-white transition-colors hover:bg-[#f0202b] max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]">{clientConnect.title}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
+            <a href={contact.phoneHref} className="inline-flex h-14 items-center gap-2.5 rounded-full border border-white/30 px-6 text-base font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10 max-sm:h-12 max-sm:flex-1 max-sm:justify-center max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-[clamp(0.8125rem,3.7vw,0.9375rem)]"><Phone size={16} aria-hidden="true" />{contact.phoneDisplay}</a>
           </div>
         </div>
       </div>

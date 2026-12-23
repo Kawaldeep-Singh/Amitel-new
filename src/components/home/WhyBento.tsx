@@ -38,7 +38,7 @@ export function WhyBento() {
 
   return <section id="why-us" ref={root} className="bg-amitel-bg section-gap">
     <Container>
-      <SectionHeader eyebrow={clientWhy.title} title={clientWhy.text} accent="Different?" />
+      <SectionHeader eyebrow={clientWhy.title} title={clientWhy.text} accent="Different?" oneLine />
       <div className="mt-10 grid auto-rows-[minmax(190px,auto)] items-stretch gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-12">
         <Reveal className="lg:col-span-6 lg:row-span-2">
           <article onPointerMove={spotlight} className="spotlight-card group relative flex h-full min-h-[420px] overflow-hidden rounded-2xl bg-amitel-ink p-6 sm:p-8">
@@ -67,7 +67,7 @@ export function WhyBento() {
         </Reveal>
         <Reveal delay={.08} className="lg:col-span-3">
           <article onPointerMove={spotlight} className="group relative flex h-full min-h-56 flex-col justify-between overflow-hidden rounded-2xl bg-amitel-navy p-6">
-            <ImageOrPlaceholder src={whyCopy.engineersImage} alt={whyCopy.engineersAlt} className="absolute inset-0" imageClassName="opacity-55 transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 30vw" />
+            <ImageOrPlaceholder src={whyCopy.engineersImage} alt={whyCopy.engineersAlt} className="absolute inset-0" imageClassName="object-[85%_50%] opacity-55 transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 30vw" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-amitel-ink/95 to-transparent" />
             <ServerCog className="relative size-7 text-red-300" aria-hidden="true"/>
             <h3 className="relative t-h4 text-white">{backup}</h3>
