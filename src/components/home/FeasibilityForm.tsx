@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { contact, feasibilityCopy, getRecommendedPlanForEmployees, plansCopy, RESPONSE_TIME } from "@/data/home";
+import { contact, feasibilityCopy, footerCopy, getRecommendedPlanForEmployees, plansCopy, RESPONSE_TIME } from "@/data/home";
 import { submitLead } from "@/lib/submitLead";
 import { cn } from "@/lib/utils";
 
@@ -33,11 +34,11 @@ const textFields = [
   ["name", feasibilityCopy.labels.name, "text"], ["phone", feasibilityCopy.labels.phone, "tel"], ["email", feasibilityCopy.labels.email, "email"], ["company", feasibilityCopy.labels.company, "text"], ["city", feasibilityCopy.labels.city, "text"], ["pincode", feasibilityCopy.labels.pincode, "text"],
 ] as const;
 
-export function LeadForm({ variant2 = false, className, product: defaultProduct = feasibilityCopy.products[0], idPrefix = "", steps = false }: { variant2?: boolean; className?: string; product?: string; idPrefix?: string; steps?: boolean }) {
+export function LeadForm({ variant2 = false, className, product: defaultProduct = feasibilityCopy.products[0], idPrefix = "", steps = false, bandwidth }: { variant2?: boolean; className?: string; product?: string; idPrefix?: string; steps?: boolean; bandwidth?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [step, setStep] = useState<1 | 2>(1);
   const stepMoved = useRef(false);
-  const { register, handleSubmit, setValue, setFocus, trigger, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(formSchema), defaultValues: { pincode: "", website: "", product: defaultProduct } });
+  const { register, handleSubmit, setValue, setFocus, trigger, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(formSchema), defaultValues: { pincode: "", website: "", product: defaultProduct, message: bandwidth ? `${plansCopy.planMessagePrefix} ${bandwidth} ${plansCopy.planMessageSuffix}` : "" } });
 
   useEffect(() => {
     const prefill = (event: Event) => {
@@ -75,7 +76,7 @@ export function LeadForm({ variant2 = false, className, product: defaultProduct 
     try { await submitLead(values); setStatus("success"); }
     catch { setStatus("error"); }
   });
-  const fieldClass = "mt-1.5 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-base sm:text-[0.9375rem] text-amitel-ink outline-none transition placeholder:text-slate-400 focus:border-amitel-red focus:ring-2 focus:ring-amitel-red/15";
+  const fieldClass = "mt-1.5 min-h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-base sm:text-[0.9375rem] text-amitel-ink outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-amitel-red focus:bg-white focus:ring-4 focus:ring-amitel-red/10";
 
   return <form onSubmit={steps && step === 1 ? (event) => { event.preventDefault(); void nextStep(); } : submit} className={cn("relative grid gap-x-4 gap-y-3.5 sm:grid-cols-2", className)} noValidate>
     <div className="absolute -left-[10000px] top-auto size-px overflow-hidden"><label htmlFor={`${idPrefix}website`}>Website</label><input id={`${idPrefix}website`} tabIndex={-1} autoComplete="off" {...register("website")}/></div>
@@ -107,7 +108,49 @@ export function LeadForm({ variant2 = false, className, product: defaultProduct 
   </form>;
 }
 
+/** Phone, WhatsApp, email and office as rows on the dark panel of the enquiry section. */
+const connectRows = [
+  { icon: Phone, label: footerCopy.cards.call, value: contact.phoneDisplay, href: contact.phoneHref, tone: "bg-amitel-red" },
+  { icon: MessageCircle, label: footerCopy.cards.whatsapp, value: footerCopy.cards.whatsappValue, href: contact.whatsapp, tone: "bg-emerald-600", external: true },
+  { icon: Mail, label: footerCopy.cards.email, value: contact.email, href: `mailto:${contact.email}`, tone: "bg-white/10" },
+  { icon: MapPin, label: feasibilityCopy.companyName, value: contact.address, tone: "bg-white/10" },
+];
+
 export function FeasibilityForm({ variant2 = false, className, product }: { variant2?: boolean; className?: string; product?: string } = {}) {
+  if (!variant2) return <section id="feasibility" className={cn("section-gap bg-amitel-bg", className)}>
+    <Container>
+      <div className="grid overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_40px_90px_-60px_rgba(5,11,20,.55)] lg:grid-cols-12">
+        <aside className="relative isolate overflow-hidden bg-amitel-ink px-6 py-9 text-white sm:px-10 sm:py-11 lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-12">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(75%_55%_at_0%_0%,rgb(229_25_36/.32),transparent_70%)]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
+          <div aria-hidden="true" className="absolute -bottom-24 -right-24 -z-10 size-72 rounded-full border border-white/10" />
+          <div aria-hidden="true" className="absolute -bottom-12 -right-12 -z-10 size-44 rounded-full border border-white/10" />
+          <div className="max-lg:text-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-3 py-1.5 text-xs font-semibold text-slate-200">
+              <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" /><span className="relative inline-flex size-2 rounded-full bg-emerald-400" /></span>
+              {footerCopy.availability}
+            </p>
+            <h2 className="t-h2 mt-5 text-white"><AccentTitle title={feasibilityCopy.title} accent="Connect" light /></h2>
+            <p className="t-lead mt-4 text-slate-300 max-lg:mx-auto lg:max-w-md">{feasibilityCopy.description}</p>
+          </div>
+          <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:mt-10 lg:grid-cols-1">
+            {connectRows.map(({ icon: Icon, label, value, href, tone, external }) => {
+              const body = <>
+                <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-10", tone)}><Icon size={17} aria-hidden="true" /></span>
+                <span className="min-w-0"><span className="block text-xs font-medium text-slate-400">{label}</span><span className="mt-0.5 block text-sm font-semibold leading-snug text-white">{value}</span></span>
+              </>;
+              const row = "flex h-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[.04] px-3 py-3 sm:gap-3.5 sm:px-4 sm:py-3.5";
+              return <li key={label}>{href
+                ? <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cn(row, "transition hover:border-white/20 hover:bg-white/[.09]")}>{body}</a>
+                : <div className={row}>{body}</div>}</li>;
+            })}
+          </ul>
+        </aside>
+        <LeadForm product={product} className="px-6 py-8 sm:px-10 sm:py-11 lg:col-span-7 lg:p-12" />
+      </div>
+    </Container>
+  </section>;
+
   return <section id="feasibility" className={cn("section-gap", variant2 ? "bg-white" : "bg-amitel-bg", className)}>
     <Container>
       <div className="grid grid-cols-12 items-start gap-6 lg:gap-8">

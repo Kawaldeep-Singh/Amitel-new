@@ -4,7 +4,8 @@ import { v2Serif } from "@/components/v2/fonts";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { QuoteModal } from "@/components/layout/QuoteModal";
-import { companyName, contact, siteCopy, socials } from "@/data/home";
+import { companyName, contact, socials } from "@/data/home";
+import { ogImage, seo } from "@/data/seo";
 
 const display = Sora({ variable: "--font-display", subsets: ["latin"], display: "swap" });
 const body = Plus_Jakarta_Sans({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
@@ -14,18 +15,19 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.amitel.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: siteCopy.title,
-  description: siteCopy.description,
+  title: seo.home.title,
+  description: seo.home.description,
+  keywords: [...seo.home.keywords],
   openGraph: {
-    title: siteCopy.title,
-    description: siteCopy.description,
+    title: seo.home.title,
+    description: seo.home.description,
     url: siteUrl,
     siteName: "Amitel",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/logo/amitel-wordmark.webp", width: 1200, height: 348, alt: "Amitel" }],
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: siteCopy.title, description: siteCopy.description },
+  twitter: { card: "summary_large_image", title: seo.home.title, description: seo.home.description },
 };
 
 const structuredData = {

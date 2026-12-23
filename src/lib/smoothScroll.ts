@@ -25,6 +25,6 @@ export function scrollWithLenis(target: string, options: { offset?: number } = {
 }
 
 /** Opens the "Get a Quote" pop-up from anywhere (the pop-up lives once in the root layout). */
-export function openQuote(product?: string) {
-  window.dispatchEvent(new CustomEvent("amitel:quote", { detail: { product } }));
+export function openQuote(product?: string, bandwidth?: string) {
+  window.dispatchEvent(new CustomEvent("amitel:quote", { detail: { product, bandwidth } }));
 }

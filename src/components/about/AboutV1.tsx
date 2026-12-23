@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Eye, Phone, Target } from "lucide-react";
+import { ArrowRight, Cable, ChevronRight, Eye, Handshake, Phone, Quote, Target } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { Container } from "@/components/ui/Container";
 import { AccentTitle } from "@/components/ui/AccentTitle";
@@ -72,29 +72,49 @@ export function AboutHero() {
   </section>;
 }
 
-/** Photo pair beside the story; its last paragraph closes the section as a large statement. */
+/** Story icons for the second and third paragraphs, in order. */
+const storyIcons = [Cable, Handshake];
+
+/**
+ * The story, word for word, centred and without photos: the first paragraph as the lead statement,
+ * the other two as numbered cards side by side, and the closing line on the dark card.
+ */
 export function AboutStory() {
-  return <section aria-labelledby="about-story" className="bg-amitel-bg section-gap">
-    <Container>
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <Reveal className="relative pb-16 pr-10 sm:pr-20">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-square">
-            <Image src="/images/services/about-story-planning.jpg" alt="Amitel consultants planning an office network with a client team around a table" fill sizes="(max-width: 1023px) 90vw, 42vw" className="object-cover object-[50%_50%]" />
-          </div>
-          <div className="absolute bottom-0 right-0 aspect-[4/3] w-[58%] overflow-hidden rounded-2xl border-8 border-amitel-bg">
-            <Image src="/images/services/about-story-engineer-hands.jpg" alt="Amitel engineer plugging a fibre cable into a router, with an optical power meter beside it" fill sizes="(max-width: 1023px) 55vw, 25vw" className="object-cover" />
-          </div>
-        </Reveal>
-        <div>
-          <p className="t-label mb-3 text-amitel-red max-lg:text-center">{aboutStory.label}</p>
-          <h2 id="about-story" className="t-h2 text-amitel-ink max-lg:text-center"><AccentTitle title={aboutStory.title} accent="Business Connectivity" /></h2>
-          <div className="mt-6 grid t-body max-w-xl gap-5 text-slate-600">
-            {aboutStory.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-        </div>
+  const [lead, ...rest] = aboutStory.paragraphs;
+  /* On wide screens the title breaks after its comma. */
+  const [head, tail] = aboutStory.title.split(", ");
+  return <section aria-labelledby="about-story" className="section-gap relative overflow-hidden bg-amitel-bg">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(#dbe2ea_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_30%,#000_15%,transparent_75%)]" />
+    <Container className="relative">
+      <div className="mx-auto max-w-4xl text-center">
+        <p className="t-label inline-flex items-center gap-3 text-amitel-red"><span aria-hidden="true" className="h-px w-8 bg-amitel-red/50" />{aboutStory.label}<span aria-hidden="true" className="h-px w-8 bg-amitel-red/50" /></p>
+        <h2 id="about-story" className="t-h2 mt-4 text-balance text-amitel-ink">{tail ? <>{head}, <span className="lg:block"><AccentTitle title={tail} accent="Business Connectivity" /></span></> : <AccentTitle title={aboutStory.title} accent="Business Connectivity" />}</h2>
+        <Reveal><p className="t-h4 mx-auto mt-6 max-w-3xl text-balance font-medium text-slate-700">{lead}</p></Reveal>
       </div>
-      <Reveal>
-        <p className="mt-14 max-w-5xl text-balance border-t border-slate-200 pt-10 t-h3 text-amitel-ink sm:mt-16 sm:pt-12 lg:max-w-none lg:whitespace-nowrap lg:text-[min(1.6vw,1.65rem)]">{aboutStory.closing}</p>
+
+      <div className="mx-auto mt-10 grid max-w-6xl gap-4 sm:gap-5 lg:mt-12 lg:grid-cols-2">
+        {rest.map((paragraph, index) => {
+          const Icon = storyIcons[index] ?? Cable;
+          return <Reveal key={paragraph} delay={index * 0.08}>
+            <div className="group relative h-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_24px_60px_-45px_rgba(5,11,20,.45)] transition duration-300 hover:-translate-y-0.5 hover:border-red-200 sm:p-8">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-amitel-red transition-transform duration-300 group-hover:scale-x-100" />
+              <div className="flex items-center justify-between">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-red-50 text-amitel-red transition-colors duration-300 group-hover:bg-amitel-red group-hover:text-white"><Icon size={22} aria-hidden="true" /></span>
+                <span aria-hidden="true" className="font-display text-4xl font-semibold leading-none text-transparent [-webkit-text-stroke:1.25px_#cbd5e1] transition-colors duration-300 group-hover:[-webkit-text-stroke-color:#e51924]">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="t-body mt-6 text-slate-600">{paragraph}</p>
+            </div>
+          </Reveal>;
+        })}
+      </div>
+
+      <Reveal className="mx-auto mt-5 max-w-6xl sm:mt-6">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-amitel-ink px-6 py-10 text-center sm:px-12 sm:py-12">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_50%_0%,rgb(229_25_36/.3),transparent_70%)]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.06] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
+          <Quote aria-hidden="true" size={34} className="mx-auto text-amitel-red" />
+          <p className="t-h3 mx-auto mt-4 max-w-4xl text-balance text-white">{aboutStory.closing}</p>
+        </div>
       </Reveal>
     </Container>
   </section>;

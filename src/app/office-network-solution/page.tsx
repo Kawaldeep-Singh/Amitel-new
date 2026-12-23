@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, seo } from "@/data/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
@@ -8,11 +9,7 @@ import { NetworkGet, NetworkHero, NetworkWhat, NetworkWhy } from "@/components/s
 import { networkPage } from "@/data/services";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Office Network Solutions in Delhi NCR | Amitel",
-  description: networkPage.text,
-  alternates: { canonical: routes.network },
-};
+export const metadata: Metadata = pageMetadata(seo.network, routes.network);
 
 /** In the order of the client brief: final CTA, counter, then the industries we serve. */
 export default function OfficeNetworkSolutionPage() {

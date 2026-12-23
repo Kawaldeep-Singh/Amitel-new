@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, seo } from "@/data/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
@@ -8,11 +9,7 @@ import { SecurityGet, SecurityHero, SecurityLayers, SecurityWhat, SecurityWhy } 
 import { securityPage } from "@/data/services";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Business Security Solutions in Delhi NCR | Amitel",
-  description: securityPage.text,
-  alternates: { canonical: routes.security },
-};
+export const metadata: Metadata = pageMetadata(seo.security, routes.security);
 
 /** In the order of the client brief: countdown, final CTA, then the industries we serve. */
 export default function SecuritySolutionPage() {

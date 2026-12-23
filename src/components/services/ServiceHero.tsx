@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(useGSAP);
 
 type Page = { label?: string; title: string; accent: string; subtitle: string; text: string; image: string; alt: string; office?: string; stages?: { title: string; text: string }[] };
-/** stages: left out, the hero is the text and the photo only. icons: one per stage, in order. photoClass: which part of the photo stays in view. The title is always two lines: the red words make the second. */
+/** stages: left out, the hero is the text and the photo only. icons: one per stage, in order. photoClass: which part of the photo stays in view. The title is one line from tablets up and two on phones, where the red words make the second. */
 type Props = { page: Page; icons?: LucideIcon[]; photoClass: string };
 
 const fiberPath = "M0 112 H976 Q1000 112 1000 88 V0";
@@ -54,7 +54,7 @@ export function ServiceHero({ page, icons = [], photoClass }: Props) {
       </nav>
       <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8 xl:gap-12">
         <div className="lg:col-span-6 xl:col-span-7">
-          <h1 data-hero-line className="t-title text-[clamp(1.875rem,8.2vw,2.3rem)] sm:text-[clamp(2.3rem,3.6vw,4.25rem)] [&_em]:block [&_em]:whitespace-nowrap"><AccentTitle title={page.title} accent={page.accent} /></h1>
+          <h1 data-hero-line className="t-title text-[clamp(1.875rem,8.2vw,2.3rem)] [&_em]:block [&_em]:whitespace-nowrap sm:whitespace-nowrap sm:text-[clamp(1.75rem,5.4vw,2.5rem)] sm:[&_em]:inline lg:text-[clamp(1.6rem,2.65vw,2.4rem)] xl:text-[clamp(2.2rem,3.1vw,3.15rem)]"><AccentTitle title={page.title} accent={page.accent} /></h1>
           <h2 data-hero-fade className="t-h3 mt-4">{page.subtitle}</h2>
         </div>
         <div className="lg:col-span-6 xl:col-span-5">

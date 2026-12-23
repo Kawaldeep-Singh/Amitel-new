@@ -34,6 +34,7 @@ export function QuoteModal() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   const [product, setProduct] = useState<string | undefined>();
+  const [bandwidth, setBandwidth] = useState<string | undefined>();
   const [round, setRound] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -42,9 +43,10 @@ export function QuoteModal() {
 
   useEffect(() => {
     const onOpen = (event: Event) => {
-      const detail = (event as CustomEvent<{ product?: string }>).detail;
+      const detail = (event as CustomEvent<{ product?: string; bandwidth?: string }>).detail;
       opener.current = document.activeElement as HTMLElement | null;
       setProduct(detail?.product ?? productByPath[window.location.pathname.replace(/^\/v2/, "")]);
+      setBandwidth(detail?.bandwidth);
       setRound((value) => value + 1);
       setOpenOn(window.location.pathname);
     };
@@ -121,7 +123,7 @@ export function QuoteModal() {
         <p className="t-label text-amitel-red">{clientConnect.title}</p>
         <h2 id="quote-title" className="t-h3 mt-1 text-amitel-ink">{commonCopy.getQuote}</h2>
         <p id="quote-text" className="t-small mt-2 max-w-md text-slate-600">{clientConnect.text}</p>
-        <LeadForm key={round} idPrefix="quote-" product={product} steps className="mt-5" />
+        <LeadForm key={round} idPrefix="quote-" product={product} bandwidth={bandwidth} steps className="mt-5" />
       </div>
     </div>
   </div>, document.body);

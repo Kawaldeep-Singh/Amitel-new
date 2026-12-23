@@ -83,8 +83,8 @@ export const managedPage = {
   accent: "Leased Line",
   subtitle: "Focus on your business with peace of mind.",
   text: "We manage, monitor and maintain your connectivity, so your team can focus on business while we take care of the network.",
-  image: "/images/services/managed-hero-peace-of-mind.jpg",
-  alt: "Business owner working calmly at a laptop while an Amitel engineer monitors the network in the glass room behind",
+  image: "/images/services/managed-hero-office-cabinet.jpg",
+  alt: "Wall-mounted network cabinet in an office, its managed switch labelled Managed Internet Leased Line, with the team working behind",
 };
 
 export const managedWhat = {
@@ -99,9 +99,8 @@ export const managedWhat = {
 };
 
 export const managedBenefits = {
-  title: "We Run the Network. You Run the Business.",
-  accent: "You Run the Business.",
-  subtitle: "Your Leased Line. Our Expertise.",
+  title: "Your Leased Line. Our Expertise.",
+  accent: "Our Expertise.",
   text: "From network monitoring to technical support, we take care of every aspect of your leased line so your business stays connected, productive and worry-free.",
   label: "Key Benefits & Services",
   items: [

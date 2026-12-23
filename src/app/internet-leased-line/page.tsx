@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, seo } from "@/data/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
@@ -8,11 +9,7 @@ import { illPage } from "@/data/services";
 import { ServiceVariantSwitch } from "@/components/services/ServiceV2";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Internet Leased Line Provider in Delhi NCR | Amitel",
-  description: illPage.text,
-  alternates: { canonical: routes.ill },
-};
+export const metadata: Metadata = pageMetadata(seo.ill, routes.ill);
 
 export default function InternetLeasedLinePage() {
   return <>

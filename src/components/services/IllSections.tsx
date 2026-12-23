@@ -5,8 +5,9 @@ import { Activity, ArrowRight, ArrowUpDown, Cable, ChartColumn, Check, Eye, File
 import { AccentTitle } from "@/components/ui/AccentTitle";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ServiceHero } from "@/components/services/ServiceHero";
+import { openQuote } from "@/lib/smoothScroll";
+import { SvcWhatCentered } from "@/components/services/ServiceSections";
 import { illPage, illPlans, illReasons, illWhat, illWhy } from "@/data/services";
 
 /* Internet Leased Line page, in the order of the client brief. Copy lives in src/data/services.ts. */
@@ -16,21 +17,9 @@ export function IllHero() {
   return <ServiceHero page={illPage} photoClass="object-[52%_50%]" />;
 }
 
-/** The definition, word for word from the brief, beside a photo. */
+/** The definition, word for word from the brief, centred: the one-line answer, then the two paragraphs side by side. */
 export function IllWhat() {
-  return <section aria-label={illWhat.title} className="section-gap bg-white">
-    <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-      <div className="lg:col-span-5">
-        <SectionHeader title={illWhat.title} accent={illWhat.accent} />
-        <p className="t-h4 mt-6 text-amitel-ink max-lg:text-center lg:border-l-[3px] lg:border-amitel-red lg:pl-4">{illWhat.lead}</p>
-        {illWhat.paragraphs.map((paragraph) => <p key={paragraph} className="t-body mt-5 text-slate-600">{paragraph}</p>)}
-      </div>
-
-      <Reveal className="lg:col-span-7">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-amitel-ink lg:aspect-[16/11]"><Image src={illWhat.image} alt={illWhat.alt} fill sizes="(max-width: 1023px) 90vw, 52vw" className="object-cover" /></div>
-      </Reveal>
-    </Container>
-  </section>;
+  return <SvcWhatCentered data={illWhat} leadIcon={Cable} icons={[Gauge, Rocket]} />;
 }
 
 const reasonIcons = [Cable, ArrowUpDown, ShieldCheck, MapPin, TrendingUp, Headset];
@@ -60,12 +49,9 @@ export function IllReasons() {
   </section>;
 }
 
-/** One card per speed; its button fills the plan into the form below. The last card is for anything above 1000 Mbps. */
+/** One card per speed; its button opens the quote pop-up with the plan filled in. The last card is for anything above 1000 Mbps. */
 export function IllPlans() {
-  const enquire = (speed: string) => {
-    window.dispatchEvent(new CustomEvent("amitel:product", { detail: illPage.label }));
-    window.dispatchEvent(new CustomEvent("amitel:plan", { detail: { bandwidth: `${speed} ${illPlans.unit}` } }));
-  };
+  const enquire = (speed: string) => openQuote(illPage.label, `${speed} ${illPlans.unit}`);
   const { more } = illPlans;
   return <section id="plans" aria-label={illPlans.title} className="section-gap bg-amitel-bg">
     <Container>
@@ -85,7 +71,7 @@ export function IllPlans() {
               <ul className="mb-7 mt-6 grid gap-2.5">
                 {plan.points.map((point) => <li key={point} className="t-small flex gap-2.5 text-slate-600"><Check size={17} strokeWidth={2.5} aria-hidden="true" className="mt-0.5 shrink-0 text-amitel-red" />{point}</li>)}
               </ul>
-              <a href="#feasibility" onClick={() => enquire(plan.speed)} aria-label={`${illPlans.cta}: ${plan.speed} ${illPlans.unit}`} className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full border border-slate-300 text-base font-semibold text-amitel-ink transition-colors group-hover:border-amitel-red group-hover:bg-amitel-red group-hover:text-white">{illPlans.cta}<ArrowRight size={16} aria-hidden="true" /></a>
+              <button type="button" onClick={() => enquire(plan.speed)} aria-label={`${illPlans.cta}: ${plan.speed} ${illPlans.unit}`} className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full border border-slate-300 text-base font-semibold text-amitel-ink transition-colors group-hover:border-amitel-red group-hover:bg-amitel-red group-hover:text-white">{illPlans.cta}<ArrowRight size={16} aria-hidden="true" /></button>
             </article>
           </Reveal>
         </li>)}
@@ -96,7 +82,7 @@ export function IllPlans() {
               <span className="flex size-12 items-center justify-center rounded-xl bg-amitel-red"><Rocket size={22} aria-hidden="true" /></span>
               <h3 className="t-h3 mt-6">{more.title}</h3>
               <p className="t-body mb-7 mt-3 text-white/75">{more.text}</p>
-              <a href="#feasibility" className="group mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-amitel-red text-base font-semibold transition-colors hover:bg-[#f0202b] focus-visible:outline-white">{more.cta}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
+              <button type="button" onClick={() => openQuote(illPage.label)} className="group mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-amitel-red text-base font-semibold transition-colors hover:bg-[#f0202b] focus-visible:outline-white">{more.cta}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></button>
             </article>
           </Reveal>
         </li>

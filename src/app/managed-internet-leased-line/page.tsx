@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, seo } from "@/data/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
@@ -8,11 +9,7 @@ import { ServiceVariantSwitch } from "@/components/services/ServiceV2";
 import { managedPage } from "@/data/services";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Managed Internet Leased Line in Delhi NCR | Amitel",
-  description: managedPage.text,
-  alternates: { canonical: routes.managedIll },
-};
+export const metadata: Metadata = pageMetadata(seo.managedIll, routes.managedIll);
 
 /** In the order of the client brief; the counting numbers of the home page sit above the enquiry form. */
 export default function ManagedInternetLeasedLinePage() {
