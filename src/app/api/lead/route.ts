@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { z } from "zod";
 import { leadApiCopy } from "@/data/home";
+import { buildLeadEmail } from "@/lib/leadEmail";
 
 const leadSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -17,10 +19,6 @@ const leadSchema = z.object({
 const windowMs = 10 * 60 * 1000;
 const maxRequests = 5;
 const requests = new Map<string, { count: number; startedAt: number }>();
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
-}
 
 export async function POST(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -41,22 +39,29 @@ export async function POST(request: Request) {
   }
 
   const lead = parsed.data;
-  const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.LEAD_TO_EMAIL;
-  if (apiKey && recipient) {
-    const details = [
-      ["Name", lead.name], ["Phone", lead.phone], ["Email", lead.email], ["Company", lead.company],
-      ["City", lead.city], ["Pincode", lead.pincode || "Not provided"], ["Product", lead.product], ["Message", lead.message || "Not provided"],
-    ];
-    const html = `<h1>New Amitel website enquiry</h1><table>${details.map(([label, value]) => `<tr><th align="left">${label}</th><td>${escapeHtml(value)}</td></tr>`).join("")}</table>`;
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: leadApiCopy.fallbackSender, to: [recipient], subject: `${leadApiCopy.subject} from ${lead.name}`, html }),
-    });
-    if (!response.ok) return NextResponse.json({ ok: false, error: leadApiCopy.emailFailure }, { status: 502 });
-  } else {
+  const { SMTP_HOST: host, SMTP_USER: user, SMTP_PASS: pass, LEAD_TO_EMAIL: recipient } = process.env;
+  if (!host || !user || !pass || !recipient) {
+    /* Mail is not set up. On a developer's machine the enquiry is printed; on the live site the visitor is told it failed, so no enquiry is lost quietly. */
+    if (process.env.NODE_ENV === "production") {
+      console.error("Amitel lead not sent: SMTP_HOST, SMTP_USER, SMTP_PASS or LEAD_TO_EMAIL is missing.");
+      return NextResponse.json({ ok: false, error: leadApiCopy.emailFailure }, { status: 502 });
+    }
     console.log("Amitel website lead:", { ...lead, website: undefined });
+    return NextResponse.json({ ok: true });
+  }
+
+  const port = Number(process.env.SMTP_PORT) || 465;
+  try {
+    const transport = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
+    await transport.sendMail({
+      from: process.env.LEAD_FROM_EMAIL || `Amitel Website <${user}>`,
+      to: recipient.split(",").map((address) => address.trim()).filter(Boolean),
+      replyTo: lead.email,
+      ...buildLeadEmail(lead, leadApiCopy.title),
+    });
+  } catch (error) {
+    console.error("Amitel lead email failed:", error);
+    return NextResponse.json({ ok: false, error: leadApiCopy.emailFailure }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

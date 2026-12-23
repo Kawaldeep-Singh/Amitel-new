@@ -236,8 +236,6 @@ export const leadApiCopy = {
   invalidRequest: "Invalid request body.",
   invalidFields: "Please check the form fields and try again.",
   emailFailure: "The email service could not accept the enquiry.",
-  subject: "New Amitel website enquiry",
-  fallbackSender: "Amitel Website <onboarding@resend.dev>",
   title: "New Amitel website enquiry",
 };
 
