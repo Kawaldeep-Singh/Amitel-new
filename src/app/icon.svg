@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 345">
+  <!-- The A of the Amitel logo, fitted to the square so it reads at tab size: 12% taller, and the tip of the stripe ends at the foot of the A.
+       The stripe is black, and white when the browser is dark. icon.png is this file at 256px. -->
+  <style>.stripe{fill:#111}@media (prefers-color-scheme:dark){.stripe{fill:#fff}}</style>
+  <g transform="translate(0 13.5) scale(1 1.12)">
+    <path fill="#e00410" d="M177 0 345 274 273 284 177 113 128 197 42 221Z"/>
+    <path class="stripe" d="M0 284 42 221 345 138 60 284Z"/>
+  </g>
+</svg>
