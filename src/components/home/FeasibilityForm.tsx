@@ -15,7 +15,7 @@ function LeadFormSkeleton({ className, steps = false, ref }: { className?: strin
   const labels = feasibilityCopy.labels;
   const box = "mt-1.5 block min-h-11 rounded-lg border border-slate-200 bg-slate-50/70";
   const small = steps ? [labels.name, labels.phone, labels.email, labels.company] : [labels.name, labels.phone, labels.email, labels.company, labels.city, labels.pincode];
-  return <div ref={ref} aria-busy="true" className={cn("relative grid gap-x-4 gap-y-3.5 sm:grid-cols-2", className)}>
+  return <div ref={ref} aria-busy="true" className={cn("relative grid gap-x-4 gap-y-6 sm:grid-cols-2", className)}>
     {steps && <div className="sm:col-span-2"><div className="h-5" /><div className="mt-2.5 grid grid-cols-2 gap-1.5"><span className="h-1 rounded-full bg-amitel-red" /><span className="h-1 rounded-full bg-slate-200" /></div></div>}
     {small.map((label) => <div key={label}><span className="text-sm font-semibold text-slate-700">{label}</span><span className={box} /></div>)}
     {!steps && <>

@@ -21,15 +21,6 @@ const maxRequests = 5;
 const requests = new Map<string, { count: number; startedAt: number }>();
 
 export async function POST(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = forwarded || request.headers.get("x-real-ip") || "unknown";
-  const now = Date.now();
-  const current = requests.get(ip);
-  if (current && now - current.startedAt < windowMs && current.count >= maxRequests) {
-    return NextResponse.json({ ok: false, error: leadApiCopy.tooMany }, { status: 429 });
-  }
-  requests.set(ip, current && now - current.startedAt < windowMs ? { ...current, count: current.count + 1 } : { count: 1, startedAt: now });
-
   let body: unknown;
   try { body = await request.json(); }
   catch { return NextResponse.json({ ok: false, error: leadApiCopy.invalidRequest }, { status: 400 }); }
@@ -37,6 +28,16 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ ok: false, error: leadApiCopy.invalidFields, fields: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
+
+  /* Only complete enquiries count towards the limit, and never on a developer's machine. */
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = forwarded || request.headers.get("x-real-ip") || "unknown";
+  const now = Date.now();
+  const current = requests.get(ip);
+  if (process.env.NODE_ENV === "production" && current && now - current.startedAt < windowMs && current.count >= maxRequests) {
+    return NextResponse.json({ ok: false, error: leadApiCopy.tooMany }, { status: 429 });
+  }
+  requests.set(ip, current && now - current.startedAt < windowMs ? { ...current, count: current.count + 1 } : { count: 1, startedAt: now });
 
   const lead = parsed.data;
   const { SMTP_HOST: host, SMTP_USER: user, SMTP_PASS: pass, LEAD_TO_EMAIL: recipient } = process.env;

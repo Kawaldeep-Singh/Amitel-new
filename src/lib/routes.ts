@@ -22,8 +22,8 @@ export const v2Routes = { home: "/v2", ill: "/v2/internet-leased-line", managedI
 export const v1Routes = routes;
 export const isV1Path = (pathname: string) => pathname === "/v1" || pathname.startsWith("/v1/");
 
-/* Pages still served by the "Coming soon" template. The ones below have their own files. */
-/* The Security page is built but held back for now: it sits in src/app/_security-solution.
-   To publish it, drop the "_" from the folder name and add routes.security to this list. */
-const builtRoutes: string[] = [routes.home, routes.about, routes.contact, routes.ill, routes.managedIll, routes.wifi, routes.network, routes.terms, routes.privacy, routes.sitemap, routes.blog];
+/* Every page is built, so the "Coming soon" template is parked in src/app/_coming-soon and is not served.
+   To hold a page back again: put "_" before its folder name, take it out of this list, and rename _coming-soon to [slug].
+   Do not rename it while the list is complete: Next.js fails the build when a dynamic route has no pages. */
+const builtRoutes: string[] = [routes.home, routes.about, routes.contact, routes.ill, routes.managedIll, routes.wifi, routes.network, routes.security, routes.terms, routes.privacy, routes.sitemap, routes.blog];
 export const routeSlugs = Object.values(routes).filter((route) => !builtRoutes.includes(route)).map((route) => route.slice(1));

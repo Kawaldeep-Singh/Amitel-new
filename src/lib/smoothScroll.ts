@@ -26,6 +26,11 @@ export function scrollWithLenis(target: string, options: { offset?: number } = {
   window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
+/** Shows the "request received" message in the pop-up, in place of its form if that is open. */
+export function showQuoteSent() {
+  window.dispatchEvent(new CustomEvent("amitel:sent"));
+}
+
 /** Opens the "Get a Quote" pop-up from anywhere (the pop-up lives once in the root layout). */
 export function openQuote(product?: string, bandwidth?: string) {
   window.dispatchEvent(new CustomEvent("amitel:quote", { detail: { product, bandwidth } }));

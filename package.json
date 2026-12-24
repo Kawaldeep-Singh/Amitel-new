@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/make-zip.mjs",
     "start": "next start",
     "lint": "eslint",
     "audit:layout": "node scripts/audit-layout.mjs"

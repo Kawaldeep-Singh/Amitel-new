@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { LeadForm } from "@/components/home/FeasibilityForm";
+import { Button } from "@/components/ui/Button";
 import { clientConnect, clientWhy } from "@/data/client";
 import { commonCopy, contact, feasibilityCopy, footerCopy } from "@/data/home";
 import { getActiveLenis } from "@/lib/smoothScroll";
@@ -36,6 +37,8 @@ export function QuoteModal() {
   const [product, setProduct] = useState<string | undefined>();
   const [bandwidth, setBandwidth] = useState<string | undefined>();
   const [round, setRound] = useState(0);
+  /* The request went through: a short thank-you takes the place of the form. */
+  const [sent, setSent] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -48,10 +51,18 @@ export function QuoteModal() {
       setProduct(detail?.product ?? productByPath[window.location.pathname.replace(/^\/v2/, "")]);
       setBandwidth(detail?.bandwidth);
       setRound((value) => value + 1);
+      setSent(false);
+      setOpenOn(window.location.pathname);
+    };
+    /* Sent by any form on the site; the pop-up may be open already or not. */
+    const onSent = () => {
+      if (!panel.current) opener.current = document.activeElement as HTMLElement | null;
+      setSent(true);
       setOpenOn(window.location.pathname);
     };
     window.addEventListener("amitel:quote", onOpen);
-    return () => window.removeEventListener("amitel:quote", onOpen);
+    window.addEventListener("amitel:sent", onSent);
+    return () => { window.removeEventListener("amitel:quote", onOpen); window.removeEventListener("amitel:sent", onSent); };
   }, []);
 
   /* While open: the page stays still, Escape closes, focus stays inside, and goes back to the button on close. */
@@ -83,7 +94,20 @@ export function QuoteModal() {
     };
   }, [open, close]);
 
+  /* The form is gone once the request is sent, so focus moves to the Close button. */
+  useEffect(() => { if (open && sent) panel.current?.querySelector<HTMLElement>("[data-sent-close]")?.focus({ preventScroll: true }); }, [open, sent]);
+
   if (!open) return null;
+
+  if (sent) return createPortal(<div className="quote-backdrop fixed inset-0 z-[90] flex items-end justify-center bg-amitel-ink/70 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+    <div key="sent" ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="quote-title" aria-describedby="quote-text"
+      className="quote-panel relative w-full overflow-hidden rounded-t-3xl bg-white px-6 pb-8 pt-10 text-center shadow-[0_40px_120px_-30px_rgba(7,13,24,.6)] outline-none sm:max-w-md sm:rounded-3xl sm:px-10 sm:py-11">
+      <span aria-hidden="true" className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60"><CheckCircle2 size={34} /></span>
+      <h2 id="quote-title" className="t-h3 mt-7 text-balance text-amitel-ink">{feasibilityCopy.success.title}</h2>
+      <p id="quote-text" className="t-body mt-2 text-slate-600">{feasibilityCopy.success.text}</p>
+      <Button type="button" onClick={close} data-sent-close className="mt-7 w-full">{feasibilityCopy.success.close}</Button>
+    </div>
+  </div>, document.body);
 
   return createPortal(<div className="quote-backdrop fixed inset-0 z-[90] flex items-end justify-center bg-amitel-ink/70 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
     <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="quote-title" aria-describedby="quote-text"

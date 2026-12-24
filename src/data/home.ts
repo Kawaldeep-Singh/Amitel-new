@@ -198,7 +198,7 @@ export const feasibilityCopy = {
   description: clientConnect.text,
   submit: "Request a callback",
   sending: "Sending request…",
-  success: "Thanks — your request has been received. Our team will be in touch.",
+  success: { title: "Thanks — your request has been received.", text: "Our team will be in touch.", close: "Close" },
   error: "We couldn’t send your request. Please try again or call us directly.",
   companyName,
   phonePlaceholder: "10-digit mobile number",

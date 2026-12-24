@@ -163,7 +163,7 @@ export function V2Contact({ index = "10", clientOnly = false }: { index?: string
 
       <div className="rounded-md bg-v2-paper p-6 sm:p-10 lg:col-span-7">
         {status === "success"
-          ? <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center"><CheckCircle2 size={44} aria-hidden="true" className="text-amitel-red" /><p className="v2-display v2-t-h3 mt-6">{feasibilityCopy.success}</p></div>
+          ? <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center"><CheckCircle2 size={44} aria-hidden="true" className="text-amitel-red" /><p className="v2-display v2-t-h3 mt-6">{feasibilityCopy.success.title} {feasibilityCopy.success.text}</p></div>
           : <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
             <div><label htmlFor="v2-name" className={label}>{feasibilityCopy.labels.name}</label><input id="v2-name" autoComplete="name" aria-invalid={!!errors.name} className={field} {...register("name")} />{err(errors.name?.message)}</div>
             <div><label htmlFor="v2-phone" className={label}>{feasibilityCopy.labels.phone}</label><input id="v2-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={feasibilityCopy.phonePlaceholder} aria-invalid={!!errors.phone} className={field} {...register("phone")} />{err(errors.phone?.message)}</div>
