@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Sora, JetBrains_Mono } from "next/font/google";
-import { v2Serif } from "@/components/v2/fonts";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { QuoteModal } from "@/components/layout/QuoteModal";
@@ -64,7 +63,7 @@ const structuredData = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${v2Serif.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="min-h-screen antialiased">
         <a href="#main" className="sr-only z-[100] rounded-lg bg-white px-4 py-3 text-amitel-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />

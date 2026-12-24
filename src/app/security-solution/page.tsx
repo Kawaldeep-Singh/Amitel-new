@@ -25,6 +25,6 @@ export default function SecuritySolutionPage() {
       <FeasibilityForm product={securityPage.product} />
       <IndustriesHub />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

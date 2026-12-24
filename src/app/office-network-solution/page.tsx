@@ -24,6 +24,6 @@ export default function OfficeNetworkSolutionPage() {
       <Commitment />
       <IndustriesHub />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

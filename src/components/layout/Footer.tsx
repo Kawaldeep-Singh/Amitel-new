@@ -5,7 +5,7 @@ import { QuoteButton } from "@/components/layout/QuoteButton";
 import { Container } from "@/components/ui/Container";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { commonCopy, companyName, contact, footerCopy, footerServices, heroCoverageCities, socials } from "@/data/home";
-import { routes as defaultRoutes, v1Routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${companyName}, ${contact.address}`)}`;
 
@@ -30,9 +30,7 @@ function LinkArrow() {
   return <ArrowRight aria-hidden="true" size={14} className="w-0 shrink-0 text-[#ff6b71] opacity-0 transition-all duration-200 group-hover:mr-1.5 group-hover:w-[14px] group-hover:opacity-100" />;
 }
 
-/** variant "v1" keeps the Home and About links inside the V1 design. */
-export function Footer({ variant = "v2" }: { variant?: "v1" | "v2" }) {
-  const routes = variant === "v1" ? v1Routes : defaultRoutes;
+export function Footer() {
   const companyLinks = [
     { label: "About Us", href: routes.about },
     { label: "Blog", href: routes.blog },

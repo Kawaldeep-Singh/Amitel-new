@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { clientConnect, clientWhy } from "@/data/client";
 import { commonCopy, contact, feasibilityCopy, footerCopy } from "@/data/home";
 import { getActiveLenis } from "@/lib/smoothScroll";
-import { routes } from "@/lib/routes";
+import { plainPath, routes } from "@/lib/routes";
 
 /* On a service page the pop-up asks about that service first. */
 const productByPath: Record<string, string> = {
@@ -48,7 +48,7 @@ export function QuoteModal() {
     const onOpen = (event: Event) => {
       const detail = (event as CustomEvent<{ product?: string; bandwidth?: string }>).detail;
       opener.current = document.activeElement as HTMLElement | null;
-      setProduct(detail?.product ?? productByPath[window.location.pathname.replace(/^\/v2/, "")]);
+      setProduct(detail?.product ?? productByPath[plainPath(window.location.pathname)]);
       setBandwidth(detail?.bandwidth);
       setRound((value) => value + 1);
       setSent(false);

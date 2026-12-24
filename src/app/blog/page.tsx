@@ -14,6 +14,6 @@ export default function BlogPage() {
       <BlogHero />
       <BlogList />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

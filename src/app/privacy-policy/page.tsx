@@ -15,6 +15,6 @@ export default function PrivacyPage() {
       <LegalHero page={privacyPage} />
       <LegalBody page={privacyPage} sections={privacySections} cta={privacyContact} />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

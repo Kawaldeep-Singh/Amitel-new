@@ -5,7 +5,6 @@ import { Footer } from "@/components/layout/Footer";
 import { FeasibilityForm } from "@/components/home/FeasibilityForm";
 import { Commitment } from "@/components/home/ClientSections";
 import { WifiHero, WifiWhat, WifiBenefits, WifiServices, WifiWhy } from "@/components/services/WifiSections";
-import { ServiceVariantSwitch } from "@/components/services/ServiceV2";
 import { wifiPage } from "@/data/services";
 import { routes } from "@/lib/routes";
 
@@ -24,7 +23,6 @@ export default function ManagedOfficeWifiPage() {
       <Commitment />
       <FeasibilityForm product={wifiPage.product} />
     </main>
-    <Footer variant="v1" />
-    <ServiceVariantSwitch current="v1" page="wifi" />
+    <Footer />
   </>;
 }

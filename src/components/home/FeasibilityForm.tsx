@@ -5,9 +5,8 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { AccentTitle } from "@/components/ui/AccentTitle";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { LeadFormProps } from "@/components/home/LeadForm";
-import { contact, feasibilityCopy, footerCopy, RESPONSE_TIME } from "@/data/home";
+import { contact, feasibilityCopy, footerCopy } from "@/data/home";
 import { cn } from "@/lib/utils";
 
 /** The form's outline while its code loads: the same labels, boxes and button, so nothing moves when it arrives. */
@@ -66,8 +65,8 @@ const connectRows = [
   { icon: MapPin, label: feasibilityCopy.companyName, value: contact.address, tone: "bg-white/10" },
 ];
 
-export function FeasibilityForm({ variant2 = false, className, product }: { variant2?: boolean; className?: string; product?: string } = {}) {
-  if (!variant2) return <section id="feasibility" className={cn("section-gap bg-amitel-bg", className)}>
+export function FeasibilityForm({ className, product }: { className?: string; product?: string } = {}) {
+  return <section id="feasibility" className={cn("section-gap bg-amitel-bg", className)}>
     <Container>
       <div className="grid overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_40px_90px_-60px_rgba(5,11,20,.55)] lg:grid-cols-12">
         <aside className="relative isolate overflow-hidden bg-amitel-ink px-6 py-9 text-white sm:px-10 sm:py-11 lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-12">
@@ -97,20 +96,6 @@ export function FeasibilityForm({ variant2 = false, className, product }: { vari
           </ul>
         </aside>
         <LeadForm product={product} className="px-6 py-8 sm:px-10 sm:py-11 lg:col-span-7 lg:p-12" />
-      </div>
-    </Container>
-  </section>;
-
-  return <section id="feasibility" className={cn("section-gap", variant2 ? "bg-white" : "bg-amitel-bg", className)}>
-    <Container>
-      <div className="grid grid-cols-12 items-start gap-6 lg:gap-8">
-        <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-32"><SectionHeader eyebrow={variant2 ? "Get connected" : undefined} title={variant2 ? "Get your business online with dedicated internet" : feasibilityCopy.title} accent="Connect" description={feasibilityCopy.description} />
-          {variant2 ? <>
-            <div className="mt-7 grid gap-2">{["Free feasibility check", `Quote within ${RESPONSE_TIME}`, "No data cap"].map((benefit) => <p key={benefit} className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur-sm">{benefit}</p>)}</div>
-            <div className="mt-5 flex flex-wrap gap-3"><Button href={contact.phoneHref} variant="secondary">Call us</Button><Button href={contact.whatsapp} variant="ghost">WhatsApp</Button></div>
-          </> : <div className="mt-8 rounded-2xl bg-amitel-ink p-6 text-white"><p className="t-label text-red-300">{feasibilityCopy.companyName}</p><p className="t-small mt-2 text-slate-300">{contact.address}</p><a href={contact.phoneHref} className="t-h4 mt-4 inline-block text-white">{contact.phoneDisplay}</a></div>}
-        </div>
-        <LeadForm variant2={variant2} product={product} className={`col-span-12 rounded-2xl border border-slate-200/80 ${variant2 ? "bg-amitel-bg" : "bg-white"} p-5 shadow-sm sm:p-7 lg:col-span-7`} />
       </div>
     </Container>
   </section>;

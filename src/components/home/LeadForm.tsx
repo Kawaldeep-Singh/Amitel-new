@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { ArrowLeft, ArrowRight, CircleAlert } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { feasibilityCopy, getRecommendedPlanForEmployees, leadApiCopy, plansCopy, RESPONSE_TIME } from "@/data/home";
+import { feasibilityCopy, leadApiCopy, plansCopy } from "@/data/home";
 import { showQuoteSent } from "@/lib/smoothScroll";
 import { submitLead } from "@/lib/submitLead";
 import { cn } from "@/lib/utils";
@@ -45,33 +45,13 @@ const textFields = [
 ] as const;
 
 /** autoFocus: put the cursor in the first field as soon as the form is there (the pop-up). */
-export type LeadFormProps = { variant2?: boolean; className?: string; product?: string; idPrefix?: string; steps?: boolean; bandwidth?: string; autoFocus?: boolean };
+export type LeadFormProps = { className?: string; product?: string; idPrefix?: string; steps?: boolean; bandwidth?: string; autoFocus?: boolean };
 
-export function LeadForm({ variant2 = false, className, product: defaultProduct = feasibilityCopy.products[0], idPrefix = "", steps = false, bandwidth, autoFocus = false }: LeadFormProps) {
+export function LeadForm({ className, product: defaultProduct = feasibilityCopy.products[0], idPrefix = "", steps = false, bandwidth, autoFocus = false }: LeadFormProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "tooMany" | "invalid">("idle");
   const [step, setStep] = useState<1 | 2>(1);
   const stepMoved = useRef(false);
-  const { register, handleSubmit, setValue, setFocus, trigger, reset, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(formSchema), mode: "onTouched", defaultValues: { pincode: "", leaveEmpty: "", product: defaultProduct, message: bandwidth ? `${plansCopy.planMessagePrefix} ${bandwidth} ${plansCopy.planMessageSuffix}` : "" } });
-
-  useEffect(() => {
-    const prefill = (event: Event) => {
-      const detail = (event as CustomEvent<{ product?: string; pincode?: string }>).detail;
-      if (detail?.product) setValue("product", detail.product);
-      if (detail?.pincode) setValue("pincode", detail.pincode);
-    };
-    const pincode = (event: Event) => setValue("pincode", (event as CustomEvent<string>).detail ?? "");
-    const product = (event: Event) => setValue("product", (event as CustomEvent<string>).detail ?? feasibilityCopy.products[0]);
-    const plan = (event: Event) => {
-      const detail = (event as CustomEvent<string | { bandwidth?: string; employees?: number }>).detail;
-      const bandwidth = typeof detail === "string" ? detail : detail?.bandwidth ?? (detail?.employees ? getRecommendedPlanForEmployees(detail.employees).bandwidth : undefined);
-      if (bandwidth) setValue("message", `${plansCopy.planMessagePrefix} ${bandwidth} ${plansCopy.planMessageSuffix}`);
-    };
-    window.addEventListener("amitel:pincode", pincode);
-    window.addEventListener("amitel:prefill", prefill);
-    window.addEventListener("amitel:product", product);
-    window.addEventListener("amitel:plan", plan);
-    return () => { window.removeEventListener("amitel:pincode", pincode); window.removeEventListener("amitel:prefill", prefill); window.removeEventListener("amitel:product", product); window.removeEventListener("amitel:plan", plan); };
-  }, [setValue]);
+  const { register, handleSubmit, setFocus, trigger, reset, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(formSchema), mode: "onTouched", defaultValues: { pincode: "", leaveEmpty: "", product: defaultProduct, message: bandwidth ? `${plansCopy.planMessagePrefix} ${bandwidth} ${plansCopy.planMessageSuffix}` : "" } });
 
   useEffect(() => { if (autoFocus) setFocus("name"); }, [autoFocus, setFocus]);
 
@@ -128,6 +108,5 @@ export function LeadForm({ variant2 = false, className, product: defaultProduct 
       </>}
       {notice && <p role="alert" className="flex basis-full items-center gap-2.5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"><CircleAlert size={17} aria-hidden="true" className="shrink-0" />{notice}</p>}
     </div>
-    {variant2 && <p className="sm:col-span-2 text-xs font-medium text-slate-500">100% Confidential · Fast {RESPONSE_TIME} Response</p>}
   </form>;
 }

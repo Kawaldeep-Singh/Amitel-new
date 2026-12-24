@@ -18,6 +18,6 @@ export default function TermsPage() {
       <LegalHero page={termsPage} />
       <LegalBody page={termsPage} sections={termsSections} cta={termsContact} />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

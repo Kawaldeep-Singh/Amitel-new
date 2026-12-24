@@ -6,7 +6,6 @@ import { FeasibilityForm } from "@/components/home/FeasibilityForm";
 import { Commitment } from "@/components/home/ClientSections";
 import { IllHero, IllPlans, IllReasons, IllWhat, IllWhy } from "@/components/services/IllSections";
 import { illPage } from "@/data/services";
-import { ServiceVariantSwitch } from "@/components/services/ServiceV2";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = pageMetadata(seo.ill, routes.ill);
@@ -24,7 +23,6 @@ export default function InternetLeasedLinePage() {
       <Commitment />
       <FeasibilityForm product={illPage.label} />
     </main>
-    <Footer variant="v1" />
-    <ServiceVariantSwitch current="v1" page="ill" />
+    <Footer />
   </>;
 }

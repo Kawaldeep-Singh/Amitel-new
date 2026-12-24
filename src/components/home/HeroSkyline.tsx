@@ -22,7 +22,7 @@ const uptimeValue = uptime.split(" ")[0];
 const uptimeLabel = uptime.slice(uptimeValue.length + 1);
 const uptimeNumber = Number.parseFloat(uptimeValue);
 
-/** V1 hero: full-bleed skyline photo, client headline on the left, three glass "Why Amitel?" cards linked by a fiber line, industries ticker below. */
+/** Home hero: full-bleed skyline photo, client headline on the left, three glass "Why Amitel?" cards linked by a fiber line, industries ticker below. */
 /* The first line of the title without its last word ("for"), which joins the red line on phones. */
 const titleLead = clientHero.h1Lines.before.slice(0, clientHero.h1Lines.before.lastIndexOf(" "));
 const titleJoin = clientHero.h1Lines.before.slice(clientHero.h1Lines.before.lastIndexOf(" ") + 1);

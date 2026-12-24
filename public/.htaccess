@@ -1,0 +1,25 @@
+# Amitel website: static pages. Folders with their own site (hrms, mrtg, prtg, speedtest ...) are not touched.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Backups and database dumps left next to the website cannot be downloaded.
+RewriteRule ^[^/]+\.(zip|rar|7z|tar|gz|tgz|sql|bak)$ - [F,NC,L]
+
+# The home page is the new index.html, also while the old index.php is still there.
+RewriteRule ^$ /index.html [L]
+
+# Old addresses go to the new pages. Only page views: a form that still posts to an old file keeps working.
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [L]
+RewriteRule ^(index|features|pricing|shop|shop-details|404)\.php$ / [R=301,L,NC]
+RewriteRule ^about-us\.php$ /about-us/ [R=301,L,NC]
+RewriteRule ^contact\.php$ /contact/ [R=301,L,NC]
+RewriteRule ^internet-leased-line\.php$ /internet-leased-line/ [R=301,L,NC]
+RewriteRule ^manage-internet-leased-line\.php$ /managed-internet-leased-line/ [R=301,L,NC]
+RewriteRule ^manage-office-wifi\.php$ /managed-office-wifi/ [R=301,L,NC]
+RewriteRule ^(office-network-solution|services-details)\.php$ /office-network-solution/ [R=301,L,NC]
+RewriteRule ^security-solution\.php$ /security-solution/ [R=301,L,NC]
+RewriteRule ^(blog|blog-details?(-[0-9]+)?)\.php$ /blog/ [R=301,L,NC]
+</IfModule>

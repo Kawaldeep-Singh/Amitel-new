@@ -13,7 +13,7 @@ import { countAttr, countUp } from "@/lib/countUp";
 
 gsap.registerPlugin(useGSAP);
 
-/* V1 sections built from the client brief. */
+/* Sections built from the client brief. */
 
 /* ---------------- Your Business. Our Commitment. ---------------- */
 
@@ -91,7 +91,7 @@ export function Faq() {
                 <span className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${isOpen ? "rotate-45 bg-amitel-red text-white" : "bg-slate-100 text-amitel-ink"}`}><Plus size={16} aria-hidden="true" /></span>
               </button>
             </h3>
-            <div id={panelId} role="region" aria-labelledby={buttonId} className={`v2-accordion ${isOpen ? "is-open" : ""}`}>
+            <div id={panelId} role="region" aria-labelledby={buttonId} className={`faq-accordion ${isOpen ? "is-open" : ""}`}>
               <div className="overflow-hidden"><p className="px-5 t-body pb-6 text-slate-600 sm:px-6 sm:pr-16">{item.a}</p></div>
             </div>
           </li>;

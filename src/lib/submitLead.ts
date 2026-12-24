@@ -11,7 +11,12 @@ export type LeadPayload = {
 };
 
 export async function submitLead(payload: LeadPayload) {
-  const response = await fetch("/api/lead", {
+  /* "npm run dev" has no PHP: the enquiry is only shown in the browser console. */
+  if (process.env.NODE_ENV === "development") {
+    console.info("Amitel website lead (not sent in development):", payload);
+    return { ok: true };
+  }
+  const response = await fetch("/api/lead.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

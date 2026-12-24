@@ -16,6 +16,6 @@ export default function ContactPage() {
       <ContactOffice />
       <Faq />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

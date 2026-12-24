@@ -14,6 +14,6 @@ export default function SitemapPage() {
       <SitemapHero />
       <SitemapBody />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

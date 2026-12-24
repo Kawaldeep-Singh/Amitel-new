@@ -26,7 +26,7 @@ const nodes = clientIndustries.items.map((name, index) => {
 
 const AUTOPLAY_MS = 2600;
 
-/** V1 "Industries We Serve": an interactive list on the left, a live network map on the right. Client copy only. */
+/** "Industries We Serve": an interactive list on the left, a live network map on the right. Client copy only. */
 export function IndustriesHub() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);

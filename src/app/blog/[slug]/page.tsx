@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/blog/BlogSections";
@@ -22,22 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-async function Article({ params }: Props) {
+export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) notFound();
-  return <BlogArticle post={post} />;
-}
-
-/* params is read inside Suspense, as Cache Components asks for; the three known posts are still prerendered. */
-export default function BlogPostPage({ params }: Props) {
   return <>
     <Header />
     <main id="main">
-      <Suspense fallback={<div className="min-h-screen bg-amitel-ink" />}>
-        <Article params={params} />
-      </Suspense>
+      <BlogArticle post={post} />
     </main>
-    <Footer variant="v1" />
+    <Footer />
   </>;
 }

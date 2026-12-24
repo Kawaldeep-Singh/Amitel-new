@@ -42,13 +42,6 @@ export const clientIndustries = {
   ],
 };
 
-export const clientClients = {
-  title: "Our Clients",
-  text: "That Trust Us!",
-  /* Placeholder logos until the client shares the real ones. */
-  logoCount: 8,
-};
-
 export const clientWhy = {
   title: "Why Amitel?",
   text: "What Makes Amitel Internet & Network Solutions Different?",

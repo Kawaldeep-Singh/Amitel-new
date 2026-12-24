@@ -12,11 +12,11 @@ import { aboutHero, aboutMission, aboutStory, aboutVision } from "@/data/about";
 import { clientConnect } from "@/data/client";
 import { contact } from "@/data/home";
 import { gsap } from "@/lib/gsap";
-import { v1Routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 
 gsap.registerPlugin(useGSAP);
 
-/* About page, V1 design: dark, fiber-led. Copy lives in src/data/about.ts. */
+/* About page: dark, fiber-led. Copy lives in src/data/about.ts. */
 
 const motionOk = "(prefers-reduced-motion: no-preference)";
 
@@ -40,7 +40,7 @@ export function AboutHero() {
       <div className="pb-12 pt-10 sm:pt-14 lg:col-span-7 lg:py-16">
         <nav aria-label="Breadcrumb" data-hero-fade>
           <ol className="flex items-center gap-2 text-sm text-white/60">
-            <li><Link href={v1Routes.home} className="transition-colors hover:text-white">Home</Link></li>
+            <li><Link href={routes.home} className="transition-colors hover:text-white">Home</Link></li>
             <li aria-hidden="true"><ChevronRight size={14} /></li>
             <li aria-current="page" className="text-white">{aboutHero.label}</li>
           </ol>

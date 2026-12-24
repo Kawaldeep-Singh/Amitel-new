@@ -10,7 +10,7 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { SvcTiles, SvcWhat } from "@/components/services/ServiceSections";
 import { wifiBenefits, wifiPage, wifiServices, wifiWhat, wifiWhy } from "@/data/services";
 
-/* Managed Office Wi-Fi page (V1), in the order of the client brief. Copy lives in src/data/services.ts. */
+/* Managed Office Wi-Fi page, in the order of the client brief. Copy lives in src/data/services.ts. */
 
 /* One icon per line of "Benefits of Managed Wi-Fi", in order. */
 export const wifiBenefitIcons = [Wifi, LayoutDashboard, Users, Activity, ShieldCheck, Zap, TrendingUp, Clock, Smile, Signal];

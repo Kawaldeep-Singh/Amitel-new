@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/utils";
 
-/* Sections shared by the V1 design of the Managed Leased Line and Managed Office Wi-Fi pages. Copy lives in src/data/services.ts. */
+/* Sections shared by the Managed Leased Line and Managed Office Wi-Fi pages. Copy lives in src/data/services.ts. */
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
