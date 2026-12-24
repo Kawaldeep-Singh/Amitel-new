@@ -17,6 +17,17 @@ const widths = [128, 256, 384, 640, 828, 1200, 1600];
 const site = "build/public_html", zip = "build/amitel-public_html.zip", config = "build/amitel-config.php";
 const files = (folder) => readdirSync(folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => path.join(entry.parentPath, entry.name));
 
+const source = files("src").filter((file) => /\.(tsx?|css)$/.test(file)).map((file) => readFileSync(file, "utf8")).join("\n");
+
+/* Images in the widths the pages ask for (src/lib/imageLoader.ts builds the same names). Only images the site uses.
+   They go into out/ first: Vercel publishes that folder, the hosting gets the copy below. */
+const images = files("public/images").map((file) => file.replaceAll("\\", "/")).filter((file) => /\.(jpe?g|png|webp)$/.test(file) && source.includes(file.slice("public".length)));
+await Promise.all(images.map(async (file) => {
+  const base = path.join("out", file.slice("public/".length).replace(/^images\//, "images/sized/").replace(/\.(\w+)$/, "-$1"));
+  mkdirSync(path.dirname(base), { recursive: true });
+  for (const width of widths) await sharp(file).resize({ width, withoutEnlargement: true }).webp({ quality: 72 }).toFile(`${base}-${width}.webp`);
+}));
+
 rmSync(site, { recursive: true, force: true });
 rmSync(zip, { force: true });
 cpSync("out", site, { recursive: true });
@@ -31,18 +42,9 @@ for (const entry of readdirSync(site, { recursive: true, withFileTypes: true }))
 }
 
 /* Pictures no page uses stay in the project but are not uploaded. */
-const source = files("src").filter((file) => /\.(tsx?|css)$/.test(file)).map((file) => readFileSync(file, "utf8")).join("\n");
 for (const file of files("public").map((name) => name.replaceAll("\\", "/"))) {
   if (/\.(jpe?g|png|webp|svg)$/.test(file) && !file.startsWith("public/api/") && !source.includes(file.slice("public".length))) rmSync(path.join(site, file.slice("public/".length)), { force: true });
 }
-
-/* Images in the widths the pages ask for (src/lib/imageLoader.ts builds the same names). Only images the site uses. */
-const images = files("public/images").map((file) => file.replaceAll("\\", "/")).filter((file) => /\.(jpe?g|png|webp)$/.test(file) && source.includes(file.slice("public".length)));
-await Promise.all(images.map(async (file) => {
-  const base = path.join(site, file.slice("public/".length).replace(/^images\//, "images/sized/").replace(/\.(\w+)$/, "-$1"));
-  mkdirSync(path.dirname(base), { recursive: true });
-  for (const width of widths) await sharp(file).resize({ width, withoutEnlargement: true }).webp({ quality: 72 }).toFile(`${base}-${width}.webp`);
-}));
 
 /* Files whose name changes with their content may stay in the browser for a year. */
 writeFileSync(path.join(site, "_next/static/.htaccess"), '<IfModule mod_headers.c>\nHeader set Cache-Control "public, max-age=31536000, immutable"\n</IfModule>\n');
